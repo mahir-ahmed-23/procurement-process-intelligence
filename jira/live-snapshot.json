@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-09",
+  "timezone": "America/Toronto",
+  "method": "Atlassian connector API read-back after current technical acceptance reviews; separate native browser evidence in evidence/jira/native-validation.json",
+  "project_key": "KAN",
+  "project_name": "My Data Science Team",
+  "board_id": 2,
+  "query": "project = KAN AND labels = \"procurement-process-intelligence\" ORDER BY key ASC",
+  "query_url": "https://mahirahmed.atlassian.net/issues?jql=project%20%3D%20KAN%20AND%20labels%20%3D%20%22procurement-process-intelligence%22%20ORDER%20BY%20key%20ASC",
+  "complete": true,
+  "issues": [
+    {
+      "key": "KAN-4",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-4",
+      "summary": "[PPI-E01] Trust the population and measurements",
+      "type": "Epic",
+      "parent": null,
+      "priority": "Highest",
+      "status": "Done",
+      "labels": [
+        "portfolio-ba-data-analyst",
+        "ppi-e01",
+        "procurement-process-intelligence"
+      ],
+      "description": "# Procurement Process Intelligence\n\n**Portfolio reference:** PPI-E01  \n**Business outcome:** BO-01\n\nEstablish source provenance, item-level grain and deterministic measures before interpreting a purchasing interval.\n\nIndependent public-data case study using the BPI Challenge 2019 purchasing event log. No client or stakeholder approval is claimed.\n\n## Completion criteria\n\nReview every child requirement against the repository evidence and preserve unmet acceptance gates. Items form an acceptance-review queue; they do not reconstruct past development history. Native application checks and business-user acceptance are tracked separately.\n\n## Portfolio files\n\n* README.md\n* docs/ba/PROJECT_CHARTER.md\n* docs/ba/REQUIREMENTS_TRACEABILITY.md\n* docs/RELEASE_VALIDATION.md\n\nPaths are relative to the project package; public repository links will be added after publication.\n\n## Technical acceptance review — 9 December 2026\n\nAll six child requirements, PPI-R01 through PPI-R06 (KAN-8 through KAN-13), have completed their actual technical acceptance reviews. Source provenance, item grain, population coverage, eligibility rules, calendar interval arithmetic and neutral complexity labels are supported by retained execution and reconciliation evidence. A fresh Jira query confirmed all six children Done before completing this epic.\n\nEvidence: `evidence/jira/requirement-review.json`, `evidence/source-review.json`, `evidence/source-reconciliation.json`, `evidence/release-data-checks.json` and `evidence/sql/integration-tests.json`.\n\nThis is completion of the measurement-quality epic, not acceptance of the remaining Tableau application gates or business-user sign-off. No historical development activity is reconstructed."
+    },
+    {
+      "key": "KAN-5",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-5",
+      "summary": "[PPI-E02] Make findings inspectable",
+      "type": "Epic",
+      "parent": null,
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "portfolio-ba-data-analyst",
+        "ppi-e02",
+        "procurement-process-intelligence"
+      ],
+      "description": "# Procurement Process Intelligence\n\n**Portfolio reference:** PPI-E02  \n**Business outcome:** BO-02\n\nHelp a reviewer compare segments and inspect the cases behind a finding without hiding coverage or uncertainty.\n\nIndependent public-data case study using the BPI Challenge 2019 purchasing event log. No client or stakeholder approval is claimed.\n\n## Completion criteria\n\nReview every child requirement against the repository evidence and preserve unmet acceptance gates. Items form an acceptance-review queue; they do not reconstruct past development history. Native application checks and business-user acceptance are tracked separately.\n\n## Portfolio files\n\n* README.md\n* docs/ba/PROJECT_CHARTER.md\n* docs/ba/REQUIREMENTS_TRACEABILITY.md\n* docs/RELEASE_VALIDATION.md\n\nPaths are relative to the project package; public repository links will be added after publication."
+    },
+    {
+      "key": "KAN-6",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-6",
+      "summary": "[PPI-E03] Translate evidence into a testable proposal",
+      "type": "Epic",
+      "parent": null,
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "portfolio-ba-data-analyst",
+        "ppi-e03",
+        "procurement-process-intelligence"
+      ],
+      "description": "# Procurement Process Intelligence\n\n**Portfolio reference:** PPI-E03  \n**Business outcome:** BO-03\n\nConnect observed evidence to requirements, a bounded process proposal and an honest evaluation plan.\n\nIndependent public-data case study using the BPI Challenge 2019 purchasing event log. No client or stakeholder approval is claimed.\n\n## Completion criteria\n\nReview every child requirement against the repository evidence and preserve unmet acceptance gates. Items form an acceptance-review queue; they do not reconstruct past development history. Native application checks and business-user acceptance are tracked separately.\n\n## Portfolio files\n\n* README.md\n* docs/ba/PROJECT_CHARTER.md\n* docs/ba/REQUIREMENTS_TRACEABILITY.md\n* docs/RELEASE_VALIDATION.md\n\nPaths are relative to the project package; public repository links will be added after publication."
+    },
+    {
+      "key": "KAN-7",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-7",
+      "summary": "[PPI-E04] Deliver a reproducible portfolio",
+      "type": "Epic",
+      "parent": null,
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "portfolio-ba-data-analyst",
+        "ppi-e04",
+        "procurement-process-intelligence"
+      ],
+      "description": "# Procurement Process Intelligence\n\n**Portfolio reference:** PPI-E04  \n**Business outcome:** BO-04\n\nPackage the SQL, workbooks, backlog and verification records so another analyst can reproduce and challenge the work.\n\nIndependent public-data case study using the BPI Challenge 2019 purchasing event log. No client or stakeholder approval is claimed.\n\n## Completion criteria\n\nReview every child requirement against the repository evidence and preserve unmet acceptance gates. Items form an acceptance-review queue; they do not reconstruct past development history. Native application checks and business-user acceptance are tracked separately.\n\n## Portfolio files\n\n* README.md\n* docs/ba/PROJECT_CHARTER.md\n* docs/ba/REQUIREMENTS_TRACEABILITY.md\n* docs/RELEASE_VALIDATION.md\n\nPaths are relative to the project package; public repository links will be added after publication."
+    },
+    {
+      "key": "KAN-8",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-8",
+      "summary": "[PPI-R01] Verify the public source and reconcile its population",
+      "type": "Task",
+      "parent": "KAN-4",
+      "priority": "Highest",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r01",
+        "procurement-process-intelligence",
+        "requirement-01"
+      ],
+      "description": "## User story\n\nAs a data analyst, I want a traceable public input so that I can reproduce the analysis and explain its permitted use.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R01\n* **Requirement:** R-01\n* **Acceptance test:** UAT-01\n* **MoSCoW:** Must\n* **Priority rationale:** Every later finding depends on using the correct input and population.\n\n## Acceptance criteria\n\n1. Given the documented BPI 2019 download, when its SHA-256 is calculated, then it matches the recorded source version before transformation.\n2. The parsed source reconciles to 1,595,923 events and 251,734 distinct purchase-order-item cases, or the release explicitly fails with the discrepancy.\n3. The source licence, attribution, Windows-1252 encoding and timestamp limitations are documented; comma and quote fields survive parsing.\n\n## Dependencies\n\nNone.\n\n## Repository evidence\n\n* `docs/DATA_SOURCE.md`\n* `data/provenance/source_metadata.json`\n* `data/provenance/source_profile.json`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* Pinned source SHA-256 matches the documented original before transformation.\n* Full source audit reconciles 1,595,923 events and 251,734 purchase-order-item cases.\n* Licence, attribution, Windows-1252 and timezone-free timestamps are documented; quoted CSV fields are tested.\n\n**Evidence reviewed:**\n\n* `data/provenance/source_metadata.json`\n* `evidence/source-review.json`\n* `evidence/source-reconciliation.json`\n* `docs/DATA_SOURCE.md`\n* `tests/csv.test.mjs`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-9",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-9",
+      "summary": "[PPI-R02] Preserve the purchase-order-item grain",
+      "type": "Task",
+      "parent": "KAN-4",
+      "priority": "Highest",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r02",
+        "procurement-process-intelligence",
+        "requirement-02"
+      ],
+      "description": "## User story\n\nAs a purchasing reviewer, I want separate records for separate order items so that multi-item orders do not distort the analysis.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R02\n* **Requirement:** R-02\n* **Acceptance test:** UAT-02\n* **MoSCoW:** Must\n* **Priority rationale:** Merging order items would change denominators and produce incorrect milestone relationships.\n\n## Acceptance criteria\n\n1. Case identifiers remain text and one output row represents exactly one scoped source case.\n2. A fixture containing two item IDs for the same purchase document produces two case rows.\n3. Labels distinguish item counts from purchase-document counts; no item-level total is described as a number of orders.\n\n## Dependencies\n\n* PPI-R01\n\n## Repository evidence\n\n* `docs/DATA_DICTIONARY.md`\n* `data/processed/case_metrics.csv`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* Case identifiers remain text; each scoped item has one case row.\n* Native fixture verifies SYN-SHARED-ORDER_00010 and \\_00020 remain separate cases for the same order.\n* Data dictionary and analytical labels distinguish order items from purchase documents.\n\n**Evidence reviewed:**\n\n* `evidence/source-reconciliation.json`\n* `evidence/sql/integration-tests.json`\n* `tests/fixtures/build-fixtures.mjs`\n* `docs/DATA_DICTIONARY.md`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-10",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-10",
+      "summary": "[PPI-R03] Show the full population and scoped coverage",
+      "type": "Task",
+      "parent": "KAN-4",
+      "priority": "High",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r03",
+        "procurement-process-intelligence",
+        "requirement-03"
+      ],
+      "description": "## User story\n\nAs an operations lead, I want to see how many items the duration baseline represents so that I do not generalise a selected sample to all procurement.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R03\n* **Requirement:** R-03\n* **Acceptance test:** UAT-03\n* **MoSCoW:** Must\n* **Priority rationale:** Coverage is necessary to interpret any duration ranking.\n\n## Acceptance criteria\n\n1. All four source categories remain in the population context and sum to 251,734 cases.\n2. The selected invoice-after-goods-receipt category contains 15,182 cases and 319,233 events.\n3. Every selected case appears exactly once in the additive eligibility coverage view, including complex and incomplete cases.\n\n## Dependencies\n\n* PPI-R01\n* PPI-R02\n\n## Repository evidence\n\n* `data/provenance/source_profile.json`\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `data/processed/case_metrics.csv`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* Four category counts sum to 251,734 cases.\n* Selected category reconciles to 15,182 cases and 319,233 events.\n* 5,984 eligible plus 9,198 excluded cases cover the complete selected population once.\n\n**Evidence reviewed:**\n\n* `data/provenance/source_profile.json`\n* `evidence/release-data-checks.json`\n* `evidence/management-brief.json`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-11",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-11",
+      "summary": "[PPI-R04] Apply deterministic eligibility and exclusion rules",
+      "type": "Task",
+      "parent": "KAN-4",
+      "priority": "Highest",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r04",
+        "procurement-process-intelligence",
+        "requirement-04"
+      ],
+      "description": "## User story\n\nAs a data analyst, I want explicit eligibility rules so that another reviewer can reconstruct each inclusion decision.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R04\n* **Requirement:** R-04\n* **Acceptance test:** UAT-04\n* **MoSCoW:** Must\n* **Priority rationale:** Hidden exclusions could make the baseline appear more representative or faster than it is.\n\n## Acceptance criteria\n\n1. The simple-flow rules and primary-reason precedence match the measurement contract; overlapping flags remain available.\n2. The reference dataset yields 5,984 eligible and 9,198 excluded scoped cases.\n3. Missing, repeated, changed, out-of-window and out-of-order fixture cases receive the specified flags and primary reasons.\n\n## Dependencies\n\n* PPI-R02\n* PPI-R03\n\n## Repository evidence\n\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `tests/fixtures/expected.json`\n* `data/processed/case_metrics.csv`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* Eligibility flags and primary-reason precedence match the measurement contract.\n* Reference outputs reproduce 5,984 eligible and 9,198 excluded scoped items.\n* Native fixtures cover missing, repeated, changed, out-of-window and out-of-order cases.\n\n**Evidence reviewed:**\n\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `evidence/sql/integration-tests.json`\n* `tests/fixtures/expected.json`\n* `evidence/release-data-checks.json`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-12",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-12",
+      "summary": "[PPI-R05] Measure recorded calendar intervals correctly",
+      "type": "Task",
+      "parent": "KAN-4",
+      "priority": "Highest",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r05",
+        "procurement-process-intelligence",
+        "requirement-05"
+      ],
+      "description": "## User story\n\nAs an analyst, I want correctly defined milestone intervals so that missing dates or timezone assumptions do not manufacture performance results.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R05\n* **Requirement:** R-05\n* **Acceptance test:** UAT-05\n* **MoSCoW:** Must\n* **Priority rationale:** Duration correctness is a release gate for every chart and scenario.\n\n## Acceptance criteria\n\n1. Eligible stage durations use recorded timestamp differences divided by 86,400 seconds per day and sum to the per-case total within documented numeric tolerance.\n2. Ineligible validated durations stay null; missing milestones never become zero, and negative intervals are flagged rather than clamped.\n3. Equal milestone timestamps can produce a valid zero interval and carry a tie flag; strict date parsing rejects impossible calendar dates.\n\n## Dependencies\n\n* PPI-R04\n\n## Repository evidence\n\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `data/processed/stage_metrics.csv`\n* `tests/fixtures/expected.json`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* Independent source reconciliation checks timestamp arithmetic and stage-to-total identities.\n* Ineligible durations remain null; reversed chronology is flagged rather than clamped.\n* Native SQL contracts verify zero-duration ties, impossible dates and invalid timestamp behaviour.\n\n**Evidence reviewed:**\n\n* `evidence/source-reconciliation.json`\n* `evidence/release-data-checks.json`\n* `evidence/sql/integration-tests.json`\n* `tests/sql/contracts.sql`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-13",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-13",
+      "summary": "[PPI-R06] Separate observed complexity from confirmed rework",
+      "type": "Task",
+      "parent": "KAN-4",
+      "priority": "High",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r06",
+        "procurement-process-intelligence",
+        "requirement-06"
+      ],
+      "description": "## User story\n\nAs a business analyst, I want neutral event-pattern labels so that legitimate partial transactions are not presented as process failures.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R06\n* **Requirement:** R-06\n* **Acceptance test:** UAT-06\n* **MoSCoW:** Must\n* **Priority rationale:** Unsupported causal labels would undermine the business recommendation.\n\n## Acceptance criteria\n\n1. Repeated milestones, change/reversal markers and other financial events are distinguishable in the data and dictionary.\n2. A repeated receipt fixture is not labelled proven rework, fraud or supplier fault.\n3. The recommendation acknowledges that legitimate posting, contract and partial-transaction explanations require operational review.\n\n## Dependencies\n\n* PPI-R04\n\n## Repository evidence\n\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `docs/ba/MANAGEMENT_BRIEF.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* Repeated milestones, change/reversal and other financial flags remain separate.\n* Repeated receipt fixtures receive neutral complexity labels, not proven rework or misconduct labels.\n* Measurement contract and management brief explicitly retain legitimate operational explanations.\n\n**Evidence reviewed:**\n\n* `docs/DATA_DICTIONARY.md`\n* `tests/fixtures/expected.json`\n* `evidence/sql/integration-tests.json`\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `docs/ba/MANAGEMENT_BRIEF.md`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-14",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-14",
+      "summary": "[PPI-R07] Compare spend areas with counts and coverage",
+      "type": "Task",
+      "parent": "KAN-5",
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r07",
+        "procurement-process-intelligence",
+        "requirement-07"
+      ],
+      "description": "## User story\n\nAs an operations lead, I want interval comparisons with sample sizes and coverage so that I can choose a sensible investigation target.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R07\n* **Requirement:** R-07\n* **Acceptance test:** UAT-07\n* **MoSCoW:** Must\n* **Priority rationale:** The proposed Sales review is based on sample context as well as interval length.\n\n## Acceptance criteria\n\n1. Segment statistics use eligible cases only, while scoped counts include the excluded cases for that segment.\n2. Sales reproduces 1,551 eligible out of 2,610 scoped items and a 29.03-day receipt-to-invoice median at two decimals.\n3. Logistics coverage is shown as 179 of 4,602 items; its longer simple-cohort median is not presented as evidence of worse overall performance.\n\n## Dependencies\n\n* PPI-R03\n* PPI-R05\n* PPI-R06\n\n## Repository evidence\n\n* `docs/ba/MANAGEMENT_BRIEF.md`\n* `evidence/management-brief.json`\n* `data/processed/case_metrics.csv`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** data and document checks pass native uat pending.\n\n* Eligible segment statistics and scoped denominators reconcile independently.\n* Sales reproduces 1,551 / 2,610 items and 29.03 recorded days; Logistics reproduces 179 / 4,602 items.\n* The brief explains coverage limits and does not treat the ranking as proof of worse overall performance.\n\n**Evidence reviewed:**\n\n* `evidence/management-brief.json`\n* `docs/ba/MANAGEMENT_BRIEF.md`\n* `docs/ba/UAT_PLAN.md`\n\n**Disposition:** To Do.\n\n* UAT-07 explicitly requires a native Tableau comparison and screenshot. This has not been observed.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-15",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-15",
+      "summary": "[PPI-R08] Inspect the events behind an individual case",
+      "type": "Task",
+      "parent": "KAN-5",
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r08",
+        "procurement-process-intelligence",
+        "requirement-08"
+      ],
+      "description": "## User story\n\nAs a reviewer, I want a case's recorded events and eligibility context so that I can challenge an aggregate finding.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R08\n* **Requirement:** R-08\n* **Acceptance test:** UAT-08\n* **MoSCoW:** Must\n* **Priority rationale:** Case inspection makes the aggregate claim auditable.\n\n## Acceptance criteria\n\n1. An exact case-ID lookup exposes the selected case's recorded events, timestamps and eligibility status.\n2. Tied timestamps use a documented stable display tie-break; the interface does not claim that it proves the actual business sequence.\n3. A complex case is inspectable without inventing receipt-to-invoice matching.\n\n## Dependencies\n\n* PPI-R02\n* PPI-R04\n* PPI-R05\n\n## Repository evidence\n\n* `data/processed/event_detail.csv.gz`\n* `docs/TABLEAU_USER_GUIDE.md`\n* `docs/TABLEAU_ACCEPTANCE.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** data checks pass native case lookup pending.\n\n* The event export reconciles to the source; recorded ties and complex histories remain present.\n* The stable event-ID display tie-break is documented without implying actual business sequence.\n* The shipped event export is data/processed/event_detail.csv.gz; npm run data:prepare restores the checksum-verified runtime CSV.\n\n**Evidence reviewed:**\n\n* `evidence/source-reconciliation.json`\n* `evidence/release-data-checks.json`\n* `data/processed/event_detail.csv.gz`\n* `docs/TABLEAU_ACCEPTANCE.md`\n\n**Disposition:** To Do.\n\n* Native Tableau exact-ID, tied-event and complex-case lookup have not been executed.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-16",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-16",
+      "summary": "[PPI-R09] Verify Tableau filters and empty results",
+      "type": "Task",
+      "parent": "KAN-5",
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r09",
+        "procurement-process-intelligence",
+        "requirement-09"
+      ],
+      "description": "## User story\n\nAs a dashboard user, I want clear filtering and a reset path so that I understand which population every number describes.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R09\n* **Requirement:** R-09\n* **Acceptance test:** UAT-09\n* **MoSCoW:** Must\n* **Priority rationale:** A correct formula can still mislead if controls select different populations.\n\n## Acceptance criteria\n\n1. Native Tableau checks record each control's scope and compare filtered counts with the underlying rows.\n2. An unmatched case-ID lookup or other empty selection displays an understandable empty result, not a misleading zero-duration KPI.\n3. Resetting controls restores the documented defaults without stale selections.\n\n## Dependencies\n\n* PPI-R07\n* PPI-R08\n\n## Repository evidence\n\n* `docs/TABLEAU_USER_GUIDE.md`\n* `docs/TABLEAU_ACCEPTANCE.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** not executed native tableau.\n\n* Filter scopes and expected empty/reset behaviour are specified.\n* Structural validation alone is insufficient to accept interaction behaviour.\n\n**Evidence reviewed:**\n\n* `docs/TABLEAU_ACCEPTANCE.md`\n* `evidence/tableau-runtime-attempt.json`\n\n**Disposition:** To Do.\n\n* Execute native Tableau filters, empty results and reset checks.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-17",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-17",
+      "summary": "[PPI-R10] Explain the reference and proposed processes",
+      "type": "Task",
+      "parent": "KAN-6",
+      "priority": "High",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r10",
+        "procurement-process-intelligence",
+        "requirement-10"
+      ],
+      "description": "## User story\n\nAs a business analyst, I want separate editable reference and proposed maps so that the suggested control is distinguishable from the observed process.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R10\n* **Requirement:** R-10\n* **Acceptance test:** UAT-10\n* **MoSCoW:** Must\n* **Priority rationale:** The process comparison explains what would change and where evidence is still needed.\n\n## Acceptance criteria\n\n1. Both process files open with editable shapes and connectors, and their previews have readable labels.\n2. The reference map does not invent a complete approval workflow from the event log.\n3. The proposed monitoring map includes operational review before an intervention and is labelled as a proposal.\n\n## Dependencies\n\n* PPI-R04\n* PPI-R06\n\n## Repository evidence\n\n* `diagrams/README.md`\n* `diagrams/01_reference_process.drawio`\n* `diagrams/02_proposed_monitoring_process.drawio`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* Both actual draw.io files were imported in diagrams.net with editable shapes and readable native rendering; current file hashes match that evidence.\n* The reference map does not invent a complete approval workflow.\n* The proposed map includes operational review before intervention and is labelled as a proposal.\n\n**Evidence reviewed:**\n\n* `evidence/drawio-native-validation.json`\n* `diagrams/01_reference_process.drawio`\n* `diagrams/02_proposed_monitoring_process.drawio`\n* `diagrams/README.md`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-18",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-18",
+      "summary": "[PPI-R11] Support the recommendation with a bounded pilot design",
+      "type": "Task",
+      "parent": "KAN-6",
+      "priority": "High",
+      "status": "In Progress",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r11",
+        "procurement-process-intelligence",
+        "requirement-11"
+      ],
+      "description": "## User story\n\nAs an operations lead, I want a recommendation with alternatives and evaluation rules so that an observed gap does not become an unsupported rollout decision.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R11\n* **Requirement:** R-11\n* **Acceptance test:** UAT-11\n* **MoSCoW:** Must\n* **Priority rationale:** The portfolio must demonstrate decision reasoning, not just dashboard production.\n\n## Acceptance criteria\n\n1. The Sales case-review recommendation links to its counts, interval statistics and selection limitations.\n2. The pilot states an operational decision gate, proposed ownership, guardrails, comparison approach and continue/revise/stop decision.\n3. No real stakeholder approval, implemented improvement, currency savings or causal effect is claimed.\n\n## Dependencies\n\n* PPI-R07\n* PPI-R10\n\n## Repository evidence\n\n* `docs/ba/MANAGEMENT_BRIEF.md`\n* `docs/ba/PILOT_DESIGN.md`\n* `docs/ba/DECISION_LOG.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass dependency pending.\n\n* The Sales recommendation links counts, interval statistics and selection limits.\n* The pilot includes a decision gate, proposed ownership, guardrails, comparison and continue/revise/stop decision.\n* No implemented improvement, client sign-off, realised savings or causal effect is claimed.\n\n**Evidence reviewed:**\n\n* `docs/ba/MANAGEMENT_BRIEF.md`\n* `docs/ba/PILOT_DESIGN.md`\n* `docs/ba/DECISION_LOG.md`\n\n**Disposition:** In Progress.\n\n* Preserve strict predecessor gate PPI-R07 / KAN-14 until its native Tableau comparison is accepted. The proposal's own criteria have passed.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-19",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-19",
+      "summary": "[PPI-R12] Reproduce the analytical tables in PostgreSQL",
+      "type": "Task",
+      "parent": "KAN-7",
+      "priority": "High",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r12",
+        "procurement-process-intelligence",
+        "requirement-12"
+      ],
+      "description": "## User story\n\nAs a reviewing analyst, I want executable SQL and setup instructions so that I can rebuild the results without a paid service.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R12\n* **Requirement:** R-12\n* **Acceptance test:** UAT-12\n* **MoSCoW:** Must\n* **Priority rationale:** Reproducibility demonstrates applied SQL and allows independent review.\n\n## Acceptance criteria\n\n1. The documented command runs the source transformation using PostgreSQL and produces the case, stage and event exports.\n2. The run records runtime and input provenance, and the setup uses a dedicated project database without modifying unrelated objects.\n3. Tested and untested operating systems are distinguished; credentials and absolute developer source paths are absent from published files.\n\n## Dependencies\n\n* PPI-R01\n* PPI-R04\n* PPI-R05\n\n## Repository evidence\n\n* `docs/RELEASE_VALIDATION.md`\n* `docs/DATA_DICTIONARY.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass.\n\n* The complete historical pipeline executed in native PostgreSQL 17.7 and produced the analytical exports.\n* Execution provenance, independent reconciliation, schema-ownership and rollback tests are retained.\n* Linux execution is distinguished from untested native Mac/Windows execution; the release payload scan found no credentials or absolute internal workspace paths.\n\n**Evidence reviewed:**\n\n* `evidence/sql/execution.json`\n* `evidence/sql/integration-tests.json`\n* `evidence/sql/migration-comparison.json`\n* `evidence/source-reconciliation.json`\n* `sql/README.md`\n* `docs/RELEASE_VALIDATION.md`\n\n**Disposition:** Done.  \nAll criteria and review prerequisites are supported by the retained evidence. This is technical acceptance, not client or business-user sign-off.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-20",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-20",
+      "summary": "[PPI-R13] Inspect the packaged Tableau workbook natively",
+      "type": "Task",
+      "parent": "KAN-7",
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r13",
+        "procurement-process-intelligence",
+        "requirement-13"
+      ],
+      "description": "## User story\n\nAs a recruiter reviewing the project, I want a self-contained editable dashboard so that I can inspect its findings without broken data paths.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R13\n* **Requirement:** R-13\n* **Acceptance test:** UAT-13\n* **MoSCoW:** Must\n* **Priority rationale:** XML validity alone cannot establish that a Tableau dashboard works or looks correct.\n\n## Acceptance criteria\n\n1. The packaged workbook contains its required extract data and passes package/schema checks.\n2. A native Tableau opening test inspects all sheets and dashboards for data resolution, calculations, labels and layout.\n3. The release record keeps native rendering, automated checks and any public publication status separate.\n\n## Dependencies\n\n* PPI-R09\n* PPI-R12\n\n## Repository evidence\n\n* `tableau/Procurement_Process_Intelligence.twbx`\n* `docs/TABLEAU_ACCEPTANCE.md`\n* `docs/RELEASE_VALIDATION.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** package pass native open pending.\n\n* 639 schema/package checks pass and three deliberately broken workbooks are rejected.\n* Native runtime and publication limitations are stated separately.\n\n**Evidence reviewed:**\n\n* `evidence/tableau-validation.json`\n* `evidence/tableau-negative-validation.json`\n* `evidence/tableau-runtime-attempt.json`\n* `docs/TABLEAU_ACCEPTANCE.md`\n\n**Disposition:** To Do.\n\n* Open and inspect all sheets and dashboards in native Tableau.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-21",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-21",
+      "summary": "[PPI-R14] Calculate the hypothetical scenario per case",
+      "type": "Task",
+      "parent": "KAN-5",
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r14",
+        "procurement-process-intelligence",
+        "requirement-14"
+      ],
+      "description": "## User story\n\nAs an analyst, I want a transparent stage-reduction sensitivity test so that I can explain how an assumption changes the selected cohort's total interval.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R14\n* **Requirement:** R-14\n* **Acceptance test:** UAT-14\n* **MoSCoW:** Must\n* **Priority rationale:** Reducing a separately aggregated stage median would produce an invalid scenario total.\n\n## Acceptance criteria\n\n1. A selected stage reduction from 0% to 50% is applied to each eligible case before the revised total median is calculated.\n2. At 0%, revised results equal baseline; 10% and 50% agree with independent per-case arithmetic for the same selected cohort.\n3. Assumptions and population are visible; the result is not labelled a forecast, labour saving or achieved benefit.\n\n## Dependencies\n\n* PPI-R05\n* PPI-R07\n\n## Repository evidence\n\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `docs/TABLEAU_USER_GUIDE.md`\n* `docs/ba/UAT_PLAN.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** arithmetic and excel pass native tableau uat pending.\n\n* SQL and Excel apply the selected reduction to each case before the revised median.\n* 0%, 10% and 50% arithmetic checks pass; native Excel displayed the expected Sales results.\n* Assumptions and cohort are explicit and are not described as a forecast or achieved benefit.\n\n**Evidence reviewed:**\n\n* `evidence/sql/integration-tests.json`\n* `evidence/excel/validation.json`\n* `evidence/excel/reopened-validation.json`\n* `evidence/excel/native-web-validation.json`\n* `docs/ba/UAT_PLAN.md`\n\n**Disposition:** To Do.\n\n* UAT-14 also requires native Tableau stage, filter and scenario control checks. These remain unexecuted.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-22",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-22",
+      "summary": "[PPI-R15] Explain the decisions in a junior analyst walkthrough",
+      "type": "Task",
+      "parent": "KAN-6",
+      "priority": "Medium",
+      "status": "To Do",
+      "labels": [
+        "portfolio-ba-data-analyst",
+        "ppi-r15",
+        "procurement-process-intelligence",
+        "requirement-15",
+        "should"
+      ],
+      "description": "## User story\n\nAs the portfolio author, I want a clear walkthrough so that I can explain what I built and defend the analytical choices in an interview.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R15\n* **Requirement:** R-15\n* **Acceptance test:** UAT-15\n* **MoSCoW:** Should\n* **Priority rationale:** Clear explanation improves reviewability but does not supersede data or native-application release gates.\n\n## Acceptance criteria\n\n1. The guide explains the business question, item-level grain, cohort choice and Sales recommendation in plain language.\n2. The author can discuss three analytical choices and at least one limitation without reading code aloud.\n3. Any practice walkthrough is labelled as practice and does not imply a hiring-manager interview or stakeholder sign-off occurred.\n\n## Dependencies\n\n* PPI-R11\n* PPI-R12\n\n## Repository evidence\n\n* `README.md`\n* `docs/LEARNING_GUIDE.md`\n* `docs/ba/MANAGEMENT_BRIEF.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** guide delivered author practice not observed.\n\n* The learning guide explains the business question, grain, cohort choice, recommendation and limitations.\n* No hiring-manager interview or stakeholder sign-off is claimed.\n\n**Evidence reviewed:**\n\n* `docs/LEARNING_GUIDE.md`\n* `docs/ba/MANAGEMENT_BRIEF.md`\n\n**Disposition:** To Do.\n\n* Mahir's own explanation of three analytical decisions and one limitation has not been observed. Personal practice remains for his later review.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-23",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-23",
+      "summary": "[PPI-R16] Validate the Excel analysis and scenario workbook",
+      "type": "Task",
+      "parent": "KAN-7",
+      "priority": "High",
+      "status": "In Progress",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r16",
+        "procurement-process-intelligence",
+        "requirement-16"
+      ],
+      "description": "## User story\n\nAs a business reviewer, I want an editable spreadsheet extract with reconciliations and formulas so that I can check the analysis using familiar tools.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R16\n* **Requirement:** R-16\n* **Acceptance test:** UAT-16\n* **MoSCoW:** Must\n* **Priority rationale:** The spreadsheet adds inspectable business analysis and must remain practical without desktop-only paid features.\n\n## Acceptance criteria\n\n1. The workbook states its 15,182-case coverage index and 1,551-eligible-Sales-case scenario population and reconciles them to versioned analytical outputs.\n2. Structured Excel Tables, formula-based summaries and a per-case scenario are present; 0%, 10% and 50% checks use the same cohort and show no formula errors.\n3. Native Excel for web opening, Table filtering and recalculation are recorded separately from offline formula and file validation. Native PivotTable creation is an optional manual exercise and is not claimed as delivered.\n\n## Dependencies\n\n* PPI-R12\n* PPI-R14\n\n## Repository evidence\n\n* `docs/ba/MEASUREMENT_CONTRACT.md`\n* `docs/RELEASE_VALIDATION.md`\n* `data/processed/case_metrics.csv`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** pass dependency pending.\n\n* The final workbook reconciles all 15,182 case-index rows and 1,551 eligible Sales rows.\n* Structured Tables, formulas, per-case scenarios and 0% / 10% / 50% checks pass.\n* Native Excel opening, filtering, recalculation, layout and save/reopen were observed; native and offline evidence remain separate. Optional PivotTable practice is not claimed.\n\n**Evidence reviewed:**\n\n* `evidence/excel/package-validation.json`\n* `evidence/excel/validation.json`\n* `evidence/excel/reopened-validation.json`\n* `evidence/excel/native-web-validation.json`\n* `evidence/excel/guide-title-check.json`\n\n**Disposition:** In Progress.\n\n* Preserve strict predecessor gate PPI-R14 / KAN-21 until its native Tableau scenario checks are accepted. The Excel requirement's own criteria have passed.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    },
+    {
+      "key": "KAN-24",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-24",
+      "summary": "[PPI-R17] Import and inspect the requirements backlog in Jira",
+      "type": "Task",
+      "parent": "KAN-7",
+      "priority": "High",
+      "status": "Done",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r17",
+        "procurement-process-intelligence",
+        "requirement-17"
+      ],
+      "description": "## User story\n\nAs a business analyst, I want traceable work items with acceptance evidence so that delivery status can be reviewed against the requirements.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R17\n* **Requirement:** R-17\n* **Acceptance test:** UAT-17\n* **MoSCoW:** Must\n* **Priority rationale:** A prepared CSV demonstrates analysis artifacts; verified live use is a separate requirement for a claim of Jira implementation.\n\n## Acceptance criteria\n\n1. Local validation confirms 4 epics and 18 Task work items containing user stories, unique IDs, valid parents, requirements/UAT mappings and safe CSV round trips.\n2. Actual Jira import creates the intended hierarchy once; real Jira keys and import results are recorded after checking the live board.\n3. A documented workflow example preserves evidence for transitions; no fabricated completed work history, stakeholders or approvals is added.\n\n## Dependencies\n\nNone.\n\n## Repository evidence\n\n* `jira/README.md`\n* `jira/BACKLOG.md`\n* `jira/validation.json`\n* `docs/ba/UAT_PLAN.md`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Recorded technical review — 9 December 2026\n\n* Created through the Atlassian connector in project KAN: 4 epics and 18 Task work items containing user stories. No CSV import was executed.\n* Read back all 22 records and confirmed portfolio references, summaries, types, priorities, acceptance text and all 18 parent relationships.\n* Verified all 33 directed Blocks links against the source dependency graph.\n* Board 2 API returned all 22 portfolio records; board configuration has To Do, In Progress and Done columns.\n* This review item moved from To Do to In Progress using an actual Jira workflow transition while review was underway.\n* Evidence files: jira/live-key-map.json, jira/live-verification.json and jira/LIVE_BACKLOG.md in the project package.\n\n**Native Jira acceptance completed — 9 December 2026:** the signed-in Jira interface was inspected during this review. The procurement-filtered board displayed 18 requirement cards (17 To Do and this item In Progress before acceptance); epics are represented through parent grouping and the issue list. The three unrelated onboarding items were filtered out, not deleted.\n\n* KAN-4 showed all six intended children, KAN-8 through KAN-13, with their priorities.\n* KAN-14 showed the user story, R-07/UAT-07 traceability, three readable numbered acceptance criteria and parent KAN-5.\n* KAN-14's six linked items displayed the correct directions: blocks KAN-16, KAN-18 and KAN-21; is blocked by KAN-10, KAN-12 and KAN-13.\n* This item showed parent KAN-7, the existing review evidence and its actual In Progress status before completion.\n* Genuine cropped screenshots and the check record are retained under evidence/jira/. They are native Jira captures, not recreated mock-ups.\n\nThe representative visual checks complement full API checks of all 22 records, 18 parents, 54 criteria and 33 directed links. This is technical acceptance of the Jira backlog (UAT-17), not business-user or client sign-off. Excel, Tableau and public release checks are tracked separately."
+    },
+    {
+      "key": "KAN-25",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-25",
+      "summary": "[PPI-R18] Reconcile SQL outputs and matching workbook selections",
+      "type": "Task",
+      "parent": "KAN-7",
+      "priority": "High",
+      "status": "To Do",
+      "labels": [
+        "must",
+        "portfolio-ba-data-analyst",
+        "ppi-r18",
+        "procurement-process-intelligence",
+        "requirement-18"
+      ],
+      "description": "## User story\n\nAs an independent reviewer, I want cross-checks at record and aggregate level so that consistent-looking charts cannot conceal a data transformation error.\n\n## Traceability and priority\n\n* **Portfolio reference:** PPI-R18\n* **Requirement:** R-18\n* **Acceptance test:** UAT-18\n* **MoSCoW:** Must\n* **Priority rationale:** Cross-artifact consistency protects the recommendation during the tool migration.\n\n## Acceptance criteria\n\n1. SQL output counts, keys, flags and measures agree with independently established reference results under documented ordering and numeric rules.\n2. Excel and Tableau checks use identical cases, selected stages and reduction fractions when comparing aggregates.\n3. Unexpected differences fail validation and are preserved as defects until a recorded retest explains the resolution.\n\n## Dependencies\n\n* PPI-R12\n* PPI-R13\n* PPI-R16\n\n## Repository evidence\n\n* `docs/RELEASE_VALIDATION.md`\n* `data/processed/case_metrics.csv`\n* `evidence/management-brief.json`\n\nPaths are relative to the project package. Public repository links will be added after publication.\n\n## Review policy\n\nThis Task contains a user story because the chosen Jira project supports Task as its standard work type. It is part of an acceptance-review queue. Record actual results and evidence before moving it to Done; native application checks and business-user acceptance remain separate. This independent public-data case study does not claim real stakeholder approval or an implemented client improvement.\n\n## Technical acceptance review — 9 December 2026\n\n**Own criteria:** sql and excel pass native tableau comparison pending.\n\n* Record-level SQL reconciliation and Excel population/scenario checks pass.\n* Unexpected differences fail checks and resolved defects retain retest evidence.\n\n**Evidence reviewed:**\n\n* `evidence/source-reconciliation.json`\n* `evidence/sql/migration-comparison.json`\n* `evidence/excel/native-web-validation.json`\n* `evidence/tableau-runtime-attempt.json`\n\n**Disposition:** To Do.\n\n* Compare identical case, stage and reduction selections in native Tableau and Excel. R13 and R16 remain open.\n\nThe review was performed now against existing evidence; no past development dates, effort or stakeholder approvals are reconstructed. The complete assessment is in `evidence/jira/requirement-review.json`."
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "KAN-8",
+      "to": "KAN-9",
+      "id": "10000"
+    },
+    {
+      "from": "KAN-8",
+      "to": "KAN-10",
+      "id": "10001"
+    },
+    {
+      "from": "KAN-8",
+      "to": "KAN-19",
+      "id": "10019"
+    },
+    {
+      "from": "KAN-9",
+      "to": "KAN-10",
+      "id": "10002"
+    },
+    {
+      "from": "KAN-9",
+      "to": "KAN-11",
+      "id": "10003"
+    },
+    {
+      "from": "KAN-9",
+      "to": "KAN-15",
+      "id": "10010"
+    },
+    {
+      "from": "KAN-10",
+      "to": "KAN-11",
+      "id": "10004"
+    },
+    {
+      "from": "KAN-10",
+      "to": "KAN-14",
+      "id": "10007"
+    },
+    {
+      "from": "KAN-11",
+      "to": "KAN-12",
+      "id": "10005"
+    },
+    {
+      "from": "KAN-11",
+      "to": "KAN-13",
+      "id": "10006"
+    },
+    {
+      "from": "KAN-11",
+      "to": "KAN-15",
+      "id": "10011"
+    },
+    {
+      "from": "KAN-11",
+      "to": "KAN-17",
+      "id": "10015"
+    },
+    {
+      "from": "KAN-11",
+      "to": "KAN-19",
+      "id": "10020"
+    },
+    {
+      "from": "KAN-12",
+      "to": "KAN-14",
+      "id": "10008"
+    },
+    {
+      "from": "KAN-12",
+      "to": "KAN-15",
+      "id": "10012"
+    },
+    {
+      "from": "KAN-12",
+      "to": "KAN-19",
+      "id": "10021"
+    },
+    {
+      "from": "KAN-12",
+      "to": "KAN-21",
+      "id": "10024"
+    },
+    {
+      "from": "KAN-13",
+      "to": "KAN-14",
+      "id": "10009"
+    },
+    {
+      "from": "KAN-13",
+      "to": "KAN-17",
+      "id": "10016"
+    },
+    {
+      "from": "KAN-14",
+      "to": "KAN-16",
+      "id": "10013"
+    },
+    {
+      "from": "KAN-14",
+      "to": "KAN-18",
+      "id": "10017"
+    },
+    {
+      "from": "KAN-14",
+      "to": "KAN-21",
+      "id": "10025"
+    },
+    {
+      "from": "KAN-15",
+      "to": "KAN-16",
+      "id": "10014"
+    },
+    {
+      "from": "KAN-16",
+      "to": "KAN-20",
+      "id": "10022"
+    },
+    {
+      "from": "KAN-17",
+      "to": "KAN-18",
+      "id": "10018"
+    },
+    {
+      "from": "KAN-18",
+      "to": "KAN-22",
+      "id": "10026"
+    },
+    {
+      "from": "KAN-19",
+      "to": "KAN-20",
+      "id": "10023"
+    },
+    {
+      "from": "KAN-19",
+      "to": "KAN-22",
+      "id": "10027"
+    },
+    {
+      "from": "KAN-19",
+      "to": "KAN-23",
+      "id": "10028"
+    },
+    {
+      "from": "KAN-19",
+      "to": "KAN-25",
+      "id": "10030"
+    },
+    {
+      "from": "KAN-20",
+      "to": "KAN-25",
+      "id": "10031"
+    },
+    {
+      "from": "KAN-21",
+      "to": "KAN-23",
+      "id": "10029"
+    },
+    {
+      "from": "KAN-23",
+      "to": "KAN-25",
+      "id": "10032"
+    }
+  ],
+  "board": {
+    "issue_keys": [
+      "KAN-4",
+      "KAN-5",
+      "KAN-6",
+      "KAN-7",
+      "KAN-8",
+      "KAN-9",
+      "KAN-10",
+      "KAN-11",
+      "KAN-12",
+      "KAN-13",
+      "KAN-14",
+      "KAN-15",
+      "KAN-16",
+      "KAN-17",
+      "KAN-18",
+      "KAN-19",
+      "KAN-20",
+      "KAN-21",
+      "KAN-22",
+      "KAN-23",
+      "KAN-24",
+      "KAN-25"
+    ],
+    "columns": [
+      "To Do",
+      "In Progress",
+      "Done"
+    ],
+    "complete": true
+  },
+  "workflow_example": {
+    "key": "KAN-24",
+    "from": "To Do",
+    "to": "In Progress",
+    "transition_id": "21",
+    "observed_in_changelog": "2026-12-09T18:30-0500",
+    "reason": "Actual Jira implementation review underway."
+  },
+  "technical_acceptance": {
+    "key": "KAN-24",
+    "from": "In Progress",
+    "to": "Done",
+    "transition_id": "31",
+    "observed_in_changelog": "2026-12-09T20:13-0500",
+    "evidence": "evidence/jira/native-validation.json",
+    "scope": "Technical acceptance of Jira backlog UAT-17; no business-user or client sign-off."
+  },
+  "requirement_review": {
+    "evidence": "evidence/jira/requirement-review.json",
+    "requirements_done": 9,
+    "requirements_in_progress": 2,
+    "requirements_to_do": 7,
+    "epics_done": 1
+  },
+  "review_transitions": [
+    {
+      "key": "KAN-8",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:23-0500"
+    },
+    {
+      "key": "KAN-8",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-9",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-9",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-10",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-10",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-11",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-11",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-12",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-12",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-13",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-13",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-17",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-17",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-18",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-19",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-19",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-23",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-24",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T18:30-0500"
+    },
+    {
+      "key": "KAN-24",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:13-0500"
+    },
+    {
+      "key": "KAN-4",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:25-0500"
+    },
+    {
+      "key": "KAN-4",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:25-0500"
+    }
+  ]
+}

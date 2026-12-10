@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "observed_date": "2026-12-09",
+  "timezone": "America/Toronto",
+  "verification_scope": "Captured live Jira API response against the prepared requirements; this command is offline and does not refresh Jira.",
+  "creation_method": "Atlassian connector createJiraIssue; no CSV import executed",
+  "project_key": "KAN",
+  "board_id": 2,
+  "source_sha256": "7cdcb273cbe7cd8804feafc395bc0e930d6cbb18843d057e54385c9664168609",
+  "snapshot_sha256": "f813475a93ffa1b2e3d655b73a4a8bf195a635cc9fe8c1318b40695c31afd41c",
+  "native_evidence_sha256": "8f064c9b654446a7c4d2ed16888964e54935dc172c1893008b7a65392bdd97bd",
+  "requirement_review_sha256": "81a02c8b81bcf76cf3fc819e027a0efb390ecc074466ea9bb982c058e23bec6c",
+  "requirement_status_counts": {
+    "Done": 9,
+    "To Do": 7,
+    "In Progress": 2
+  },
+  "counts": {
+    "epics": 4,
+    "requirement_tasks": 18,
+    "parent_relationships": 18,
+    "acceptance_criteria": 54,
+    "directed_dependency_links": 33,
+    "board_items": 22
+  },
+  "checks": [
+    "complete query result",
+    "unique real keys and portfolio references",
+    "summaries and work types",
+    "priorities and labels",
+    "all epic parents",
+    "user stories and every acceptance criterion",
+    "requirement/UAT and artifact references",
+    "exact directed Blocks dependency set",
+    "board API membership and column configuration",
+    "real To Do to In Progress review example",
+    "technical acceptance transition to Done",
+    "native review record and private capture manifest; hashes checked only for locally available captures",
+    "per-requirement review evidence and open-gate reasons",
+    "strict Done prerequisites and actual status transitions"
+  ],
+  "independent_live_read_review": {
+    "date": "2026-12-09",
+    "status": "PASS",
+    "discrepancies": 0,
+    "scope": "Separate scoped issue search and board API query confirmed all 22 records, 18 parents, 54 criteria and 33 directed links."
+  },
+  "workflow_example": {
+    "key": "KAN-24",
+    "from": "To Do",
+    "to": "In Progress",
+    "transition_id": "21",
+    "observed_in_changelog": "2026-12-09T18:30-0500",
+    "reason": "Actual Jira implementation review underway."
+  },
+  "technical_acceptance": {
+    "key": "KAN-24",
+    "from": "In Progress",
+    "to": "Done",
+    "transition_id": "31",
+    "observed_in_changelog": "2026-12-09T20:13-0500",
+    "evidence": "evidence/jira/native-validation.json",
+    "scope": "Technical acceptance of Jira backlog UAT-17; no business-user or client sign-off."
+  },
+  "requirement_review": {
+    "evidence": "evidence/jira/requirement-review.json",
+    "requirements_done": 9,
+    "requirements_in_progress": 2,
+    "requirements_to_do": 7,
+    "epics_done": 1
+  },
+  "native_rendered_jira_inspection": "PASS",
+  "native_evidence": "evidence/jira/native-validation.json",
+  "capture_distribution": {
+    "policy": "private-review-package",
+    "public_capture_bytes": false,
+    "declared_captures": 6,
+    "manifest_status": "PASS",
+    "byte_verification": "Only locally available private captures are hash-checked; omitted bytes cannot be verified from the public checkout."
+  },
+  "business_user_acceptance": "NOT_RUN",
+  "public_jira_access_changed": false,
+  "limitations": [
+    "This offline command checks saved evidence; it does not repeat browser interaction.",
+    "Native screenshot bytes are retained privately and are not distributed. Their public hash metadata does not prove omitted image contents.",
+    "Native rendering was inspected on representative views; full field coverage is provided by API verification.",
+    "Snapshot is a dated record; Jira can change after collection.",
+    "Acceptance queue status does not reconstruct development history.",
+    "Jira technical acceptance does not establish business-user acceptance or other applications passing."
+  ]
+}

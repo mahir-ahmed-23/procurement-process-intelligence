@@ -1,0 +1,87 @@
+{
+  "nativeExcelWeb": "NOT_RUN",
+  "nativePivotTable": "NOT_CREATED",
+  "reason": "Current authoring API documents unreliable PivotTable XLSX export; formula summaries and real Excel Tables are delivered.",
+  "inputSha256": "154b1f0d1dbd249d55338884cc18e79f8e95548d6d23e3f48560abe209e287ce",
+  "scopedCases": 15182,
+  "salesEligibleCases": 1551,
+  "scenarioTests": [
+    {
+      "stage": "PO to receipt",
+      "rate": 0,
+      "median": 55.43888888888889,
+      "status": "PASS"
+    },
+    {
+      "stage": "PO to receipt",
+      "rate": 0.1,
+      "median": 54.99465277777778,
+      "status": "PASS"
+    },
+    {
+      "stage": "PO to receipt",
+      "rate": 0.5,
+      "median": 53.28090277777778,
+      "status": "PASS"
+    },
+    {
+      "stage": "Receipt to invoice",
+      "rate": 0,
+      "median": 55.43888888888889,
+      "status": "PASS"
+    },
+    {
+      "stage": "Receipt to invoice",
+      "rate": 0.1,
+      "median": 51.91027777777778,
+      "status": "PASS"
+    },
+    {
+      "stage": "Receipt to invoice",
+      "rate": 0.5,
+      "median": 37.67881944444445,
+      "status": "PASS"
+    },
+    {
+      "stage": "Invoice to clear",
+      "rate": 0,
+      "median": 55.43888888888889,
+      "status": "PASS"
+    },
+    {
+      "stage": "Invoice to clear",
+      "rate": 0.1,
+      "median": 54.03916666666667,
+      "status": "PASS"
+    },
+    {
+      "stage": "Invoice to clear",
+      "rate": 0.5,
+      "median": 44.871875,
+      "status": "PASS"
+    },
+    {
+      "invalidRate": null,
+      "status": "PASS"
+    },
+    {
+      "invalidRate": -0.01,
+      "status": "PASS"
+    },
+    {
+      "invalidRate": 0.51,
+      "status": "PASS"
+    },
+    {
+      "invalidRate": "bad",
+      "status": "PASS"
+    },
+    {
+      "invalidStage": true,
+      "status": "PASS"
+    }
+  ],
+  "checks": "PASS",
+  "cachedScenarioMedian": 51.91027777777778,
+  "cachedHistoricalMedian": 55.43888888888889
+}

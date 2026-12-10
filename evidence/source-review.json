@@ -1,0 +1,136 @@
+{
+  "purpose": "Independent source review; does not replace the SQL transformation",
+  "source": "data/raw/BPI_Challenge_2019.csv",
+  "sourceEncoding": "windows-1252",
+  "totals": {
+    "events": 1595923,
+    "duplicateEventIds": 0,
+    "emptyCaseIds": 0,
+    "conflictingCaseAttributeEvents": 0,
+    "invalidTimestampEvents": 0,
+    "cases": 251734
+  },
+  "categoryCaseCounts": {
+    "3-way match, invoice before GR": 221010,
+    "3-way match, invoice after GR": 15182,
+    "2-way match": 1044,
+    "Consignment": 14498
+  },
+  "purchaseOrderItemCreationYears": {
+    "2018": 251352,
+    "2019": 382
+  },
+  "equalTimestampEventsWithinCase": 233463,
+  "decreasingTimestampEventsWithinCaseInFileOrder": 0,
+  "dateContextExceptions": [
+    {
+      "year": "1948",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates invoice",
+      "events": 5,
+      "cases": 5
+    },
+    {
+      "year": "1948",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates debit memo",
+      "events": 5,
+      "cases": 5
+    },
+    {
+      "year": "1993",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates invoice",
+      "events": 9,
+      "cases": 9
+    },
+    {
+      "year": "2001",
+      "category": "3-way match, invoice after GR",
+      "activity": "Vendor creates debit memo",
+      "events": 3,
+      "cases": 3
+    },
+    {
+      "year": "2001",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates debit memo",
+      "events": 10,
+      "cases": 10
+    },
+    {
+      "year": "2001",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates invoice",
+      "events": 8,
+      "cases": 8
+    },
+    {
+      "year": "2001",
+      "category": "3-way match, invoice after GR",
+      "activity": "Vendor creates invoice",
+      "events": 1,
+      "cases": 1
+    },
+    {
+      "year": "2008",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates invoice",
+      "events": 33,
+      "cases": 33
+    },
+    {
+      "year": "2008",
+      "category": "3-way match, invoice after GR",
+      "activity": "Vendor creates invoice",
+      "events": 12,
+      "cases": 12
+    },
+    {
+      "year": "2015",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates invoice",
+      "events": 1,
+      "cases": 1
+    },
+    {
+      "year": "2015",
+      "category": "3-way match, invoice after GR",
+      "activity": "Vendor creates invoice",
+      "events": 2,
+      "cases": 1
+    },
+    {
+      "year": "2016",
+      "category": "3-way match, invoice after GR",
+      "activity": "Vendor creates invoice",
+      "events": 5,
+      "cases": 2
+    },
+    {
+      "year": "2016",
+      "category": "3-way match, invoice before GR",
+      "activity": "Vendor creates invoice",
+      "events": 1,
+      "cases": 1
+    },
+    {
+      "year": "2020",
+      "category": "3-way match, invoice after GR",
+      "activity": "Vendor creates invoice",
+      "events": 2,
+      "cases": 2
+    }
+  ],
+  "dateContextExceptionDefinition": "Year before 2017 or after 2019; review flag, not proof that a source event is invalid",
+  "timestampSemantics": "No timezone in source CSV; epoch values used internally only as numerical encodings of naive timestamps",
+  "checks": {
+    "exactPublisherEvents": true,
+    "exactPublisherCases": true,
+    "eventIdsUnique": true,
+    "caseIdsPresent": true,
+    "relevantCaseAttributesConsistent": true,
+    "validTimestampSyntaxAndCalendarDates": true
+  },
+  "status": "passed"
+}

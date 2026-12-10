@@ -1,0 +1,37 @@
+{
+  "name": "procurement-process-intelligence",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Procurement process analysis with PostgreSQL, Excel, Tableau and a traceable Jira requirements backlog.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "pretest": "node scripts/prepare-data.mjs",
+    "test": "node --test tests/csv.test.mjs tests/prepare-data.test.mjs jira/import.test.mjs",
+    "test:tableau": "node tableau/scripts/test-validator.mjs",
+    "precheck:release": "node scripts/prepare-data.mjs",
+    "check:release": "node tests/validate-release.mjs",
+    "check:source": "node --max-old-space-size=2048 tests/audit-source.mjs",
+    "precheck:reconciliation": "node scripts/prepare-data.mjs",
+    "check:reconciliation": "node tests/reconcile-source.mjs",
+    "check:tableau": "java tableau/scripts/ValidateWorkbook.java tableau/Procurement_Process_Intelligence.twb tableau/schema/twb_2026.2.0.xsd",
+    "check:links": "node scripts/check-links.mjs",
+    "pretableau:prepare": "node scripts/prepare-data.mjs",
+    "tableau:prepare": "node tableau/scripts/prepare-data.mjs",
+    "data:prepare": "node scripts/prepare-data.mjs",
+    "data:download": "node scripts/download-data.mjs",
+    "diagrams:build": "node diagrams/build-diagrams.mjs",
+    "pipeline": "node scripts/run-pipeline.mjs",
+    "test:sql": "node tests/sql/run-tests.mjs",
+    "check:jira": "node jira/validate-import.mjs && node jira/verify-live-snapshot.mjs",
+    "excel:prepare": "node excel/prepare-data.mjs",
+    "check:excel-data": "node excel/prepare-data.mjs --check",
+    "check:excel": "python3 excel/validate-workbook.py",
+    "tableau:build": "node tableau/scripts/build-workbook.mjs",
+    "precheck:provenance": "node scripts/prepare-data.mjs",
+    "check:provenance": "node scripts/check-provenance.mjs"
+  },
+  "license": "MIT"
+}

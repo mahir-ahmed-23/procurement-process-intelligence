@@ -1,0 +1,98 @@
+name: Portfolio quality checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  artifacts:
+    name: Validate artifacts (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Set up Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Restore and verify compressed historical export
+        run: npm run data:prepare
+      - name: Test CSV parser, data preparation and Jira import rules
+        run: npm test
+      - name: Verify native execution and export provenance
+        run: npm run check:provenance
+      - name: Validate analytical exports
+        run: npm run check:release
+      - name: Check Excel extracts against analytical data
+        run: npm run check:excel-data
+      - name: Validate saved Excel workbook
+        run: python excel/validate-workbook.py
+      - name: Validate Jira backlog and traceability
+        run: npm run check:jira
+      - name: Prepare Tableau source data
+        run: npm run tableau:prepare
+      - name: Validate Tableau schema and package
+        run: npm run check:tableau
+      - name: Check deliberate workbook defects are rejected
+        run: npm run test:tableau
+      - name: Check documentation links
+        run: npm run check:links
+
+  postgres:
+    name: Execute PostgreSQL boundary and safety tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: procurement_portfolio
+          POSTGRES_USER: portfolio_ci
+          # Ephemeral CI-only password; this service contains synthetic fixtures.
+          POSTGRES_PASSWORD: portfolio_ci_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portfolio_ci -d procurement_portfolio"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: portfolio_ci
+      PGDATABASE: procurement_portfolio
+      PGPASSWORD: portfolio_ci_test_only
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Install native PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Execute fixture, scenario and safe-rerun checks
+        run: npm run test:sql
+
+# These jobs verify committed artifacts and execute real PostgreSQL on fixtures.
+# Native Excel/Tableau rendering, Jira acceptance and publication are separate.
+# The full 527 MB historical source is reconciled locally and is not committed.

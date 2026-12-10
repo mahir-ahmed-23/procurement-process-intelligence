@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "testedGitTree": "e06e1984be03d6b85a98934cac41d18099d0eb70",
+  "environment": "Linux; fresh Git-tree extraction into a directory containing spaces",
+  "sourceDownloadRequired": false,
+  "rawSourceIncluded": false,
+  "runtimeBinariesIncluded": false,
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/csv.test.mjs",
+        "jira/import.test.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-provenance.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tests/validate-release.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "jira/validate-import.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-links.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "excel/prepare-data.mjs",
+        "--check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "excel/validate-workbook.py"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tableau/scripts/prepare-data.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "java",
+        "tableau/scripts/ValidateWorkbook.java",
+        "tableau/Procurement_Process_Intelligence.twb",
+        "tableau/schema/twb_2026.2.0.xsd"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tableau/scripts/test-validator.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tests/sql/run-tests.mjs"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "nativePostgreSQLFixture": {
+    "status": "passed",
+    "assertions": 555,
+    "cases": 17,
+    "events": 73
+  },
+  "scope": "Fresh-package artifact and PostgreSQL fixture execution. Separate full-source evidence covers the historical run. Does not establish Windows/macOS execution, native Excel/Tableau rendering or Jira publication.",
+  "postCheckChanges": "This package report and its documentation link are added after the tested tree; any subsequent Jira state documents have their own verification."
+}

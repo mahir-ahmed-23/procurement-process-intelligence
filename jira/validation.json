@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "epics": 4,
+  "stories": 18,
+  "requirements": 18,
+  "requirement_work_type": "Task",
+  "rows": 22,
+  "artifact_references": 26,
+  "csv_sha256": "cbb3f78dc8fdf499317d1460f19cb42324e119f9b4d88811a640f78001b74d64",
+  "source_sha256": "7cdcb273cbe7cd8804feafc395bc0e930d6cbb18843d057e54385c9664168609",
+  "checks": [
+    "unique IDs and portfolio references",
+    "Epic to Task hierarchy with user-story content",
+    "parents before children",
+    "complete requirement and UAT mappings",
+    "non-circular dependencies",
+    "criteria and priority rationale",
+    "repository artifacts exist",
+    "CSV text and newlines round trip exactly",
+    "readable backlog matches source",
+    "initial acceptance statuses are To Do"
+  ],
+  "live_jira_creation": "NOT_COVERED_BY_THIS_CHECK",
+  "live_evidence": "jira/live-verification.json",
+  "native_board_inspection": "NOT_COVERED_BY_THIS_CHECK",
+  "business_user_acceptance": "NOT_COVERED_BY_THIS_CHECK",
+  "limitation": "Local structure validation does not contact Jira. Consult the separate live verification record for actual creation, hierarchy and dependency checks; neither this result nor API verification establishes native UI rendering or stakeholder acceptance."
+}

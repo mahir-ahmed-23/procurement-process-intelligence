@@ -6,11 +6,11 @@ Which purchasing cases should an operations team investigate first, and what evi
 
 This independent portfolio case study turns a public purchase-to-pay event log into a reproducible analysis and a testable business proposal. It combines SQL transformations, an Excel decision workbook, a Tableau dashboard and a Jira requirements backlog.
 
-**Status:** review candidate with a live Jira backlog: 4 epics and 18 requirement Tasks in the personal KAN project. [Live keys and evidence](jira/LIVE_BACKLOG.md) are available alongside the readable backlog. Native Excel/Tableau checks, Jira visual acceptance and public publication remain separate gates; see the [release validation record](docs/RELEASE_VALIDATION.md).
+**Status:** review candidate with verified Excel for the web calculations and a live Jira backlog: 4 epics and 18 requirement Tasks. Jira's board, hierarchy, criteria and dependency display have been inspected; its technical acceptance task is complete. Tableau native acceptance and public publication remain tracked in the [release validation record](docs/RELEASE_VALIDATION.md).
 
 ![Excel workbook overview showing cohort coverage and the Sales scenario](evidence/excel/Overview.png)
 
-*Preview rendered from the Excel workbook. Native Excel for web acceptance is recorded separately.*
+*Preview rendered from the workbook. Separate [native validation evidence](evidence/excel/README.md) records the tested file and observed Excel for the web results; native screenshot bytes are retained in the private review package.*
 
 ## Review in five minutes
 
@@ -59,9 +59,12 @@ Start with the [SQL setup](sql/README.md). It explains the dedicated local datab
 
 The project requires no paid subscription. Excel uses features intended for Excel for web; Jira uses features available on Jira Free. Node.js utilities download and verify files and run the pipeline; Java validates the Tableau file structure. Those utilities support reproducibility and are not additional analytical platforms.
 
+The largest analytical export is stored as [event_detail.csv.gz](data/processed/event_detail.csv.gz). Run `npm run data:prepare` after cloning to restore its exact checksum-verified CSV bytes; `npm test` and data-dependent npm checks also prepare it automatically. The native SQL manifest and Tableau workbook data are unchanged. See the [packaging verification](evidence/data-packaging-validation.json).
+
 For the delivered files, with Node.js 22+ and Java 17+:
 
 ```sh
+npm run data:prepare
 npm test
 npm run check:provenance
 npm run check:release

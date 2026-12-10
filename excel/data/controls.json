@@ -1,0 +1,22 @@
+{
+  "source": "data/processed/case_metrics.csv",
+  "sha256": "154b1f0d1dbd249d55338884cc18e79f8e95548d6d23e3f48560abe209e287ce",
+  "filters": {
+    "case_index": "All scoped cases; selected five fields only",
+    "sales": "eligible = 1 AND spend_area = 'Sales'; all matching cases, sorted by original input order"
+  },
+  "scopedCases": 15182,
+  "scopedEvents": 319233,
+  "eligibleCases": 5984,
+  "salesScopedCases": 2610,
+  "salesEligibleCases": 1551,
+  "salesVendors": 46,
+  "salesCompanies": 1,
+  "salesTotalDaysSum": 86731.25069444443,
+  "salesMedianDays": 55.43888888888889,
+  "nominalTimeUnits": "Recorded calendar days. No time zone or working calendar is supplied.",
+  "sourceTitle": "BPI Challenge 2019",
+  "sourceAuthor": "Boudewijn van Dongen",
+  "license": "CC BY 4.0",
+  "sourceDoi": "https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1"
+}

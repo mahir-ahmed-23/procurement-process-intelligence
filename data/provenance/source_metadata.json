@@ -1,0 +1,29 @@
+{
+  "metadata_url": "https://api.figshare.com/v2/articles/12715853",
+  "retrieved_date": "2026-12-09",
+  "title": "BPI Challenge 2019",
+  "doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+  "published_date": "2019-01-31T00:00:00Z",
+  "authors": [
+    {
+      "name": "Boudewijn van Dongen"
+    }
+  ],
+  "license": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "files": [
+    {
+      "id": 24072995,
+      "name": "BPI_Challenge_2019.xes",
+      "size": 728558522,
+      "download_url": "https://ndownloader.figshare.com/files/24072995",
+      "computed_md5": "4eb909242351193a61e1c15b9c3cc814"
+    }
+  ],
+  "csv_archive_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/02/BPIChallenge2019CSV.zip",
+  "csv_publisher_page": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/",
+  "note": "The metadata record describes the XES original. This project uses the CSV conversion linked by the official challenge page; its pinned hashes were computed on the downloaded CSV release."
+}

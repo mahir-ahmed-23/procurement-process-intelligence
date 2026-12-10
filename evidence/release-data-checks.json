@@ -1,0 +1,25 @@
+{
+  "check": "Independent validation of shipped PostgreSQL CSV outputs",
+  "status": "passed",
+  "selectedCaseCount": 15182,
+  "selectedEventCount": 319233,
+  "eligibleCaseCount": 5984,
+  "eligibleCasesWithTiedMilestones": 159,
+  "cohortCounts": {
+    "Eligible": 5984,
+    "Repeated milestone": 2393,
+    "Missing milestone": 5508,
+    "Change or reversal": 1245,
+    "Outside analysis window": 52
+  },
+  "stageRowCount": 17952,
+  "stageLabels": [
+    "Goods receipt to invoice",
+    "Invoice to clearance",
+    "PO to goods receipt"
+  ],
+  "eventDetailRows": 319233,
+  "eventDetailTimestampTies": 213076,
+  "assertions": 7609912,
+  "scope": "CSV parsing, grain, coverage, flags, chronology, denominator reconciliation, duration arithmetic and complete event-detail multiplicity. Equal timestamps are counted as ties and are not treated as evidence of event order. This is not a Tableau rendering check or proof of business causation."
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "Exact populated-cell address, value, formula expression and formula-cache comparison with the native-tested layout revision.",
+  "baselineSha256": "3679aaffbc96572f805b904a8b8ce74a0bbcddbc3207894ebd0c07153703fbaf",
+  "finalSha256": "1135587934f9b9a8a23c2885fea2898d5bb0abf34954e8ffbada7b093aa0b766",
+  "populatedCellsCompared": 94816,
+  "unchangedPopulatedCells": 94815,
+  "onlyChange": {
+    "sheet": "START.HERE",
+    "cell": "B2",
+    "before": "Start here | For your agent (and you)",
+    "after": "Workbook guide"
+  },
+  "formulasAndCachesUnchanged": true
+}

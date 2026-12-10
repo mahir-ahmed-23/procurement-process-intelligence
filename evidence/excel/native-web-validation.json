@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "timezone": "America/Toronto",
+  "application": "Microsoft Excel for the web",
+  "environment": "Cloud Chrome browser; existing institutional Microsoft account",
+  "status": "PASS_CORE_NATIVE_REVIEW",
+  "final_workbook": "excel/Procurement_Analysis_Workbook.xlsx",
+  "final_workbook_sha256": "1135587934f9b9a8a23c2885fea2898d5bb0abf34954e8ffbada7b093aa0b766",
+  "layout_revision_sha256": "3679aaffbc96572f805b904a8b8ce74a0bbcddbc3207894ebd0c07153703fbaf",
+  "revision_scope": "Full interaction review on layout revision; final revision changes only START.HERE!B2 to Workbook guide. Exact saved-cell comparison is guide-title-check.json. Final revision separately opened, title verified, 50% and restored 10% recalculated, Overview and all nine reconciliation results inspected.",
+  "observations": [
+    {
+      "check": "Opening",
+      "result": "PASS",
+      "observed": "Six worksheets open without a repair prompt; Arial recognized; no missing-font or performance banner on opening."
+    },
+    {
+      "check": "Layout",
+      "result": "PASS",
+      "observed": "All six sheets inspected. Overview and Scenario titles, notes and charts fit the reviewed 1363-pixel browser viewport at 100%. Detail tables scroll; field headers remain frozen."
+    },
+    {
+      "check": "Receipt-to-invoice scenario",
+      "result": "PASS",
+      "displayed_median_days": {
+        "0%": "55.44",
+        "10%": "51.91",
+        "50%": "37.68",
+        "blank": "n.a.",
+        "0% after blank": "55.44"
+      },
+      "scope": "Layout revision; final revision separately repeated 50% and restored 10%."
+    },
+    {
+      "check": "Interval dropdown",
+      "result": "PASS",
+      "observed": "Native dropdown offers PO to receipt, Receipt to invoice and Invoice to clear; default restored. Original native review also observed 10% alternative medians 54.99 and 54.04; subsequent revisions preserve all formula expressions."
+    },
+    {
+      "check": "Source-table filter",
+      "result": "PASS",
+      "observed": "Enabled Home / Sort & Filter / Create Filter in CaseIndex. Selected Sales. Native status shows 2,610 of 15,182 records found. Cleared filter afterward; IDs retain underscores and leading text representation."
+    },
+    {
+      "check": "Checks sheet",
+      "result": "PASS",
+      "observed": "All nine rows Match; every displayed difference zero. Verified both layout and final revisions."
+    },
+    {
+      "check": "Charts",
+      "result": "PASS_RENDERING",
+      "observed": "Overview interval chart and Scenario historical/hypothetical chart render with correct default values and labels. Chart editing was not tested."
+    },
+    {
+      "check": "Save and reopen",
+      "result": "PASS",
+      "observed": "Layout revision saved and browser reloaded. Receipt to invoice, 10%, 55.44 historical and 51.91 hypothetical persisted; chart and per-case rows rendered."
+    },
+    {
+      "check": "Final guide title",
+      "result": "PASS",
+      "observed": "Final uploaded file START.HERE!B2 reads Workbook guide."
+    }
+  ],
+  "resolved_native_defects": [
+    "Unavailable Helvetica Neue replaced with Arial",
+    "Frozen column split clipping long titles removed; frozen header rows retained",
+    "Excess empty formatting reduced from 86,152 to 949 cells",
+    "Summary charts resized/repositioned within review viewport"
+  ],
+  "not_tested": [
+    "Native desktop Excel",
+    "PivotTable creation or refresh (no saved PivotTable included)",
+    "Chart editing",
+    "DOI destination opening from within Excel",
+    "Every Microsoft account plan or browser"
+  ],
+  "evidence_notes": [
+    "Screenshots contain public portfolio analysis. Private account email addresses and private document URLs are not included in this record.",
+    "Authoring-engine automated reports are distinct from this native application observation.",
+    "Native check operated uploaded review copies; the repository workbook remains the reproducible builder output.",
+    "Native screenshot bytes are retained in the private review package. This repository distributes capture filenames and SHA-256 hashes, not the images."
+  ],
+  "screenshots": [
+    {
+      "path": "evidence/excel/excel-overview.jpg",
+      "sha256": "4e9e17a8ecf9f83cd633ce63251f31512425e67497be78b86c1457d3bc582f0e",
+      "revision": "final",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    },
+    {
+      "path": "evidence/excel/excel-scenario.jpg",
+      "sha256": "5e897432cef375155eef8a9bfdd740dc8de6607c93f9de59bf8982361380aa2a",
+      "revision": "final",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    },
+    {
+      "path": "evidence/excel/excel-checks-final.jpg",
+      "sha256": "91b9bf558d208e483382097eb149bcdf70304dc43b7cef105c9a41b660bb4d1f",
+      "revision": "final",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    },
+    {
+      "path": "evidence/excel/excel-filter.jpg",
+      "sha256": "018d43ef07d4ff13c40a5f41149ae64bf94c1b8ea9d0ecd03e728a73b464b660",
+      "revision": "layout",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    }
+  ],
+  "capture_distribution": {
+    "policy": "private-review-package",
+    "public_capture_bytes": false,
+    "public_metadata": "Capture filenames and SHA-256 hashes are retained for traceability. Screenshot bytes are not distributed in this repository.",
+    "verification": "When a private capture is available locally its hash may be checked; a public checkout can validate the manifest but cannot verify omitted capture bytes."
+  }
+}

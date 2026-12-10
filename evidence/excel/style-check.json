@@ -1,0 +1,132 @@
+{
+  "workbook": "excel/Procurement_Analysis_Workbook.xlsx",
+  "expected": "Arial",
+  "pass": true,
+  "checked": {
+    "titleRanges": 6,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 6,
+    "cells": 94816,
+    "ordinaryTableRows": 23,
+    "charts": 2,
+    "chartThemeDefault": 2,
+    "chartTypefaces": 8
+  },
+  "titleRanges": {
+    "Overview!B2:K2": {
+      "expectedColumns": 10,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Scenario!B2:L2": {
+      "expectedColumns": 11,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Case index!B2:K2": {
+      "expectedColumns": 10,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Sales data!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Checks!B2:F2": {
+      "expectedColumns": 5,
+      "missing": [],
+      "extendsTo": []
+    },
+    "START.HERE!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    }
+  },
+  "gutters": {
+    "Overview": {
+      "A": {
+        "storedWidth": "2.7109375",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Scenario": {
+      "A": {
+        "storedWidth": "2.7109375",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Case index": {
+      "A": {
+        "storedWidth": "2.7109375",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Sales data": {
+      "A": {
+        "storedWidth": "2.7109375",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Checks": {
+      "A": {
+        "storedWidth": "2.7109375",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "START.HERE": {
+      "A": {
+        "storedWidth": "2.7109375",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    }
+  },
+  "resultBodies": {
+    "Scenario!C11:D14": 7,
+    "Overview!H10:H13": 4
+  },
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [
+    "Overview!B18:E18",
+    "Overview!B9:C9",
+    "Scenario!B10:D10"
+  ],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "Overview": {
+      "bodySizePt": 10,
+      "checkedCells": 98
+    },
+    "Scenario": {
+      "bodySizePt": 10,
+      "checkedCells": 7
+    },
+    "Checks": {
+      "bodySizePt": 10,
+      "checkedCells": 36
+    },
+    "START.HERE": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    }
+  },
+  "violations": {},
+  "examples": {},
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+  "printLayout": {
+    "pass": true,
+    "mismatchedParts": []
+  }
+}

@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "timezone": "America/Toronto",
+  "review_type": "Technical acceptance review against current criteria, UAT plan and retained execution evidence",
+  "policy": "Preserve strict Blocks dependencies; own-criteria passes with an unaccepted prerequisite remain In Progress. No client or business-user sign-off is implied.",
+  "requirements": [
+    {
+      "reference": "PPI-R01",
+      "key": "KAN-8",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Pinned source SHA-256 matches the documented original before transformation.",
+        "Full source audit reconciles 1,595,923 events and 251,734 purchase-order-item cases.",
+        "Licence, attribution, Windows-1252 and timezone-free timestamps are documented; quoted CSV fields are tested."
+      ],
+      "evidence": [
+        "data/provenance/source_metadata.json",
+        "evidence/source-review.json",
+        "evidence/source-reconciliation.json",
+        "docs/DATA_SOURCE.md",
+        "tests/csv.test.mjs"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R02",
+      "key": "KAN-9",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Case identifiers remain text; each scoped item has one case row.",
+        "Native fixture verifies SYN-SHARED-ORDER_00010 and _00020 remain separate cases for the same order.",
+        "Data dictionary and analytical labels distinguish order items from purchase documents."
+      ],
+      "evidence": [
+        "evidence/source-reconciliation.json",
+        "evidence/sql/integration-tests.json",
+        "tests/fixtures/build-fixtures.mjs",
+        "docs/DATA_DICTIONARY.md"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R03",
+      "key": "KAN-10",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Four category counts sum to 251,734 cases.",
+        "Selected category reconciles to 15,182 cases and 319,233 events.",
+        "5,984 eligible plus 9,198 excluded cases cover the complete selected population once."
+      ],
+      "evidence": [
+        "data/provenance/source_profile.json",
+        "evidence/release-data-checks.json",
+        "evidence/management-brief.json"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R04",
+      "key": "KAN-11",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Eligibility flags and primary-reason precedence match the measurement contract.",
+        "Reference outputs reproduce 5,984 eligible and 9,198 excluded scoped items.",
+        "Native fixtures cover missing, repeated, changed, out-of-window and out-of-order cases."
+      ],
+      "evidence": [
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "evidence/sql/integration-tests.json",
+        "tests/fixtures/expected.json",
+        "evidence/release-data-checks.json"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R05",
+      "key": "KAN-12",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Independent source reconciliation checks timestamp arithmetic and stage-to-total identities.",
+        "Ineligible durations remain null; reversed chronology is flagged rather than clamped.",
+        "Native SQL contracts verify zero-duration ties, impossible dates and invalid timestamp behaviour."
+      ],
+      "evidence": [
+        "evidence/source-reconciliation.json",
+        "evidence/release-data-checks.json",
+        "evidence/sql/integration-tests.json",
+        "tests/sql/contracts.sql"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R06",
+      "key": "KAN-13",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Repeated milestones, change/reversal and other financial flags remain separate.",
+        "Repeated receipt fixtures receive neutral complexity labels, not proven rework or misconduct labels.",
+        "Measurement contract and management brief explicitly retain legitimate operational explanations."
+      ],
+      "evidence": [
+        "docs/DATA_DICTIONARY.md",
+        "tests/fixtures/expected.json",
+        "evidence/sql/integration-tests.json",
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "docs/ba/MANAGEMENT_BRIEF.md"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R07",
+      "key": "KAN-14",
+      "target": "To Do",
+      "own_criteria": "DATA_AND_DOCUMENT_CHECKS_PASS_NATIVE_UAT_PENDING",
+      "findings": [
+        "Eligible segment statistics and scoped denominators reconcile independently.",
+        "Sales reproduces 1,551 / 2,610 items and 29.03 recorded days; Logistics reproduces 179 / 4,602 items.",
+        "The brief explains coverage limits and does not treat the ranking as proof of worse overall performance."
+      ],
+      "evidence": [
+        "evidence/management-brief.json",
+        "docs/ba/MANAGEMENT_BRIEF.md",
+        "docs/ba/UAT_PLAN.md"
+      ],
+      "remaining": [
+        "UAT-07 explicitly requires a native Tableau comparison and screenshot. This has not been observed."
+      ]
+    },
+    {
+      "reference": "PPI-R08",
+      "key": "KAN-15",
+      "target": "To Do",
+      "own_criteria": "DATA_CHECKS_PASS_NATIVE_CASE_LOOKUP_PENDING",
+      "findings": [
+        "The event export reconciles to the source; recorded ties and complex histories remain present.",
+        "The stable event-ID display tie-break is documented without implying actual business sequence.",
+        "The shipped event export is data/processed/event_detail.csv.gz; npm run data:prepare restores the checksum-verified runtime CSV."
+      ],
+      "evidence": [
+        "evidence/source-reconciliation.json",
+        "evidence/release-data-checks.json",
+        "data/processed/event_detail.csv.gz",
+        "docs/TABLEAU_ACCEPTANCE.md"
+      ],
+      "remaining": [
+        "Native Tableau exact-ID, tied-event and complex-case lookup have not been executed."
+      ]
+    },
+    {
+      "reference": "PPI-R09",
+      "key": "KAN-16",
+      "target": "To Do",
+      "own_criteria": "NOT_EXECUTED_NATIVE_TABLEAU",
+      "findings": [
+        "Filter scopes and expected empty/reset behaviour are specified.",
+        "Structural validation alone is insufficient to accept interaction behaviour."
+      ],
+      "evidence": [
+        "docs/TABLEAU_ACCEPTANCE.md",
+        "evidence/tableau-runtime-attempt.json"
+      ],
+      "remaining": [
+        "Execute native Tableau filters, empty results and reset checks."
+      ]
+    },
+    {
+      "reference": "PPI-R10",
+      "key": "KAN-17",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Both actual draw.io files were imported in diagrams.net with editable shapes and readable native rendering; current file hashes match that evidence.",
+        "The reference map does not invent a complete approval workflow.",
+        "The proposed map includes operational review before intervention and is labelled as a proposal."
+      ],
+      "evidence": [
+        "evidence/drawio-native-validation.json",
+        "diagrams/01_reference_process.drawio",
+        "diagrams/02_proposed_monitoring_process.drawio",
+        "diagrams/README.md"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R11",
+      "key": "KAN-18",
+      "target": "In Progress",
+      "own_criteria": "PASS_DEPENDENCY_PENDING",
+      "findings": [
+        "The Sales recommendation links counts, interval statistics and selection limits.",
+        "The pilot includes a decision gate, proposed ownership, guardrails, comparison and continue/revise/stop decision.",
+        "No implemented improvement, client sign-off, realised savings or causal effect is claimed."
+      ],
+      "evidence": [
+        "docs/ba/MANAGEMENT_BRIEF.md",
+        "docs/ba/PILOT_DESIGN.md",
+        "docs/ba/DECISION_LOG.md"
+      ],
+      "remaining": [
+        "Preserve strict predecessor gate PPI-R07 / KAN-14 until its native Tableau comparison is accepted. The proposal's own criteria have passed."
+      ]
+    },
+    {
+      "reference": "PPI-R12",
+      "key": "KAN-19",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "The complete historical pipeline executed in native PostgreSQL 17.7 and produced the analytical exports.",
+        "Execution provenance, independent reconciliation, schema-ownership and rollback tests are retained.",
+        "Linux execution is distinguished from untested native Mac/Windows execution; the release payload scan found no credentials or absolute internal workspace paths."
+      ],
+      "evidence": [
+        "evidence/sql/execution.json",
+        "evidence/sql/integration-tests.json",
+        "evidence/sql/migration-comparison.json",
+        "evidence/source-reconciliation.json",
+        "sql/README.md",
+        "docs/RELEASE_VALIDATION.md"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R13",
+      "key": "KAN-20",
+      "target": "To Do",
+      "own_criteria": "PACKAGE_PASS_NATIVE_OPEN_PENDING",
+      "findings": [
+        "639 schema/package checks pass and three deliberately broken workbooks are rejected.",
+        "Native runtime and publication limitations are stated separately."
+      ],
+      "evidence": [
+        "evidence/tableau-validation.json",
+        "evidence/tableau-negative-validation.json",
+        "evidence/tableau-runtime-attempt.json",
+        "docs/TABLEAU_ACCEPTANCE.md"
+      ],
+      "remaining": [
+        "Open and inspect all sheets and dashboards in native Tableau."
+      ]
+    },
+    {
+      "reference": "PPI-R14",
+      "key": "KAN-21",
+      "target": "To Do",
+      "own_criteria": "ARITHMETIC_AND_EXCEL_PASS_NATIVE_TABLEAU_UAT_PENDING",
+      "findings": [
+        "SQL and Excel apply the selected reduction to each case before the revised median.",
+        "0%, 10% and 50% arithmetic checks pass; native Excel displayed the expected Sales results.",
+        "Assumptions and cohort are explicit and are not described as a forecast or achieved benefit."
+      ],
+      "evidence": [
+        "evidence/sql/integration-tests.json",
+        "evidence/excel/validation.json",
+        "evidence/excel/reopened-validation.json",
+        "evidence/excel/native-web-validation.json",
+        "docs/ba/UAT_PLAN.md"
+      ],
+      "remaining": [
+        "UAT-14 also requires native Tableau stage, filter and scenario control checks. These remain unexecuted."
+      ]
+    },
+    {
+      "reference": "PPI-R15",
+      "key": "KAN-22",
+      "target": "To Do",
+      "own_criteria": "GUIDE_DELIVERED_AUTHOR_PRACTICE_NOT_OBSERVED",
+      "findings": [
+        "The learning guide explains the business question, grain, cohort choice, recommendation and limitations.",
+        "No hiring-manager interview or stakeholder sign-off is claimed."
+      ],
+      "evidence": [
+        "docs/LEARNING_GUIDE.md",
+        "docs/ba/MANAGEMENT_BRIEF.md"
+      ],
+      "remaining": [
+        "Mahir's own explanation of three analytical decisions and one limitation has not been observed. Personal practice remains for his later review."
+      ]
+    },
+    {
+      "reference": "PPI-R16",
+      "key": "KAN-23",
+      "target": "In Progress",
+      "own_criteria": "PASS_DEPENDENCY_PENDING",
+      "findings": [
+        "The final workbook reconciles all 15,182 case-index rows and 1,551 eligible Sales rows.",
+        "Structured Tables, formulas, per-case scenarios and 0% / 10% / 50% checks pass.",
+        "Native Excel opening, filtering, recalculation, layout and save/reopen were observed; native and offline evidence remain separate. Optional PivotTable practice is not claimed."
+      ],
+      "evidence": [
+        "evidence/excel/package-validation.json",
+        "evidence/excel/validation.json",
+        "evidence/excel/reopened-validation.json",
+        "evidence/excel/native-web-validation.json",
+        "evidence/excel/guide-title-check.json"
+      ],
+      "remaining": [
+        "Preserve strict predecessor gate PPI-R14 / KAN-21 until its native Tableau scenario checks are accepted. The Excel requirement's own criteria have passed."
+      ]
+    },
+    {
+      "reference": "PPI-R17",
+      "key": "KAN-24",
+      "target": "Done",
+      "own_criteria": "PASS",
+      "findings": [
+        "Local files and full API read-back cover 4 epics, 18 requirement Tasks, 18 parents, 54 criteria and 33 directed dependencies.",
+        "Representative native board, hierarchy, criteria and dependency views passed; genuine screenshots are retained.",
+        "Actual To Do to In Progress to Done transitions are recorded without invented work history or client approval."
+      ],
+      "evidence": [
+        "jira/validation.json",
+        "jira/live-verification.json",
+        "evidence/jira/native-validation.json"
+      ],
+      "remaining": []
+    },
+    {
+      "reference": "PPI-R18",
+      "key": "KAN-25",
+      "target": "To Do",
+      "own_criteria": "SQL_AND_EXCEL_PASS_NATIVE_TABLEAU_COMPARISON_PENDING",
+      "findings": [
+        "Record-level SQL reconciliation and Excel population/scenario checks pass.",
+        "Unexpected differences fail checks and resolved defects retain retest evidence."
+      ],
+      "evidence": [
+        "evidence/source-reconciliation.json",
+        "evidence/sql/migration-comparison.json",
+        "evidence/excel/native-web-validation.json",
+        "evidence/tableau-runtime-attempt.json"
+      ],
+      "remaining": [
+        "Compare identical case, stage and reduction selections in native Tableau and Excel. R13 and R16 remain open."
+      ]
+    }
+  ],
+  "actual_workflow_transitions": [
+    {
+      "key": "KAN-8",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:23-0500"
+    },
+    {
+      "key": "KAN-8",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-9",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-9",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-10",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-10",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-11",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-11",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-12",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-12",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-13",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-13",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-17",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-17",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-18",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-19",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-19",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-23",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:24-0500"
+    },
+    {
+      "key": "KAN-24",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T18:30-0500"
+    },
+    {
+      "key": "KAN-24",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:13-0500"
+    },
+    {
+      "key": "KAN-4",
+      "from": "To Do",
+      "to": "In Progress",
+      "observed_in_changelog": "2026-12-09T20:25-0500"
+    },
+    {
+      "key": "KAN-4",
+      "from": "In Progress",
+      "to": "Done",
+      "observed_in_changelog": "2026-12-09T20:25-0500"
+    }
+  ],
+  "epic_review": {
+    "reference": "PPI-E01",
+    "key": "KAN-4",
+    "target": "Done",
+    "reason": "All six child requirements PPI-R01 through PPI-R06 passed technical acceptance. A fresh Jira read confirmed all children Done before completing the epic."
+  },
+  "observed_requirement_status_counts": {
+    "Done": 9,
+    "In Progress": 2,
+    "To Do": 7
+  },
+  "screenshots": [
+    {
+      "file": "evidence/jira/jira-board-technical-review.jpg",
+      "sha256": "bcbd2b0164f450bd4bc541a09a88c9c8eea388f4bf8ee1c6fff31eae698c59a1",
+      "observation": "Native procurement-filtered board after actual reviews: 7 To Do, 2 In Progress and 9 Done requirement cards.",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    }
+  ],
+  "capture_distribution": {
+    "policy": "private-review-package",
+    "public_capture_bytes": false,
+    "public_metadata": "Capture filenames and SHA-256 hashes are retained for traceability. Screenshot bytes are not distributed in this repository.",
+    "verification": "When a private capture is available locally its hash may be checked; a public checkout can validate the manifest but cannot verify omitted capture bytes."
+  }
+}

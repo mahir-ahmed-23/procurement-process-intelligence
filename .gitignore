@@ -1,0 +1,23 @@
+data/raw/
+data/staging/
+data/sql-output/
+data/sql-fixture/
+data/processed/event_detail.csv
+data/processed/.event-detail-*/
+tableau/Data/
+**/.DS_Store
+**/node_modules/
+runtime/
+*.log
+!evidence/sql/*.log
+*.tmp
+*.bak
+.env
+.env.*
+!.env.example
+*.pgpass
+pgpass.conf
+
+# Native application captures remain private; public metadata records hashes.
+evidence/excel/*.jpg
+evidence/jira/*.jpg

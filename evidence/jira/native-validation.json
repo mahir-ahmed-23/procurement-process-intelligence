@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "observed_date": "2026-12-09",
+  "timezone": "America/Toronto",
+  "application": "Jira Cloud, authenticated Chrome browser",
+  "site": "https://mahirahmed.atlassian.net",
+  "project_key": "KAN",
+  "board_id": 2,
+  "method": "Live browser interaction and screenshot inspection, followed by API status read-back. Representative rendering checks complement complete API coverage.",
+  "checks": [
+    {
+      "id": "J01",
+      "status": "PASS",
+      "check": "Procurement-filtered board",
+      "observed": "PPI search showed 18 requirement cards: 17 To Do and KAN-24 In Progress before acceptance; the three unrelated onboarding Tasks were excluded by search, not deleted. Epics are not counted as task cards."
+    },
+    {
+      "id": "J02",
+      "status": "PASS",
+      "check": "Epic-child hierarchy",
+      "observed": "KAN-4 expanded to all six children, KAN-8 through KAN-13, with priorities and unassigned state visible."
+    },
+    {
+      "id": "J03",
+      "status": "PASS",
+      "check": "Requirement rendering and traceability",
+      "observed": "KAN-14 showed its user story, R-07 / UAT-07 / Must traceability, three readable numbered criteria, priority High and parent KAN-5."
+    },
+    {
+      "id": "J04",
+      "status": "PASS",
+      "check": "Dependency direction",
+      "observed": "KAN-14 displayed all six links: blocks KAN-16, KAN-18 and KAN-21; is blocked by KAN-10, KAN-12 and KAN-13."
+    },
+    {
+      "id": "J05",
+      "status": "PASS",
+      "check": "Review work item",
+      "observed": "KAN-24 showed parent KAN-7, the full review description and actual In Progress state before technical acceptance."
+    },
+    {
+      "id": "J06",
+      "status": "PASS",
+      "check": "Actual acceptance workflow",
+      "observed": "After the visual checks, KAN-24 recorded the evidence and transitioned In Progress to Done through the Jira connector. Fresh read-back and changelog confirmed Done at 20:13 America/Toronto. A subsequent native board inspection showed 17 To Do, 0 In Progress and KAN-24 as the one Done card."
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "evidence/jira/jira-board-in-progress.jpg",
+      "sha256": "7d67a2b7e1202fb94a6aac6911dec5acedebcdf6c7fa3edef6d3635f779a0e52",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    },
+    {
+      "file": "evidence/jira/jira-epic-children.jpg",
+      "sha256": "cbdbb0edc4cfc3b5b9f509c84de39720577ba81b1b56384e4f5c1981afb33f1e",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    },
+    {
+      "file": "evidence/jira/jira-criteria.jpg",
+      "sha256": "b52748c0df383fb82ea02af55c71208a260c67b1b06aaf795ac2e810f10fab27",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    },
+    {
+      "file": "evidence/jira/jira-dependencies.jpg",
+      "sha256": "5017986e345b632b727a8fc0d6694599cc6841e8e5c7f0fb57be0d487ba007f4",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    },
+    {
+      "file": "evidence/jira/jira-board-accepted.jpg",
+      "sha256": "90635c9b781f9120066555fae378243d1bba9d4b4c7a008dc48e62a5fae2fb16",
+      "distribution": "private-review-package",
+      "public_capture_bytes": false
+    }
+  ],
+  "screenshot_notes": "Genuine browser captures cropped to exclude top navigation, account controls and unrelated sidebar content. No account emails or authentication data are included. Separate board images preserve the review and accepted states. Capture bytes are retained in the private review package; this public record distributes their metadata and hashes only.",
+  "api_coverage": {
+    "issues": 22,
+    "epics": 4,
+    "requirement_tasks": 18,
+    "parent_relationships": 18,
+    "acceptance_criteria": 54,
+    "directed_dependency_links": 33
+  },
+  "technical_acceptance": "UAT-17 passed for Jira backlog creation, traceability, representative rendering and documented workflow.",
+  "business_user_acceptance": "NOT_RUN",
+  "public_access_changed": false,
+  "limitations": [
+    "Representative visual inspection is not a screenshot of every issue. Full field and dependency coverage is provided by API verification.",
+    "The screenshot records a point in time; live statuses may later change.",
+    "This review does not validate Excel, Tableau, hosted CI or business-user acceptance."
+  ],
+  "capture_distribution": {
+    "policy": "private-review-package",
+    "public_capture_bytes": false,
+    "public_metadata": "Capture filenames and SHA-256 hashes are retained for traceability. Screenshot bytes are not distributed in this repository.",
+    "verification": "When a private capture is available locally its hash may be checked; a public checkout can validate the manifest but cannot verify omitted capture bytes."
+  }
+}

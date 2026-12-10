@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "Read-only ZIP/XML comparison; all populated cell addresses, values, formula expressions and formula caches compared exactly. Native Excel re-test is recorded separately.",
+  "originalSha256": "0125c05725aebfcdb2955a2c1451f67ed37669281487a389f8971943faca48a1",
+  "revisedSha256": "3679aaffbc96572f805b904a8b8ce74a0bbcddbc3207894ebd0c07153703fbaf",
+  "originalBytes": 776102,
+  "revisedBytes": 574167,
+  "originalEmptyFormattedCells": 86152,
+  "revisedEmptyFormattedCells": 949,
+  "fixes": [
+    "Arial cell, chart, Normal and theme typography",
+    "Format table bodies only to their occupied columns; bound summary/control areas",
+    "Freeze detail header rows without frozen columns",
+    "Narrow Overview chart to G16:K32; move Scenario chart left to E14:I24"
+  ],
+  "sheets": [
+    {
+      "sheet": "Overview",
+      "populatedCells": 122,
+      "valuesAndFormulasUnchanged": true,
+      "emptyFormattedCellsBefore": 330,
+      "emptyFormattedCellsAfter": 289
+    },
+    {
+      "sheet": "Scenario",
+      "populatedCells": 7797,
+      "valuesAndFormulasUnchanged": true,
+      "emptyFormattedCellsBefore": 9529,
+      "emptyFormattedCellsAfter": 217
+    },
+    {
+      "sheet": "Case index",
+      "populatedCells": 75942,
+      "valuesAndFormulasUnchanged": true,
+      "emptyFormattedCellsBefore": 75959,
+      "emptyFormattedCellsAfter": 109
+    },
+    {
+      "sheet": "Sales data",
+      "populatedCells": 10868,
+      "valuesAndFormulasUnchanged": true,
+      "emptyFormattedCellsBefore": 45,
+      "emptyFormattedCellsAfter": 45
+    },
+    {
+      "sheet": "Checks",
+      "populatedCells": 58,
+      "valuesAndFormulasUnchanged": true,
+      "emptyFormattedCellsBefore": 87,
+      "emptyFormattedCellsAfter": 87
+    },
+    {
+      "sheet": "START.HERE",
+      "populatedCells": 29,
+      "valuesAndFormulasUnchanged": true,
+      "emptyFormattedCellsBefore": 202,
+      "emptyFormattedCellsAfter": 202
+    }
+  ]
+}

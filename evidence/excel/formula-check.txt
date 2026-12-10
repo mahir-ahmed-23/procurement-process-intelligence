@@ -1,0 +1,6 @@
+Business rule reviewed for Scenario!D7: A selected interval and numeric rate within 0–50% are required to present hypothetical results
+Business rule reviewed for Scenario!D11:D13: Withhold hypothetical results when the shared scenario inputs are invalid
+Business rule reviewed for Scenario!E26:F1576: A missing or invalid reduction must not become zero assumed improvement
+Business rule reviewed for Overview!H13: Show unavailable rather than zero for a missing or invalid scenario assumption
+Formula checks passed (0 declared Active Selection ranges).
+Direct links passed (2 declared ranges).

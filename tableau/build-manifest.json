@@ -1,0 +1,166 @@
+{
+  "target_tableau": "2026.2 or newer",
+  "authoring_method": "Native TWB XML; not yet rendered in Tableau",
+  "case_rows": 15182,
+  "eligible_rows": 5984,
+  "stage_rows": 17952,
+  "event_rows": 319233,
+  "default_case_id": "2000000106_00001",
+  "default_case_selection": "Lexicographically first eligible Sales item",
+  "spend_areas": [
+    "(Missing spend area)",
+    "Additives",
+    "CAPEX & SOCS",
+    "Commodity Resins",
+    "Enterprise Services",
+    "Latex & Monomers",
+    "Logistics",
+    "Marketing",
+    "Others",
+    "Packaging",
+    "Pigments & Colorants",
+    "Real Estate",
+    "Sales",
+    "Solvents",
+    "Specialty Resins",
+    "Spend Area Unidentified",
+    "Titanium Dioxides",
+    "Trading & End Products",
+    "Workforce Services"
+  ],
+  "stage_values": [
+    "Goods receipt to invoice",
+    "Invoice to clearance",
+    "PO to goods receipt"
+  ],
+  "dashboards": [
+    {
+      "name": "01 | Purchasing overview",
+      "names": [
+        "Items in scope",
+        "Eligible items",
+        "Eligible cohort share",
+        "Median recorded cycle — days",
+        "Cohort coverage",
+        "Cycle by spend area",
+        "Eligible volume by spend area"
+      ],
+      "width": 1200,
+      "height": 1546
+    },
+    {
+      "name": "02 | Interval analysis",
+      "names": [
+        "Median elapsed days by interval",
+        "Eligible observations per interval",
+        "Interval by spend area"
+      ],
+      "width": 1200,
+      "height": 1174
+    },
+    {
+      "name": "03 | Scenario and evidence",
+      "names": [
+        "Measured median cycle — days",
+        "Scenario median cycle — days",
+        "Mean assumed reduction per item — days",
+        "Scenario by spend area",
+        "Selected item evidence",
+        "Selected item milestones",
+        "Selected item intervals"
+      ],
+      "width": 1200,
+      "height": 1479
+    },
+    {
+      "name": "04 | Recorded event history",
+      "names": [
+        "Selected item evidence",
+        "Selected item event history"
+      ],
+      "width": 1200,
+      "height": 1170
+    }
+  ],
+  "worksheets": [
+    {
+      "name": "Items in scope",
+      "caption": "Purchase-order items in the selected spend area; the analysis scope is 3-way match, invoice after goods receipt."
+    },
+    {
+      "name": "Eligible items",
+      "caption": "Items passing the documented single-milestone, ordering and timestamp rules."
+    },
+    {
+      "name": "Eligible cohort share",
+      "caption": "Eligible items divided by all items in the selected spend area."
+    },
+    {
+      "name": "Median recorded cycle — days",
+      "caption": "Median elapsed calendar days from creation to clearing, eligible cohort only."
+    },
+    {
+      "name": "Cohort coverage",
+      "caption": "Disjoint exclusion reasons use the documented precedence. Excluded cases remain visible."
+    },
+    {
+      "name": "Cycle by spend area",
+      "caption": "Eligible items only. The eligible item count is included with each mark; small groups require care."
+    },
+    {
+      "name": "Eligible volume by spend area",
+      "caption": "Count of eligible purchase-order items. The spend-area selector applies here."
+    },
+    {
+      "name": "Median elapsed days by interval",
+      "caption": "Elapsed calendar days between recorded milestones. These are not measured labour hours or approval times."
+    },
+    {
+      "name": "Interval by spend area",
+      "caption": "Median elapsed days by interval and spend area. Each eligible item contributes one observation per interval."
+    },
+    {
+      "name": "Eligible observations per interval",
+      "caption": "Each eligible item appears once in each interval; the denominators should match."
+    },
+    {
+      "name": "Measured median cycle — days",
+      "caption": "Measured median for the currently selected spend area."
+    },
+    {
+      "name": "Scenario median cycle — days",
+      "caption": "Median of per-item scenario cycles, not a sum of stage medians. An assumption, not a forecast."
+    },
+    {
+      "name": "Mean assumed reduction per item — days",
+      "caption": "Mean calendar-day reduction implied by the selected stage and percentage. Not staff time or financial savings."
+    },
+    {
+      "name": "Scenario by spend area",
+      "caption": "Scenario applies to each eligible item before taking the median. Other intervals are held constant."
+    },
+    {
+      "name": "Selected item evidence",
+      "caption": "Lookup is independent of the spend-area selector. An unknown ID produces no mark."
+    },
+    {
+      "name": "Selected item milestones",
+      "caption": "Timestamp shown only for a unique recorded milestone. Repeated events remain excluded from cycle metrics and are visible in the full event history. See the data dictionary for timezone handling."
+    },
+    {
+      "name": "Selected item intervals",
+      "caption": "Intervals appear only for eligible items. Excluded items retain the evidence and exclusion status above."
+    },
+    {
+      "name": "Selected item event history",
+      "caption": "Every recorded event for the selected item, including excluded cases. Equal timestamps do not prove causal order; event ID is a deterministic display tie-break only."
+    }
+  ],
+  "files": {
+    "Data/case_metrics.csv": "154b1f0d1dbd249d55338884cc18e79f8e95548d6d23e3f48560abe209e287ce",
+    "Data/stage_metrics.csv": "ef6149b8e5c9dc26012527d00374f779f62e9a7ec41cd0df5c10e9cd5c82979d",
+    "Data/event_detail.csv": "3c3dd6f72bd58685407c50880a11d08cb308dbacc3fa49100b7b97cf6d0e6673",
+    "Procurement_Process_Intelligence.twb": "587f757e7ea718db7608b5278969df20711e85208428032f8d0968549c84ad33",
+    "Procurement_Process_Intelligence.twbx": "0be370801ae62e9d6c7af110d1b85d7153041e5110f67e98af7cf4a30230473a"
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "input": "data/processed/case_metrics.csv",
+  "input_sha256": "154b1f0d1dbd249d55338884cc18e79f8e95548d6d23e3f48560abe209e287ce",
+  "calculation": "Summary of case-level outputs; median and p90 use linear interpolation at (n-1)*p. No source transformation occurs in this script. Consult release validation for execution provenance.",
+  "source_cases": 251734,
+  "scoped_cases": 15182,
+  "eligible_cases": 5984,
+  "excluded_cases": 9198,
+  "eligible_share_of_scope": 0.39415096825187723,
+  "eligible_share_of_source": 0.023771123487490765,
+  "primary_reasons": {
+    "Eligible": 5984,
+    "Repeated milestone": 2393,
+    "Missing milestone": 5508,
+    "Change or reversal": 1245,
+    "Outside analysis window": 52
+  },
+  "overlapping_flags": {
+    "missing_milestone": 5508,
+    "repeated_milestone": 4721,
+    "change_or_reversal": 3034,
+    "other_financial_event": 541,
+    "out_of_order_milestones": 0,
+    "tied_milestones": 161
+  },
+  "overall_eligible": {
+    "po_to_receipt_days": {
+      "n": 5984,
+      "median": 8.089930555555556,
+      "p90": 30.072152777777777,
+      "mean": 13.297670756276009,
+      "max": 229.02569444444444
+    },
+    "receipt_to_invoice_days": {
+      "n": 5984,
+      "median": 21.86111111111111,
+      "p90": 61.61201388888886,
+      "mean": 28.45755823399436,
+      "max": 216.36666666666667
+    },
+    "invoice_to_clear_days": {
+      "n": 5984,
+      "median": 28.483333333333334,
+      "p90": 71.0375,
+      "mean": 34.880496950200694,
+      "max": 210.7888888888889
+    },
+    "total_cycle_days": {
+      "n": 5984,
+      "median": 76.07916666666667,
+      "p90": 114.83888888888889,
+      "mean": 76.63572594047044,
+      "max": 282.2048611111111
+    }
+  },
+  "minimum_cases_for_candidate_comparison": 30,
+  "spend_area_segments": [
+    {
+      "spend_area": "Logistics",
+      "n": 179,
+      "scoped_n": 4602,
+      "eligible_share_of_segment": 0.0388961321164711,
+      "eligible_companies": 1,
+      "eligible_vendors": 18,
+      "po_to_receipt_days": {
+        "n": 179,
+        "median": 0,
+        "p90": 0.0006944444444444445,
+        "mean": 2.0562461204220983,
+        "max": 229.02569444444444
+      },
+      "receipt_to_invoice_days": {
+        "n": 179,
+        "median": 42.53611111111111,
+        "p90": 81.93138888888893,
+        "mean": 43.61734559279949,
+        "max": 130.46875
+      },
+      "invoice_to_clear_days": {
+        "n": 179,
+        "median": 28.101388888888888,
+        "p90": 63.55319444444449,
+        "mean": 35.6154833954066,
+        "max": 88.34583333333333
+      },
+      "total_cycle_days": {
+        "n": 179,
+        "median": 80.42777777777778,
+        "p90": 113.08597222222225,
+        "mean": 81.28907510862818,
+        "max": 238.80069444444445
+      }
+    },
+    {
+      "spend_area": "Solvents",
+      "n": 27,
+      "scoped_n": 38,
+      "eligible_share_of_segment": 0.7105263157894737,
+      "eligible_companies": 1,
+      "eligible_vendors": 5,
+      "po_to_receipt_days": {
+        "n": 27,
+        "median": 17.759722222222223,
+        "p90": 26.23541666666667,
+        "mean": 18.7158950617284,
+        "max": 68.01736111111111
+      },
+      "receipt_to_invoice_days": {
+        "n": 27,
+        "median": 32.40277777777778,
+        "p90": 69.03055555555557,
+        "mean": 37.76404320987655,
+        "max": 118.125
+      },
+      "invoice_to_clear_days": {
+        "n": 27,
+        "median": 41.04375,
+        "p90": 60.064444444444455,
+        "mean": 39.20264917695473,
+        "max": 69.89652777777778
+      },
+      "total_cycle_days": {
+        "n": 27,
+        "median": 92.03611111111111,
+        "p90": 119.61069444444445,
+        "mean": 95.68258744855969,
+        "max": 137.87222222222223
+      }
+    },
+    {
+      "spend_area": "Sales",
+      "n": 1551,
+      "scoped_n": 2610,
+      "eligible_share_of_segment": 0.5942528735632184,
+      "eligible_companies": 1,
+      "eligible_vendors": 46,
+      "po_to_receipt_days": {
+        "n": 1551,
+        "median": 2.857638888888889,
+        "p90": 7.1402777777777775,
+        "mean": 4.160193692241562,
+        "max": 113.2625
+      },
+      "receipt_to_invoice_days": {
+        "n": 1551,
+        "median": 29.031944444444445,
+        "p90": 62.17986111111111,
+        "mean": 30.727427197506962,
+        "max": 145.11527777777778
+      },
+      "invoice_to_clear_days": {
+        "n": 1551,
+        "median": 17.85972222222222,
+        "p90": 42.204861111111114,
+        "mean": 21.031947578623086,
+        "max": 176.96041666666667
+      },
+      "total_cycle_days": {
+        "n": 1551,
+        "median": 55.43888888888889,
+        "p90": 81.56041666666667,
+        "mean": 55.91956846837153,
+        "max": 184.26319444444445
+      }
+    },
+    {
+      "spend_area": "Additives",
+      "n": 198,
+      "scoped_n": 351,
+      "eligible_share_of_segment": 0.5641025641025641,
+      "eligible_companies": 1,
+      "eligible_vendors": 26,
+      "po_to_receipt_days": {
+        "n": 198,
+        "median": 25.691666666666666,
+        "p90": 43.514791666666696,
+        "mean": 28.669889870931538,
+        "max": 97.67291666666667
+      },
+      "receipt_to_invoice_days": {
+        "n": 198,
+        "median": 27.024305555555557,
+        "p90": 89.7672916666667,
+        "mean": 34.71408529741863,
+        "max": 194.08055555555555
+      },
+      "invoice_to_clear_days": {
+        "n": 198,
+        "median": 40.430902777777774,
+        "p90": 74.32673611111112,
+        "mean": 42.18656355218857,
+        "max": 210.7888888888889
+      },
+      "total_cycle_days": {
+        "n": 198,
+        "median": 98.89583333333333,
+        "p90": 149.4777777777778,
+        "mean": 105.57053872053878,
+        "max": 240.94791666666666
+      }
+    },
+    {
+      "spend_area": "Latex & Monomers",
+      "n": 205,
+      "scoped_n": 386,
+      "eligible_share_of_segment": 0.5310880829015544,
+      "eligible_companies": 1,
+      "eligible_vendors": 9,
+      "po_to_receipt_days": {
+        "n": 205,
+        "median": 22.022916666666667,
+        "p90": 33.03527777777778,
+        "mean": 23.31099593495935,
+        "max": 85.00902777777777
+      },
+      "receipt_to_invoice_days": {
+        "n": 205,
+        "median": 23.35763888888889,
+        "p90": 47.93638888888889,
+        "mean": 27.449102303523038,
+        "max": 150.16180555555556
+      },
+      "invoice_to_clear_days": {
+        "n": 205,
+        "median": 43.079861111111114,
+        "p90": 65.79847222222222,
+        "mean": 41.54932249322494,
+        "max": 90.8875
+      },
+      "total_cycle_days": {
+        "n": 205,
+        "median": 89.98541666666667,
+        "p90": 108.24013888888888,
+        "mean": 92.30942073170732,
+        "max": 190.9451388888889
+      }
+    },
+    {
+      "spend_area": "Others",
+      "n": 144,
+      "scoped_n": 244,
+      "eligible_share_of_segment": 0.5901639344262295,
+      "eligible_companies": 1,
+      "eligible_vendors": 17,
+      "po_to_receipt_days": {
+        "n": 144,
+        "median": 3.4118055555555555,
+        "p90": 8.108680555555557,
+        "mean": 7.857701581790124,
+        "max": 182.86875
+      },
+      "receipt_to_invoice_days": {
+        "n": 144,
+        "median": 22.275,
+        "p90": 52.42534722222232,
+        "mean": 27.783965084876545,
+        "max": 189.88819444444445
+      },
+      "invoice_to_clear_days": {
+        "n": 144,
+        "median": 23.171180555555555,
+        "p90": 61.99888888888896,
+        "mean": 31.034746334876534,
+        "max": 110.07152777777777
+      },
+      "total_cycle_days": {
+        "n": 144,
+        "median": 55.37013888888889,
+        "p90": 112.82520833333334,
+        "mean": 66.67641300154324,
+        "max": 190.11875
+      }
+    },
+    {
+      "spend_area": "Spend Area Unidentified",
+      "n": 17,
+      "scoped_n": 25,
+      "eligible_share_of_segment": 0.68,
+      "eligible_companies": 1,
+      "eligible_vendors": 1,
+      "po_to_receipt_days": {
+        "n": 17,
+        "median": 34.885416666666664,
+        "p90": 44.66791666666666,
+        "mean": 34.04101307189542,
+        "max": 47.634027777777774
+      },
+      "receipt_to_invoice_days": {
+        "n": 17,
+        "median": 21.233333333333334,
+        "p90": 46.7,
+        "mean": 22.755392156862747,
+        "max": 54.99236111111111
+      },
+      "invoice_to_clear_days": {
+        "n": 17,
+        "median": 49.18263888888889,
+        "p90": 71.45680555555555,
+        "mean": 45.78558006535947,
+        "max": 77.24444444444444
+      },
+      "total_cycle_days": {
+        "n": 17,
+        "median": 106.95069444444445,
+        "p90": 115.125,
+        "mean": 102.58198529411764,
+        "max": 118.05
+      }
+    },
+    {
+      "spend_area": "Packaging",
+      "n": 2694,
+      "scoped_n": 4332,
+      "eligible_share_of_segment": 0.6218836565096952,
+      "eligible_companies": 1,
+      "eligible_vendors": 31,
+      "po_to_receipt_days": {
+        "n": 2694,
+        "median": 13.829166666666667,
+        "p90": 32.71840277777779,
+        "mean": 16.716995071351977,
+        "max": 127.96875
+      },
+      "receipt_to_invoice_days": {
+        "n": 2694,
+        "median": 20.81736111111111,
+        "p90": 60.794444444444444,
+        "mean": 28.122914604470772,
+        "max": 178.92569444444445
+      },
+      "invoice_to_clear_days": {
+        "n": 2694,
+        "median": 40.84861111111111,
+        "p90": 75.72083333333333,
+        "mean": 42.309039635403806,
+        "max": 139.09166666666667
+      },
+      "total_cycle_days": {
+        "n": 2694,
+        "median": 83.92638888888888,
+        "p90": 119.96041666666666,
+        "mean": 87.14894931122642,
+        "max": 282.2048611111111
+      }
+    },
+    {
+      "spend_area": "CAPEX & SOCS",
+      "n": 127,
+      "scoped_n": 463,
+      "eligible_share_of_segment": 0.27429805615550756,
+      "eligible_companies": 1,
+      "eligible_vendors": 21,
+      "po_to_receipt_days": {
+        "n": 127,
+        "median": 6.168055555555555,
+        "p90": 28.19375,
+        "mean": 13.587308617672791,
+        "max": 188.99722222222223
+      },
+      "receipt_to_invoice_days": {
+        "n": 127,
+        "median": 18.07777777777778,
+        "p90": 53.93861111111111,
+        "mean": 24.505653980752406,
+        "max": 133.3034722222222
+      },
+      "invoice_to_clear_days": {
+        "n": 127,
+        "median": 20.247916666666665,
+        "p90": 43.15486111111111,
+        "mean": 22.37728018372704,
+        "max": 65.14652777777778
+      },
+      "total_cycle_days": {
+        "n": 127,
+        "median": 57.09166666666667,
+        "p90": 83.21708333333333,
+        "mean": 60.4702427821522,
+        "max": 202.05069444444445
+      }
+    },
+    {
+      "spend_area": "Marketing",
+      "n": 186,
+      "scoped_n": 454,
+      "eligible_share_of_segment": 0.40969162995594716,
+      "eligible_companies": 1,
+      "eligible_vendors": 49,
+      "po_to_receipt_days": {
+        "n": 186,
+        "median": 7.009027777777778,
+        "p90": 51.868402777777774,
+        "mean": 18.964288381123062,
+        "max": 153.97986111111112
+      },
+      "receipt_to_invoice_days": {
+        "n": 186,
+        "median": 17.82534722222222,
+        "p90": 72.06284722222222,
+        "mean": 26.830465949820788,
+        "max": 216.36666666666667
+      },
+      "invoice_to_clear_days": {
+        "n": 186,
+        "median": 30.818055555555556,
+        "p90": 75.86597222222223,
+        "mean": 38.10867308841095,
+        "max": 106.11041666666667
+      },
+      "total_cycle_days": {
+        "n": 186,
+        "median": 81.57013888888889,
+        "p90": 120.1704861111111,
+        "mean": 83.9034274193548,
+        "max": 240.08958333333334
+      }
+    },
+    {
+      "spend_area": "Trading & End Products",
+      "n": 311,
+      "scoped_n": 868,
+      "eligible_share_of_segment": 0.358294930875576,
+      "eligible_companies": 1,
+      "eligible_vendors": 16,
+      "po_to_receipt_days": {
+        "n": 311,
+        "median": 4.360416666666667,
+        "p90": 17.188194444444445,
+        "mean": 7.722925598428014,
+        "max": 109.96666666666667
+      },
+      "receipt_to_invoice_days": {
+        "n": 311,
+        "median": 14.886111111111111,
+        "p90": 75.73125,
+        "mean": 28.104253751339787,
+        "max": 120.26388888888889
+      },
+      "invoice_to_clear_days": {
+        "n": 311,
+        "median": 29.23472222222222,
+        "p90": 85.82916666666667,
+        "mean": 41.87983208288672,
+        "max": 101.34513888888888
+      },
+      "total_cycle_days": {
+        "n": 311,
+        "median": 94.33888888888889,
+        "p90": 119.5826388888889,
+        "mean": 77.70701143265441,
+        "max": 173.9763888888889
+      }
+    },
+    {
+      "spend_area": "Commodity Resins",
+      "n": 7,
+      "scoped_n": 23,
+      "eligible_share_of_segment": 0.30434782608695654,
+      "eligible_companies": 1,
+      "eligible_vendors": 2,
+      "po_to_receipt_days": {
+        "n": 7,
+        "median": 27.70486111111111,
+        "p90": 36.64055555555556,
+        "mean": 28.731646825396826,
+        "max": 38.92638888888889
+      },
+      "receipt_to_invoice_days": {
+        "n": 7,
+        "median": 14.047222222222222,
+        "p90": 25.708055555555557,
+        "mean": 15.268055555555557,
+        "max": 28.03472222222222
+      },
+      "invoice_to_clear_days": {
+        "n": 7,
+        "median": 15.940277777777778,
+        "p90": 31.1901388888889,
+        "mean": 17.987301587301584,
+        "max": 48.078472222222224
+      },
+      "total_cycle_days": {
+        "n": 7,
+        "median": 42.97222222222222,
+        "p90": 93.30555555555556,
+        "mean": 61.98700396825397,
+        "max": 107.22222222222223
+      }
+    },
+    {
+      "spend_area": "Specialty Resins",
+      "n": 57,
+      "scoped_n": 89,
+      "eligible_share_of_segment": 0.6404494382022472,
+      "eligible_companies": 1,
+      "eligible_vendors": 6,
+      "po_to_receipt_days": {
+        "n": 57,
+        "median": 18.183333333333334,
+        "p90": 35.96388888888888,
+        "mean": 21.980738304093567,
+        "max": 57.17916666666667
+      },
+      "receipt_to_invoice_days": {
+        "n": 57,
+        "median": 12.092361111111112,
+        "p90": 38.033055555555556,
+        "mean": 16.16503411306043,
+        "max": 49.95902777777778
+      },
+      "invoice_to_clear_days": {
+        "n": 57,
+        "median": 45.39513888888889,
+        "p90": 74.4375,
+        "mean": 45.21628898635478,
+        "max": 86.63263888888889
+      },
+      "total_cycle_days": {
+        "n": 57,
+        "median": 85.30347222222223,
+        "p90": 99.62402777777778,
+        "mean": 83.36206140350879,
+        "max": 129.2423611111111
+      }
+    },
+    {
+      "spend_area": "Enterprise Services",
+      "n": 66,
+      "scoped_n": 171,
+      "eligible_share_of_segment": 0.38596491228070173,
+      "eligible_companies": 1,
+      "eligible_vendors": 19,
+      "po_to_receipt_days": {
+        "n": 66,
+        "median": 0.6715277777777777,
+        "p90": 42.44270833333333,
+        "mean": 12.737257996632996,
+        "max": 129.34444444444443
+      },
+      "receipt_to_invoice_days": {
+        "n": 66,
+        "median": 11.091666666666667,
+        "p90": 30.103125,
+        "mean": 14.760164141414146,
+        "max": 42.36944444444445
+      },
+      "invoice_to_clear_days": {
+        "n": 66,
+        "median": 39.08298611111111,
+        "p90": 47.03194444444444,
+        "mean": 31.827546296296312,
+        "max": 62.99583333333333
+      },
+      "total_cycle_days": {
+        "n": 66,
+        "median": 53.96180555555556,
+        "p90": 72.13055555555556,
+        "mean": 59.32496843434347,
+        "max": 142.6625
+      }
+    },
+    {
+      "spend_area": "(Missing spend area)",
+      "n": 141,
+      "scoped_n": 296,
+      "eligible_share_of_segment": 0.47635135135135137,
+      "eligible_companies": 1,
+      "eligible_vendors": 11,
+      "po_to_receipt_days": {
+        "n": 141,
+        "median": 7.540277777777778,
+        "p90": 42.69027777777778,
+        "mean": 16.365986997635936,
+        "max": 94.64444444444445
+      },
+      "receipt_to_invoice_days": {
+        "n": 141,
+        "median": 7.294444444444444,
+        "p90": 19.447916666666668,
+        "mean": 9.6858451536643,
+        "max": 70.92430555555555
+      },
+      "invoice_to_clear_days": {
+        "n": 141,
+        "median": 20.861805555555556,
+        "p90": 34.041666666666664,
+        "mean": 21.478378644602046,
+        "max": 72.0125
+      },
+      "total_cycle_days": {
+        "n": 141,
+        "median": 39.91736111111111,
+        "p90": 80.92777777777778,
+        "mean": 47.53021079590229,
+        "max": 135.15208333333334
+      }
+    },
+    {
+      "spend_area": "Pigments & Colorants",
+      "n": 53,
+      "scoped_n": 120,
+      "eligible_share_of_segment": 0.44166666666666665,
+      "eligible_companies": 1,
+      "eligible_vendors": 5,
+      "po_to_receipt_days": {
+        "n": 53,
+        "median": 27.725694444444443,
+        "p90": 77.25111111111113,
+        "mean": 35.76713836477987,
+        "max": 95.58402777777778
+      },
+      "receipt_to_invoice_days": {
+        "n": 53,
+        "median": 6.1722222222222225,
+        "p90": 38.153194444444445,
+        "mean": 12.93867924528302,
+        "max": 90.05555555555556
+      },
+      "invoice_to_clear_days": {
+        "n": 53,
+        "median": 20.979166666666668,
+        "p90": 64.715,
+        "mean": 29.301362683438153,
+        "max": 75.97152777777778
+      },
+      "total_cycle_days": {
+        "n": 53,
+        "median": 78.1,
+        "p90": 128.71152777777777,
+        "mean": 78.00718029350105,
+        "max": 173.98055555555555
+      }
+    },
+    {
+      "spend_area": "Workforce Services",
+      "n": 21,
+      "scoped_n": 102,
+      "eligible_share_of_segment": 0.20588235294117646,
+      "eligible_companies": 1,
+      "eligible_vendors": 17,
+      "po_to_receipt_days": {
+        "n": 21,
+        "median": 18.900694444444444,
+        "p90": 105.24027777777778,
+        "mean": 42.54761904761905,
+        "max": 228.11527777777778
+      },
+      "receipt_to_invoice_days": {
+        "n": 21,
+        "median": 3.0805555555555557,
+        "p90": 36.142361111111114,
+        "mean": 12.20568783068783,
+        "max": 80.23055555555555
+      },
+      "invoice_to_clear_days": {
+        "n": 21,
+        "median": 6.8625,
+        "p90": 22.815277777777776,
+        "mean": 11.057208994708995,
+        "max": 29.050694444444446
+      },
+      "total_cycle_days": {
+        "n": 21,
+        "median": 51.97013888888889,
+        "p90": 113.21458333333334,
+        "mean": 65.81051587301587,
+        "max": 232.92638888888888
+      }
+    }
+  ]
+}

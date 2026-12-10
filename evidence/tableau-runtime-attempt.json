@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-09",
+  "timezone": "America/Toronto",
+  "status": "BLOCKED_BEFORE_NATIVE_WORKBOOK_OPEN",
+  "native_workbook_validation": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "environment": {
+    "execution_host": "Linux",
+    "tableau_executable_available": false,
+    "native_desktop_control_available": false,
+    "tableau_plugin_search": "No matching plugin returned"
+  },
+  "browser_observation": {
+    "service": "Tableau Public",
+    "safe_entry_url": "https://public.tableau.com/app/discover",
+    "observed_options": ["Web Authoring", "Tableau Desktop Public Edition", "Published Data Sources"],
+    "action": "Selected Web Authoring",
+    "result": "Redirected to Tableau sign-in with email/password and Salesforce options; no signed-in authoring session verified.",
+    "workbook_uploaded": false,
+    "account_or_subscription_created": false
+  },
+  "documented_routes": [
+    {
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm",
+      "finding": "The documented route for saving an existing workbook to Tableau Public uses Tableau Desktop Professional or Public Edition; Desktop Free Edition cannot publish to Public."
+    },
+    {
+      "url": "https://help.tableau.com/current/online/en-us/creator_connect.htm",
+      "finding": "Web authoring documents uploads of data files such as XLSX, CSV and TSV; this is not evidence of an existing TWBX import capability on Public."
+    },
+    {
+      "url": "https://help.tableau.com/current/pro/desktop/en-gb/upload.htm",
+      "finding": "Direct TWB/TWBX browser upload is documented for Tableau Cloud or Server; those instructions do not establish the same capability on Tableau Public."
+    }
+  ],
+  "limitation": "The package and XML checks do not prove native calculation, rendering or interaction. No alternative renderer was counted as Tableau evidence. No workbook defect can be inferred from this environment/sign-in limitation."
+}

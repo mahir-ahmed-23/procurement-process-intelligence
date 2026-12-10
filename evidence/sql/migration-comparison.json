@@ -1,0 +1,66 @@
+{
+  "check": "Independent export migration comparison",
+  "status": "passed",
+  "baseline": "Previously validated pre-migration CSV snapshot",
+  "candidate": "Native PostgreSQL exports",
+  "sourceSha256": "7d592fb425690d13011d1b874fe2af63f61a66acfc368ecf87b4ed266e6cdb00",
+  "candidateFiles": [
+    {
+      "name": "case_metrics.csv",
+      "bytes": 4365819,
+      "sha256": "154b1f0d1dbd249d55338884cc18e79f8e95548d6d23e3f48560abe209e287ce"
+    },
+    {
+      "name": "stage_metrics.csv",
+      "bytes": 1718153,
+      "sha256": "ef6149b8e5c9dc26012527d00374f779f62e9a7ec41cd0df5c10e9cd5c82979d"
+    },
+    {
+      "name": "event_detail.csv",
+      "bytes": 47403286,
+      "sha256": "3c3dd6f72bd58685407c50880a11d08cb308dbacc3fa49100b7b97cf6d0e6673"
+    },
+    {
+      "name": "spend_area_summary.csv",
+      "bytes": 2476,
+      "sha256": "98edb5190bad5394c571b28157044d5ac9f1c730419cc5d3f580c22b25367ef0"
+    },
+    {
+      "name": "cohort_summary.csv",
+      "bytes": 256,
+      "sha256": "ae582b2f97f1a0924b5f3150bf0118e9399e4f4e86e386153fc09a42a1adb142"
+    },
+    {
+      "name": "monthly_creation_summary.csv",
+      "bytes": 732,
+      "sha256": "6daae1d2a148c309a99f70739e035560099ace9bfe7e517085ed7a92806a286d"
+    }
+  ],
+  "tables": [
+    {
+      "name": "case_metrics.csv",
+      "baselineRows": 15182,
+      "postgresqlRows": 15182,
+      "baselineSha256": "c316b655eddfc404705e7135de2da5e1847009f00d2359546bff0e2c461ed108",
+      "postgreSQLSha256": "154b1f0d1dbd249d55338884cc18e79f8e95548d6d23e3f48560abe209e287ce"
+    },
+    {
+      "name": "stage_metrics.csv",
+      "baselineRows": 17952,
+      "postgresqlRows": 17952,
+      "baselineSha256": "eccdf936fce9eea6ef12e88a33c7e9b52610dab1ffe2024a462c836001e5e160",
+      "postgreSQLSha256": "ef6149b8e5c9dc26012527d00374f779f62e9a7ec41cd0df5c10e9cd5c82979d"
+    },
+    {
+      "name": "event_detail.csv",
+      "baselineRows": 319233,
+      "postgresqlRows": 319233,
+      "baselineSha256": "f4aece9bba7a882029c36ef5abdbb2d45cc359aed0a3e005ef67e6091849479d",
+      "postgreSQLSha256": "3c3dd6f72bd58685407c50880a11d08cb308dbacc3fa49100b7b97cf6d0e6673"
+    }
+  ],
+  "comparedValues": 4551335,
+  "differenceCount": 0,
+  "firstDifferences": [],
+  "comparison": "All fields compared by logical case/stage/event keys. Numeric values compare exactly as IEEE-754 doubles; empty values remain distinct from zero. CSV quoting and row order are not meaningful differences."
+}

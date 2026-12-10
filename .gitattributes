@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.sql text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.twb text eol=lf
+*.drawio text eol=lf
+*.svg text eol=lf
+*.csv text eol=lf
+tests/fixtures/synthetic-events.csv -text whitespace=cr-at-eol
+# Preserve the verbatim upstream licence, including its final blank line.
+tableau/schema/LICENSE.txt -whitespace
+*.yml text eol=lf
+*.sh text eol=lf
+*.twbx binary
+*.xlsx binary
+*.png binary
+*.zip binary

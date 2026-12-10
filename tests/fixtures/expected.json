@@ -1,0 +1,134 @@
+{
+  "synthetic": true,
+  "purpose": "Isolated pipeline boundary tests; not historical observations",
+  "cases": 17,
+  "events": 73,
+  "expected": {
+    "SYN-SHARED-ORDER_00010": {
+      "cohort_status": "Eligible",
+      "eligible": 1,
+      "po_to_receipt_days": 1,
+      "receipt_to_invoice_days": 2,
+      "invoice_to_clear_days": 3,
+      "total_cycle_days": 6,
+      "event_count": 4
+    },
+    "SYN-SHARED-ORDER_00020": {
+      "cohort_status": "Eligible",
+      "eligible": 1,
+      "po_to_receipt_days": 2,
+      "receipt_to_invoice_days": 3,
+      "invoice_to_clear_days": 4,
+      "total_cycle_days": 9,
+      "event_count": 4
+    },
+    "SYN-MISSING_00010": {
+      "cohort_status": "Missing milestone",
+      "eligible": 0,
+      "clear_count": 0,
+      "missing_milestone": 1,
+      "event_count": 3
+    },
+    "SYN-REPEATED_00010": {
+      "cohort_status": "Repeated milestone",
+      "eligible": 0,
+      "goods_receipt_count": 2,
+      "repeated_milestone": 1,
+      "repeat_milestone_event_count": 1,
+      "event_count": 5
+    },
+    "SYN-CHANGE_00010": {
+      "cohort_status": "Change or reversal",
+      "eligible": 0,
+      "change_event_count": 1,
+      "change_or_reversal": 1,
+      "event_count": 5
+    },
+    "SYN-REVERSAL_00010": {
+      "cohort_status": "Change or reversal",
+      "eligible": 0,
+      "reversal_event_count": 1,
+      "change_or_reversal": 1,
+      "event_count": 5
+    },
+    "SYN-SUBSEQUENT_00010": {
+      "cohort_status": "Other financial event",
+      "eligible": 0,
+      "other_financial_event_count": 1,
+      "other_financial_event": 1,
+      "event_count": 5
+    },
+    "SYN-DEBIT_00010": {
+      "cohort_status": "Other financial event",
+      "eligible": 0,
+      "other_financial_event_count": 1,
+      "other_financial_event": 1,
+      "event_count": 5
+    },
+    "SYN-ORDER_00010": {
+      "cohort_status": "Out-of-order milestones",
+      "eligible": 0,
+      "out_of_order_milestones": 1,
+      "event_count": 4
+    },
+    "SYN-TIE_00010": {
+      "cohort_status": "Eligible",
+      "eligible": 1,
+      "tied_milestones": 1,
+      "po_to_receipt_days": 2,
+      "receipt_to_invoice_days": 0,
+      "invoice_to_clear_days": 4,
+      "total_cycle_days": 6,
+      "event_count": 4
+    },
+    "SYN-BAD-FORMAT_00010": {
+      "cohort_status": "Invalid timestamp",
+      "eligible": 0,
+      "invalid_timestamp_count": 1,
+      "missing_milestone": 0,
+      "event_count": 4
+    },
+    "SYN-BAD-CALENDAR_00010": {
+      "cohort_status": "Invalid timestamp",
+      "eligible": 0,
+      "invalid_timestamp_count": 1,
+      "missing_milestone": 0,
+      "event_count": 4
+    },
+    "SYN-BLANK_00010": {
+      "cohort_status": "Invalid timestamp",
+      "eligible": 0,
+      "invalid_timestamp_count": 1,
+      "missing_milestone": 0,
+      "event_count": 4
+    },
+    "SYN-OUTSIDE_00010": {
+      "cohort_status": "Outside analysis window",
+      "eligible": 0,
+      "outside_window_count": 1,
+      "event_count": 4
+    },
+    "SYN-PRIORITY-INVALID_00010": {
+      "cohort_status": "Invalid timestamp",
+      "eligible": 0,
+      "invalid_timestamp_count": 1,
+      "repeated_milestone": 1,
+      "change_or_reversal": 1,
+      "event_count": 6
+    },
+    "SYN-PRIORITY-WINDOW_00010": {
+      "cohort_status": "Outside analysis window",
+      "eligible": 0,
+      "outside_window_count": 1,
+      "missing_milestone": 1,
+      "event_count": 3
+    },
+    "SYN-PRIORITY-MISSING_00010": {
+      "cohort_status": "Missing milestone",
+      "eligible": 0,
+      "missing_milestone": 1,
+      "repeated_milestone": 1,
+      "event_count": 4
+    }
+  }
+}

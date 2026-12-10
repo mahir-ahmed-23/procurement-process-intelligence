@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": 639,
+  "dashboard_count": 4,
+  "worksheet_count": 18,
+  "schema_sha256": "ff330e7df790e1479c75fe364a610202aafa2d691872f77bc7c991aed0b3a733",
+  "workbook_sha256": "587f757e7ea718db7608b5278969df20711e85208428032f8d0968549c84ad33",
+  "tableau_rendering": "NOT_RUN",
+  "limitations": ["XSD and package checks do not guarantee loading, calculated-field evaluation or visual behaviour in Tableau.","Tableau Desktop/Public acceptance testing and publication remain separate release gates."],
+  "errors": []
+}

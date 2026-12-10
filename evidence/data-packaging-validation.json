@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "timezone": "America/Toronto",
+  "status": "PASS",
+  "environment": "Linux; Node.js 24.22.3; OpenJDK 21.0.13.1; Python 3.12.16",
+  "scope": "Fresh temporary export in a directory containing spaces, excluding the uncompressed event CSV and ignored Tableau/Data directory. npm test restored the missing CSV before tests. No source data or native SQL execution output changed.",
+  "archive": {
+    "name": "event_detail.csv.gz",
+    "bytes": 2500298,
+    "sha256": "26a7611249a82e7ffbe8f44256150c450aa90ba86e034f09922fc2648bff26dc"
+  },
+  "expanded": {
+    "name": "event_detail.csv",
+    "bytes": 47403286,
+    "sha256": "3c3dd6f72bd58685407c50880a11d08cb308dbacc3fa49100b7b97cf6d0e6673"
+  },
+  "checks": {
+    "deterministic_compression": "Two gzipSync level-9 runs produced identical archive bytes in the recorded Node environment.",
+    "preparation_safety_tests": {
+      "passed": 7,
+      "coverage": [
+        "fresh and concurrent restoration",
+        "verified reuse",
+        "same-size unexpected output preserved",
+        "native manifest and fixed-name reconciliation",
+        "archive checksum corruption",
+        "truncated gzip cleanup",
+        "expanded byte limit and checksum",
+        "symbolic-link output refusal"
+      ]
+    },
+    "npm_tests": {
+      "passed": 17,
+      "failed": 0
+    },
+    "native_export_provenance": "PASS; all six original exports and all five executed implementation files match native PostgreSQL evidence.",
+    "analytical_export_validation": "PASS; 15,182 cases, 17,952 intervals and 319,233 events; 7,609,912 repeated field/row assertions.",
+    "excel": "PASS; 15,182 index rows and 1,551 Sales rows reconcile.",
+    "tableau_structure": "PASS; 639 checks and 3 deliberate negative cases.",
+    "local_markdown_links": "PASS; 216 links in 31 files at review time.",
+    "jira_snapshot": "Separate Jira agent is refreshing live evidence after the artifact link changed to csv.gz; this record does not claim that mutable snapshot check passed during this packaging run."
+  },
+  "implementation": [
+    {
+      "path": "scripts/prepare-data.mjs",
+      "sha256": "15db69943db801db782d352b62b08294653335257a902be99a36a7210bf9c9cc"
+    },
+    {
+      "path": "tests/prepare-data.test.mjs",
+      "sha256": "4aa2904daf2ac5f33eb614673d01e00e405f5480c3b5be4a2b5ab54c15ddc4b4"
+    },
+    {
+      "path": "package.json",
+      "sha256": "328860f7d3de0f010ccff9bdf2ea912009aecb3a320efc8b4c4ca1edc63ce018"
+    },
+    {
+      "path": ".github/workflows/quality.yml",
+      "sha256": "3531ef7577fdc6b0bfcd35a3905922b0e6bd55edd42b73560d393fcced43f49e"
+    }
+  ],
+  "limitations": [
+    "Hosted Windows/macOS checks are recorded separately after publication.",
+    "Atomic publication requires a filesystem supporting hard links, as standard NTFS/APFS/ext4 checkouts do; unsupported filesystems fail without publishing an output.",
+    "This compression check does not execute Tableau or Excel native interfaces."
+  ]
+}

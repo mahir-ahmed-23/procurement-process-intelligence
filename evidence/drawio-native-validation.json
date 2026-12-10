@@ -1,0 +1,38 @@
+{
+  "checked_date": "2026-12-09",
+  "application": "https://app.diagrams.net/",
+  "environment": "Cloud Chrome; native draw.io web editor",
+  "status": "PASS",
+  "results": [
+    {
+      "file": "diagrams/01_reference_process.drawio",
+      "sha256": "6e2fa61190c4cdb5b3fd89801b1fe989032d90172102ad12668121acd89d98da",
+      "status": "PASS",
+      "method": "Imported actual .drawio file through File > Import from > Device > Choose a file in app.diagrams.net; reviewed accessibility text and fitted native rendered diagram.",
+      "observed_shapes": 11,
+      "observed_connectors": 3,
+      "visible_labels_verified": true,
+      "arrows_and_branch_directions_visually_checked": true,
+      "rendered_without_parse_error": true,
+      "editable_native_shapes_observed": true
+    },
+    {
+      "file": "diagrams/02_proposed_monitoring_process.drawio",
+      "sha256": "8cc2bf87970c7a8089e66c0dc1375647954532ba2bf8a2c956074de72d7b7de8",
+      "status": "PASS",
+      "method": "Imported actual .drawio file through File > Import from > Device > Choose a file in app.diagrams.net; reviewed accessibility text and fitted native rendered diagram.",
+      "observed_shapes": 12,
+      "observed_connectors": 9,
+      "visible_labels_verified": true,
+      "arrows_and_branch_directions_visually_checked": true,
+      "rendered_without_parse_error": true,
+      "editable_native_shapes_observed": true
+    }
+  ],
+  "limitations": [
+    "Import validation used the web editor, not the macOS desktop application.",
+    "The diagrams were imported into blank temporary canvases; no source files were modified.",
+    "No save/reopen round-trip or formal BPMN semantic validation was performed.",
+    "Visual review confirms rendering and visible connection directions, not operational stakeholder approval."
+  ]
+}

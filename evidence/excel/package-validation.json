@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "xlsxSha256": "1135587934f9b9a8a23c2885fea2898d5bb0abf34954e8ffbada7b093aa0b766",
+  "xlsxBytes": 574145,
+  "caseRowsReconciled": 15182,
+  "salesRowsReconciled": 1551,
+  "scenarioRowsReconciled": 1551,
+  "nativeTables": 2,
+  "formulaBoundCharts": 2,
+  "emptyFormattedCells": 949,
+  "frozenColumns": 0,
+  "fontFamily": "Arial",
+  "nativeExcelWeb": "NOT_RUN"
+}

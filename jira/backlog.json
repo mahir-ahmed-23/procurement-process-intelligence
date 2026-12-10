@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "requirement_issue_type": "Task",
+  "title": "Procurement Process Intelligence acceptance backlog",
+  "status_policy": "A fresh CSV import begins To Do as a new acceptance-review queue. Current project statuses and actual review evidence are recorded separately in LIVE_BACKLOG.md and live-verification.json; the CSV does not reconstruct completed work history. No stakeholder sign-off is implied.",
+  "epics": [
+    {
+      "id": 1,
+      "reference": "PPI-E01",
+      "summary": "Trust the population and measurements",
+      "outcome": "BO-01",
+      "priority": "Highest",
+      "description": "Establish source provenance, item-level grain and deterministic measures before interpreting a purchasing interval."
+    },
+    {
+      "id": 2,
+      "reference": "PPI-E02",
+      "summary": "Make findings inspectable",
+      "outcome": "BO-02",
+      "priority": "High",
+      "description": "Help a reviewer compare segments and inspect the cases behind a finding without hiding coverage or uncertainty."
+    },
+    {
+      "id": 3,
+      "reference": "PPI-E03",
+      "summary": "Translate evidence into a testable proposal",
+      "outcome": "BO-03",
+      "priority": "High",
+      "description": "Connect observed evidence to requirements, a bounded process proposal and an honest evaluation plan."
+    },
+    {
+      "id": 4,
+      "reference": "PPI-E04",
+      "summary": "Deliver a reproducible portfolio",
+      "outcome": "BO-04",
+      "priority": "High",
+      "description": "Package the SQL, workbooks, backlog and verification records so another analyst can reproduce and challenge the work."
+    }
+  ],
+  "stories": [
+    {
+      "id": 101,
+      "reference": "PPI-R01",
+      "requirement": "R-01",
+      "uat": "UAT-01",
+      "parent": 1,
+      "summary": "Verify the public source and reconcile its population",
+      "priority": "Highest",
+      "moscow": "Must",
+      "story": "As a data analyst, I want a traceable public input so that I can reproduce the analysis and explain its permitted use.",
+      "acceptance": [
+        "Given the documented BPI 2019 download, when its SHA-256 is calculated, then it matches the recorded source version before transformation.",
+        "The parsed source reconciles to 1,595,923 events and 251,734 distinct purchase-order-item cases, or the release explicitly fails with the discrepancy.",
+        "The source licence, attribution, Windows-1252 encoding and timestamp limitations are documented; comma and quote fields survive parsing."
+      ],
+      "rationale": "Every later finding depends on using the correct input and population.",
+      "dependencies": [],
+      "artifacts": [
+        "docs/DATA_SOURCE.md",
+        "data/provenance/source_metadata.json",
+        "data/provenance/source_profile.json"
+      ]
+    },
+    {
+      "id": 102,
+      "reference": "PPI-R02",
+      "requirement": "R-02",
+      "uat": "UAT-02",
+      "parent": 1,
+      "summary": "Preserve the purchase-order-item grain",
+      "priority": "Highest",
+      "moscow": "Must",
+      "story": "As a purchasing reviewer, I want separate records for separate order items so that multi-item orders do not distort the analysis.",
+      "acceptance": [
+        "Case identifiers remain text and one output row represents exactly one scoped source case.",
+        "A fixture containing two item IDs for the same purchase document produces two case rows.",
+        "Labels distinguish item counts from purchase-document counts; no item-level total is described as a number of orders."
+      ],
+      "rationale": "Merging order items would change denominators and produce incorrect milestone relationships.",
+      "dependencies": [
+        "PPI-R01"
+      ],
+      "artifacts": [
+        "docs/DATA_DICTIONARY.md",
+        "data/processed/case_metrics.csv"
+      ]
+    },
+    {
+      "id": 103,
+      "reference": "PPI-R03",
+      "requirement": "R-03",
+      "uat": "UAT-03",
+      "parent": 1,
+      "summary": "Show the full population and scoped coverage",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As an operations lead, I want to see how many items the duration baseline represents so that I do not generalise a selected sample to all procurement.",
+      "acceptance": [
+        "All four source categories remain in the population context and sum to 251,734 cases.",
+        "The selected invoice-after-goods-receipt category contains 15,182 cases and 319,233 events.",
+        "Every selected case appears exactly once in the additive eligibility coverage view, including complex and incomplete cases."
+      ],
+      "rationale": "Coverage is necessary to interpret any duration ranking.",
+      "dependencies": [
+        "PPI-R01",
+        "PPI-R02"
+      ],
+      "artifacts": [
+        "data/provenance/source_profile.json",
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "data/processed/case_metrics.csv"
+      ]
+    },
+    {
+      "id": 104,
+      "reference": "PPI-R04",
+      "requirement": "R-04",
+      "uat": "UAT-04",
+      "parent": 1,
+      "summary": "Apply deterministic eligibility and exclusion rules",
+      "priority": "Highest",
+      "moscow": "Must",
+      "story": "As a data analyst, I want explicit eligibility rules so that another reviewer can reconstruct each inclusion decision.",
+      "acceptance": [
+        "The simple-flow rules and primary-reason precedence match the measurement contract; overlapping flags remain available.",
+        "The reference dataset yields 5,984 eligible and 9,198 excluded scoped cases.",
+        "Missing, repeated, changed, out-of-window and out-of-order fixture cases receive the specified flags and primary reasons."
+      ],
+      "rationale": "Hidden exclusions could make the baseline appear more representative or faster than it is.",
+      "dependencies": [
+        "PPI-R02",
+        "PPI-R03"
+      ],
+      "artifacts": [
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "tests/fixtures/expected.json",
+        "data/processed/case_metrics.csv"
+      ]
+    },
+    {
+      "id": 105,
+      "reference": "PPI-R05",
+      "requirement": "R-05",
+      "uat": "UAT-05",
+      "parent": 1,
+      "summary": "Measure recorded calendar intervals correctly",
+      "priority": "Highest",
+      "moscow": "Must",
+      "story": "As an analyst, I want correctly defined milestone intervals so that missing dates or timezone assumptions do not manufacture performance results.",
+      "acceptance": [
+        "Eligible stage durations use recorded timestamp differences divided by 86,400 seconds per day and sum to the per-case total within documented numeric tolerance.",
+        "Ineligible validated durations stay null; missing milestones never become zero, and negative intervals are flagged rather than clamped.",
+        "Equal milestone timestamps can produce a valid zero interval and carry a tie flag; strict date parsing rejects impossible calendar dates."
+      ],
+      "rationale": "Duration correctness is a release gate for every chart and scenario.",
+      "dependencies": [
+        "PPI-R04"
+      ],
+      "artifacts": [
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "data/processed/stage_metrics.csv",
+        "tests/fixtures/expected.json"
+      ]
+    },
+    {
+      "id": 106,
+      "reference": "PPI-R06",
+      "requirement": "R-06",
+      "uat": "UAT-06",
+      "parent": 1,
+      "summary": "Separate observed complexity from confirmed rework",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a business analyst, I want neutral event-pattern labels so that legitimate partial transactions are not presented as process failures.",
+      "acceptance": [
+        "Repeated milestones, change/reversal markers and other financial events are distinguishable in the data and dictionary.",
+        "A repeated receipt fixture is not labelled proven rework, fraud or supplier fault.",
+        "The recommendation acknowledges that legitimate posting, contract and partial-transaction explanations require operational review."
+      ],
+      "rationale": "Unsupported causal labels would undermine the business recommendation.",
+      "dependencies": [
+        "PPI-R04"
+      ],
+      "artifacts": [
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "docs/ba/MANAGEMENT_BRIEF.md"
+      ]
+    },
+    {
+      "id": 107,
+      "reference": "PPI-R07",
+      "requirement": "R-07",
+      "uat": "UAT-07",
+      "parent": 2,
+      "summary": "Compare spend areas with counts and coverage",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As an operations lead, I want interval comparisons with sample sizes and coverage so that I can choose a sensible investigation target.",
+      "acceptance": [
+        "Segment statistics use eligible cases only, while scoped counts include the excluded cases for that segment.",
+        "Sales reproduces 1,551 eligible out of 2,610 scoped items and a 29.03-day receipt-to-invoice median at two decimals.",
+        "Logistics coverage is shown as 179 of 4,602 items; its longer simple-cohort median is not presented as evidence of worse overall performance."
+      ],
+      "rationale": "The proposed Sales review is based on sample context as well as interval length.",
+      "dependencies": [
+        "PPI-R03",
+        "PPI-R05",
+        "PPI-R06"
+      ],
+      "artifacts": [
+        "docs/ba/MANAGEMENT_BRIEF.md",
+        "evidence/management-brief.json",
+        "data/processed/case_metrics.csv"
+      ]
+    },
+    {
+      "id": 108,
+      "reference": "PPI-R08",
+      "requirement": "R-08",
+      "uat": "UAT-08",
+      "parent": 2,
+      "summary": "Inspect the events behind an individual case",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a reviewer, I want a case's recorded events and eligibility context so that I can challenge an aggregate finding.",
+      "acceptance": [
+        "An exact case-ID lookup exposes the selected case's recorded events, timestamps and eligibility status.",
+        "Tied timestamps use a documented stable display tie-break; the interface does not claim that it proves the actual business sequence.",
+        "A complex case is inspectable without inventing receipt-to-invoice matching."
+      ],
+      "rationale": "Case inspection makes the aggregate claim auditable.",
+      "dependencies": [
+        "PPI-R02",
+        "PPI-R04",
+        "PPI-R05"
+      ],
+      "artifacts": [
+        "data/processed/event_detail.csv.gz",
+        "docs/TABLEAU_USER_GUIDE.md",
+        "docs/TABLEAU_ACCEPTANCE.md"
+      ]
+    },
+    {
+      "id": 109,
+      "reference": "PPI-R09",
+      "requirement": "R-09",
+      "uat": "UAT-09",
+      "parent": 2,
+      "summary": "Verify Tableau filters and empty results",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a dashboard user, I want clear filtering and a reset path so that I understand which population every number describes.",
+      "acceptance": [
+        "Native Tableau checks record each control's scope and compare filtered counts with the underlying rows.",
+        "An unmatched case-ID lookup or other empty selection displays an understandable empty result, not a misleading zero-duration KPI.",
+        "Resetting controls restores the documented defaults without stale selections."
+      ],
+      "rationale": "A correct formula can still mislead if controls select different populations.",
+      "dependencies": [
+        "PPI-R07",
+        "PPI-R08"
+      ],
+      "artifacts": [
+        "docs/TABLEAU_USER_GUIDE.md",
+        "docs/TABLEAU_ACCEPTANCE.md"
+      ]
+    },
+    {
+      "id": 110,
+      "reference": "PPI-R10",
+      "requirement": "R-10",
+      "uat": "UAT-10",
+      "parent": 3,
+      "summary": "Explain the reference and proposed processes",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a business analyst, I want separate editable reference and proposed maps so that the suggested control is distinguishable from the observed process.",
+      "acceptance": [
+        "Both process files open with editable shapes and connectors, and their previews have readable labels.",
+        "The reference map does not invent a complete approval workflow from the event log.",
+        "The proposed monitoring map includes operational review before an intervention and is labelled as a proposal."
+      ],
+      "rationale": "The process comparison explains what would change and where evidence is still needed.",
+      "dependencies": [
+        "PPI-R04",
+        "PPI-R06"
+      ],
+      "artifacts": [
+        "diagrams/README.md",
+        "diagrams/01_reference_process.drawio",
+        "diagrams/02_proposed_monitoring_process.drawio"
+      ]
+    },
+    {
+      "id": 111,
+      "reference": "PPI-R11",
+      "requirement": "R-11",
+      "uat": "UAT-11",
+      "parent": 3,
+      "summary": "Support the recommendation with a bounded pilot design",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As an operations lead, I want a recommendation with alternatives and evaluation rules so that an observed gap does not become an unsupported rollout decision.",
+      "acceptance": [
+        "The Sales case-review recommendation links to its counts, interval statistics and selection limitations.",
+        "The pilot states an operational decision gate, proposed ownership, guardrails, comparison approach and continue/revise/stop decision.",
+        "No real stakeholder approval, implemented improvement, currency savings or causal effect is claimed."
+      ],
+      "rationale": "The portfolio must demonstrate decision reasoning, not just dashboard production.",
+      "dependencies": [
+        "PPI-R07",
+        "PPI-R10"
+      ],
+      "artifacts": [
+        "docs/ba/MANAGEMENT_BRIEF.md",
+        "docs/ba/PILOT_DESIGN.md",
+        "docs/ba/DECISION_LOG.md"
+      ]
+    },
+    {
+      "id": 112,
+      "reference": "PPI-R12",
+      "requirement": "R-12",
+      "uat": "UAT-12",
+      "parent": 4,
+      "summary": "Reproduce the analytical tables in PostgreSQL",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a reviewing analyst, I want executable SQL and setup instructions so that I can rebuild the results without a paid service.",
+      "acceptance": [
+        "The documented command runs the source transformation using PostgreSQL and produces the case, stage and event exports.",
+        "The run records runtime and input provenance, and the setup uses a dedicated project database without modifying unrelated objects.",
+        "Tested and untested operating systems are distinguished; credentials and absolute developer source paths are absent from published files."
+      ],
+      "rationale": "Reproducibility demonstrates applied SQL and allows independent review.",
+      "dependencies": [
+        "PPI-R01",
+        "PPI-R04",
+        "PPI-R05"
+      ],
+      "artifacts": [
+        "docs/RELEASE_VALIDATION.md",
+        "docs/DATA_DICTIONARY.md"
+      ]
+    },
+    {
+      "id": 113,
+      "reference": "PPI-R13",
+      "requirement": "R-13",
+      "uat": "UAT-13",
+      "parent": 4,
+      "summary": "Inspect the packaged Tableau workbook natively",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a recruiter reviewing the project, I want a self-contained editable dashboard so that I can inspect its findings without broken data paths.",
+      "acceptance": [
+        "The packaged workbook contains its required extract data and passes package/schema checks.",
+        "A native Tableau opening test inspects all sheets and dashboards for data resolution, calculations, labels and layout.",
+        "The release record keeps native rendering, automated checks and any public publication status separate."
+      ],
+      "rationale": "XML validity alone cannot establish that a Tableau dashboard works or looks correct.",
+      "dependencies": [
+        "PPI-R09",
+        "PPI-R12"
+      ],
+      "artifacts": [
+        "tableau/Procurement_Process_Intelligence.twbx",
+        "docs/TABLEAU_ACCEPTANCE.md",
+        "docs/RELEASE_VALIDATION.md"
+      ]
+    },
+    {
+      "id": 114,
+      "reference": "PPI-R14",
+      "requirement": "R-14",
+      "uat": "UAT-14",
+      "parent": 2,
+      "summary": "Calculate the hypothetical scenario per case",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As an analyst, I want a transparent stage-reduction sensitivity test so that I can explain how an assumption changes the selected cohort's total interval.",
+      "acceptance": [
+        "A selected stage reduction from 0% to 50% is applied to each eligible case before the revised total median is calculated.",
+        "At 0%, revised results equal baseline; 10% and 50% agree with independent per-case arithmetic for the same selected cohort.",
+        "Assumptions and population are visible; the result is not labelled a forecast, labour saving or achieved benefit."
+      ],
+      "rationale": "Reducing a separately aggregated stage median would produce an invalid scenario total.",
+      "dependencies": [
+        "PPI-R05",
+        "PPI-R07"
+      ],
+      "artifacts": [
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "docs/TABLEAU_USER_GUIDE.md",
+        "docs/ba/UAT_PLAN.md"
+      ]
+    },
+    {
+      "id": 115,
+      "reference": "PPI-R15",
+      "requirement": "R-15",
+      "uat": "UAT-15",
+      "parent": 3,
+      "summary": "Explain the decisions in a junior analyst walkthrough",
+      "priority": "Medium",
+      "moscow": "Should",
+      "story": "As the portfolio author, I want a clear walkthrough so that I can explain what I built and defend the analytical choices in an interview.",
+      "acceptance": [
+        "The guide explains the business question, item-level grain, cohort choice and Sales recommendation in plain language.",
+        "The author can discuss three analytical choices and at least one limitation without reading code aloud.",
+        "Any practice walkthrough is labelled as practice and does not imply a hiring-manager interview or stakeholder sign-off occurred."
+      ],
+      "rationale": "Clear explanation improves reviewability but does not supersede data or native-application release gates.",
+      "dependencies": [
+        "PPI-R11",
+        "PPI-R12"
+      ],
+      "artifacts": [
+        "README.md",
+        "docs/LEARNING_GUIDE.md",
+        "docs/ba/MANAGEMENT_BRIEF.md"
+      ]
+    },
+    {
+      "id": 116,
+      "reference": "PPI-R16",
+      "requirement": "R-16",
+      "uat": "UAT-16",
+      "parent": 4,
+      "summary": "Validate the Excel analysis and scenario workbook",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a business reviewer, I want an editable spreadsheet extract with reconciliations and formulas so that I can check the analysis using familiar tools.",
+      "acceptance": [
+        "The workbook states its 15,182-case coverage index and 1,551-eligible-Sales-case scenario population and reconciles them to versioned analytical outputs.",
+        "Structured Excel Tables, formula-based summaries and a per-case scenario are present; 0%, 10% and 50% checks use the same cohort and show no formula errors.",
+        "Native Excel for web opening, Table filtering and recalculation are recorded separately from offline formula and file validation. Native PivotTable creation is an optional manual exercise and is not claimed as delivered."
+      ],
+      "rationale": "The spreadsheet adds inspectable business analysis and must remain practical without desktop-only paid features.",
+      "dependencies": [
+        "PPI-R12",
+        "PPI-R14"
+      ],
+      "artifacts": [
+        "docs/ba/MEASUREMENT_CONTRACT.md",
+        "docs/RELEASE_VALIDATION.md",
+        "data/processed/case_metrics.csv"
+      ]
+    },
+    {
+      "id": 117,
+      "reference": "PPI-R17",
+      "requirement": "R-17",
+      "uat": "UAT-17",
+      "parent": 4,
+      "summary": "Import and inspect the requirements backlog in Jira",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As a business analyst, I want traceable work items with acceptance evidence so that delivery status can be reviewed against the requirements.",
+      "acceptance": [
+        "Local validation confirms 4 epics and 18 Task work items containing user stories, unique IDs, valid parents, requirements/UAT mappings and safe CSV round trips.",
+        "Actual Jira import creates the intended hierarchy once; real Jira keys and import results are recorded after checking the live board.",
+        "A documented workflow example preserves evidence for transitions; no fabricated completed work history, stakeholders or approvals is added."
+      ],
+      "rationale": "A prepared CSV demonstrates analysis artifacts; verified live use is a separate requirement for a claim of Jira implementation.",
+      "dependencies": [],
+      "artifacts": [
+        "jira/README.md",
+        "jira/BACKLOG.md",
+        "jira/validation.json",
+        "docs/ba/UAT_PLAN.md"
+      ]
+    },
+    {
+      "id": 118,
+      "reference": "PPI-R18",
+      "requirement": "R-18",
+      "uat": "UAT-18",
+      "parent": 4,
+      "summary": "Reconcile SQL outputs and matching workbook selections",
+      "priority": "High",
+      "moscow": "Must",
+      "story": "As an independent reviewer, I want cross-checks at record and aggregate level so that consistent-looking charts cannot conceal a data transformation error.",
+      "acceptance": [
+        "SQL output counts, keys, flags and measures agree with independently established reference results under documented ordering and numeric rules.",
+        "Excel and Tableau checks use identical cases, selected stages and reduction fractions when comparing aggregates.",
+        "Unexpected differences fail validation and are preserved as defects until a recorded retest explains the resolution."
+      ],
+      "rationale": "Cross-artifact consistency protects the recommendation during the tool migration.",
+      "dependencies": [
+        "PPI-R12",
+        "PPI-R13",
+        "PPI-R16"
+      ],
+      "artifacts": [
+        "docs/RELEASE_VALIDATION.md",
+        "data/processed/case_metrics.csv",
+        "evidence/management-brief.json"
+      ]
+    }
+  ]
+}

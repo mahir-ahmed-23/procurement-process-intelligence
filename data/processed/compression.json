@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "algorithm": "gzip",
+  "level": 9,
+  "archive": {
+    "name": "event_detail.csv.gz",
+    "bytes": 2500298,
+    "sha256": "26a7611249a82e7ffbe8f44256150c450aa90ba86e034f09922fc2648bff26dc"
+  },
+  "expanded": {
+    "name": "event_detail.csv",
+    "bytes": 47403286,
+    "sha256": "3c3dd6f72bd58685407c50880a11d08cb308dbacc3fa49100b7b97cf6d0e6673"
+  },
+  "provenance": "Expanded bytes are the unchanged native PostgreSQL export recorded in run-summary.json and evidence/sql/execution.json."
+}

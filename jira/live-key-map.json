@@ -1,0 +1,95 @@
+{
+  "project_key": "KAN",
+  "project_name": "My Data Science Team",
+  "site_url": "https://mahirahmed.atlassian.net",
+  "items": {
+    "PPI-E01": {
+      "key": "KAN-4",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-4"
+    },
+    "PPI-E02": {
+      "key": "KAN-5",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-5"
+    },
+    "PPI-E03": {
+      "key": "KAN-6",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-6"
+    },
+    "PPI-E04": {
+      "key": "KAN-7",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-7"
+    },
+    "PPI-R01": {
+      "key": "KAN-8",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-8"
+    },
+    "PPI-R02": {
+      "key": "KAN-9",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-9"
+    },
+    "PPI-R03": {
+      "key": "KAN-10",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-10"
+    },
+    "PPI-R04": {
+      "key": "KAN-11",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-11"
+    },
+    "PPI-R05": {
+      "key": "KAN-12",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-12"
+    },
+    "PPI-R06": {
+      "key": "KAN-13",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-13"
+    },
+    "PPI-R07": {
+      "key": "KAN-14",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-14"
+    },
+    "PPI-R08": {
+      "key": "KAN-15",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-15"
+    },
+    "PPI-R09": {
+      "key": "KAN-16",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-16"
+    },
+    "PPI-R10": {
+      "key": "KAN-17",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-17"
+    },
+    "PPI-R11": {
+      "key": "KAN-18",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-18"
+    },
+    "PPI-R12": {
+      "key": "KAN-19",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-19"
+    },
+    "PPI-R13": {
+      "key": "KAN-20",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-20"
+    },
+    "PPI-R14": {
+      "key": "KAN-21",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-21"
+    },
+    "PPI-R15": {
+      "key": "KAN-22",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-22"
+    },
+    "PPI-R16": {
+      "key": "KAN-23",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-23"
+    },
+    "PPI-R17": {
+      "key": "KAN-24",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-24"
+    },
+    "PPI-R18": {
+      "key": "KAN-25",
+      "url": "https://mahirahmed.atlassian.net/browse/KAN-25"
+    }
+  }
+}

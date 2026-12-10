@@ -1,0 +1,76 @@
+{
+  "check": "Native PostgreSQL pipeline execution",
+  "status": "passed",
+  "publicationComplete": true,
+  "synthetic": true,
+  "schema": "ppi_fixture",
+  "startedAt": "2026-12-09T23:11:19.470Z",
+  "completedAt": "2026-12-09T23:11:19.541Z",
+  "durationSeconds": 0.071,
+  "sourceSha256": "8cbbd024e93ff1442bdeb7f9968f2d9b6c41ac2e110d280f1b89ee44b2a24cb0",
+  "sourceEncoding": "windows-1252",
+  "outputEncoding": "UTF-8",
+  "postgresqlVersion": "PostgreSQL 17.7 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "sourceEvents": 73,
+  "sourceCases": 17,
+  "scopedEvents": 73,
+  "scopedCases": 17,
+  "eligibleCases": 3,
+  "stageRows": 9,
+  "files": [
+    {
+      "name": "case_metrics.csv",
+      "bytes": 5905,
+      "sha256": "2d065308550dd5f61a988f7f1f9102395f39511e43faeb7db2ae4e127c56d6b0"
+    },
+    {
+      "name": "stage_metrics.csv",
+      "bytes": 1023,
+      "sha256": "f384359db1ececf51f5b773e0acf5db48c4cd7e0f9cc080a716b53f79c28a4f5"
+    },
+    {
+      "name": "event_detail.csv",
+      "bytes": 12008,
+      "sha256": "2a511069b6764ac78d064cc222e0e3eb4fa835efcacef296778dc9750d7978dd"
+    },
+    {
+      "name": "spend_area_summary.csv",
+      "bytes": 271,
+      "sha256": "1a79b7375e57d4302e3f92b305c64147bf7ef53e3aa2439f6d056fddfd242de8"
+    },
+    {
+      "name": "cohort_summary.csv",
+      "bytes": 373,
+      "sha256": "de7d8f6c9be7b6be2cdf815594e316954c80aa06a9a16456a3523c8e9a7a3e62"
+    },
+    {
+      "name": "monthly_creation_summary.csv",
+      "bytes": 131,
+      "sha256": "c7afbb9b5046ea83ae2074bcffd5a620f0bba5b3bc20a8f320e6dba28fe0d0d7"
+    }
+  ],
+  "implementationFiles": [
+    {
+      "name": "scripts/run-pipeline.mjs",
+      "sha256": "0ea95a5014824f9cd043d26d09536cb490bb5e189703f0d2a2117d9ba64224e8"
+    },
+    {
+      "name": "sql/01_source.sql",
+      "sha256": "3cd2328ff652f8b480bbd1e4ad3f50f1e2d83dc3e659ffa09844d266077cd4e9"
+    },
+    {
+      "name": "sql/02_transform.sql",
+      "sha256": "43ff1038b2b7105c2e096227c9d2582813610f5c2d2ff162457b996ee81dc1a9"
+    },
+    {
+      "name": "sql/03_analysis.sql",
+      "sha256": "ee683a09a92fd1e0441568b3c7256d779e351bc6338be91ae26bc15a65ae698d"
+    },
+    {
+      "name": "sql/04_assertions.sql",
+      "sha256": "344097a34a89bf714bb5b2bbb59431955f64ca96401dc60ad7399ed3b3708a4e"
+    }
+  ],
+  "timestampSemantics": "Timezone-free recorded calendar values; no claim of UTC, business hours or causal savings.",
+  "verificationScope": "Native PostgreSQL execution and SQL contracts. Independent source reconciliation, fixture and export-comparison reports provide separate checks."
+}

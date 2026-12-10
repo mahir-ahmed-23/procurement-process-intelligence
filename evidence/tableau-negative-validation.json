@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "negative_tests": [
+    {
+      "defect": "Missing dashboard worksheet Missing worksheet",
+      "result": "correctly_rejected"
+    },
+    {
+      "defect": "Unresolved calculated-field reference",
+      "result": "correctly_rejected"
+    },
+    {
+      "defect": "CSV header mismatch",
+      "result": "correctly_rejected"
+    }
+  ]
+}

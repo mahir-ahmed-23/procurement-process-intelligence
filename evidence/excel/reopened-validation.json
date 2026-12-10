@@ -1,0 +1,26 @@
+{
+  "engine": "artifact-tool XLSX import and recalculation",
+  "nativeExcelWeb": "NOT_RUN",
+  "status": "PASS",
+  "checks": [
+    {
+      "rate": 0,
+      "expected": 55.43888888888889,
+      "status": "PASS"
+    },
+    {
+      "rate": 0.1,
+      "expected": 51.91027777777778,
+      "status": "PASS"
+    },
+    {
+      "rate": 0.5,
+      "expected": 37.67881944444445,
+      "status": "PASS"
+    },
+    {
+      "rate": null,
+      "status": "PASS"
+    }
+  ]
+}
