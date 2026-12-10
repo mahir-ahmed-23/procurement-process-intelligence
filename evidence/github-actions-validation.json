@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/mahir-ahmed-23/procurement-process-intelligence",
+  "checkedCommit": "0c77517fbb12e0db04598bb4a2a841882fabf44f",
+  "workflow": "Portfolio quality checks",
+  "workflowFile": ".github/workflows/quality.yml",
+  "run": {
+    "id": 48450005315,
+    "url": "https://github.com/mahir-ahmed-23/procurement-process-intelligence/actions/runs/48450005315",
+    "attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-10T01:38:06Z",
+    "updatedAt": "2026-12-10T01:39:02Z"
+  },
+  "jobs": [
+    {
+      "id": 148823498784,
+      "name": "Validate artifacts (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Java",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore and verify compressed historical export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test CSV parser, data preparation and Jira import rules",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify native execution and export provenance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate analytical exports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Excel extracts against analytical data",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate saved Excel workbook",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Jira backlog and traceability",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare Tableau source data",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Tableau schema and package",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check deliberate workbook defects are rejected",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check documentation links",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Java",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148823499188,
+      "name": "Execute PostgreSQL boundary and safety tests",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install native PostgreSQL client",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute fixture, scenario and safe-rerun checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148823499217,
+      "name": "Validate artifacts (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Java",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore and verify compressed historical export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test CSV parser, data preparation and Jira import rules",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify native execution and export provenance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate analytical exports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Excel extracts against analytical data",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate saved Excel workbook",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Jira backlog and traceability",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare Tableau source data",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Tableau schema and package",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check deliberate workbook defects are rejected",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check documentation links",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Java",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148823499253,
+      "name": "Validate artifacts (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Java",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore and verify compressed historical export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test CSV parser, data preparation and Jira import rules",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify native execution and export provenance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate analytical exports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Excel extracts against analytical data",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate saved Excel workbook",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Jira backlog and traceability",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare Tableau source data",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Tableau schema and package",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check deliberate workbook defects are rejected",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check documentation links",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Java",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "Hosted artifact checks on Ubuntu, Windows and macOS; a separate Ubuntu PostgreSQL service executes the synthetic boundary and safe-rerun fixture.",
+  "limitations": [
+    "The macOS job verifies portable project artifacts, not the user's M1 Pro runtime or Tableau Desktop.",
+    "Tableau structural tests do not establish native Tableau rendering, interaction or dashboard publication.",
+    "Native Excel/Jira screenshot bytes are excluded from the public tree; observations and capture hashes remain in their separate evidence records.",
+    "This record describes the pinned checked commit. Follow the repository Actions page for checks on later commits."
+  ]
+}

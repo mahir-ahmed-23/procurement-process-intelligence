@@ -18,7 +18,7 @@ The main tools are PostgreSQL, Excel for web, Tableau Public, Jira Free and GitH
 - **Excel:** upload the delivered `.xlsx` to your own Microsoft account and open it in Excel for web. See the workbook guide for supported features and the checks to perform there.
 - **Tableau:** use **Tableau Desktop Public Edition**, which supports publishing to Tableau Public. The separately named Desktop Free Edition has different publishing capabilities. The packaged workbook targets 2026.2 or newer.
 - **Jira:** the backlog is already created in **My Data Science Team (KAN)**: 4 epics and 18 Tasks. Use the [live mapping and guide](jira/README.md); do not re-import the fresh-import CSV into that project. The board, representative descriptions, epic hierarchy and dependencies have passed visual inspection. Actual technical reviews record 9 requirements Done, 2 In Progress and 7 To Do; remaining Tableau gates and your later practice explanation stay explicit.
-- **GitHub:** the folder is organised for a public repository. Review the recorded acceptance gates before presenting the dashboard or Jira board as live.
+- **GitHub:** the [public repository](https://github.com/mahir-ahmed-23/procurement-process-intelligence) contains the code, workbooks, data and review evidence. Hosted Linux, Windows, macOS and PostgreSQL checks passed. The public interactive Tableau dashboard still requires native acceptance and publication.
 
 ## Reproduce the data
 

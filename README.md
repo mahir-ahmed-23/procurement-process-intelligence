@@ -6,7 +6,7 @@ Which purchasing cases should an operations team investigate first, and what evi
 
 This independent portfolio case study turns a public purchase-to-pay event log into a reproducible analysis and a testable business proposal. It combines SQL transformations, an Excel decision workbook, a Tableau dashboard and a Jira requirements backlog.
 
-**Status:** review candidate with verified Excel for the web calculations and a live Jira backlog: 4 epics and 18 requirement Tasks. Jira's board, hierarchy, criteria and dependency display have been inspected; its technical acceptance task is complete. Tableau native acceptance and public publication remain tracked in the [release validation record](docs/RELEASE_VALIDATION.md).
+**Status:** public portfolio repository with verified Excel for the web calculations and a live Jira backlog: 4 epics and 18 requirement Tasks. Hosted Linux, Windows and macOS artifact checks and the PostgreSQL fixture have [passed](https://github.com/mahir-ahmed-23/procurement-process-intelligence/actions/runs/48450005315). Jira's board, hierarchy, criteria and dependency display have been inspected. Native Tableau acceptance and the public interactive dashboard remain pending; see the [release validation record](docs/RELEASE_VALIDATION.md).
 
 ![Excel workbook overview showing cohort coverage and the Sales scenario](evidence/excel/Overview.png)
 
@@ -76,7 +76,7 @@ npm run check:links
 
 The original CSV is approximately 527 MB and is excluded from Git. `npm run data:download` obtains the publisher's archive and verifies its archive and CSV SHA-256 checksums. The source is Windows-1252; analytical exports are UTF-8.
 
-The GitHub Actions configuration separates portable artifact checks from PostgreSQL execution tests. A configured workflow is not evidence that hosted Linux, Windows or macOS checks have run. Check the [release record](docs/RELEASE_VALIDATION.md) for the tested environment and remaining gates.
+[GitHub Actions](https://github.com/mahir-ahmed-23/procurement-process-intelligence/actions) separates portable artifact checks from PostgreSQL execution tests. All four jobs passed for the published analytical implementation; the [hosted execution record](evidence/github-actions-validation.json) identifies the exact checked commit and steps. Check the [release record](docs/RELEASE_VALIDATION.md) for the remaining native application gates.
 
 ## Interpretation limits
 

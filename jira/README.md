@@ -96,7 +96,9 @@ The signed-in Jira interface was inspected on 9 December 2026. Native screenshot
 
 The privately retained captures show representative rendering, while complete API checks cover all 22 records, 18 parents, 54 criteria and 33 directed dependencies. The two private board captures record the review while KAN-24 was In Progress and the accepted state with KAN-24 Done. The completion is also captured in the live snapshot and changelog evidence. A subsequent per-requirement review recorded 9 requirements Done, 2 In Progress and 7 To Do. The measurement-quality epic also completed after all six children passed. See the [review mapping](../evidence/jira/requirement-review.json) and [final board observation and private capture hash](../evidence/jira/requirement-review.json). R-11 and R-16 retain In Progress despite passing their own criteria because their Tableau-related prerequisites remain open.
 
-The Jira site remains access-controlled. A public GitHub repository has been created, but document links should be added only after the corresponding files are uploaded and verified. The readable export makes recruiter review independent of Jira access.
+The Jira site remains access-controlled. The [public GitHub repository](https://github.com/mahir-ahmed-23/procurement-process-intelligence) contains the reviewable project files. After the initial 131-file publication was verified, all 22 Jira items were updated with direct evidence links and read back through the API. The captured descriptions contain 156 file-link occurrences pointing to 48 distinct published paths, including the shipped compressed event data. No private native capture is linked as a public image. The readable export makes recruiter review independent of Jira access.
+
+The [snapshot](live-snapshot.json) records the initial publication commit and linked paths. The offline verifier checks those paths against the local checkout and confirms that every requirement artifact has a link; it does not repeat a GitHub network request. Links follow the repository's `main` branch, so later revisions can update their contents.
 
 ## Official import references
 

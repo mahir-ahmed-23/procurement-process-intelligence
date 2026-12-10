@@ -14,11 +14,18 @@
   "browser_observation": {
     "service": "Tableau Public",
     "safe_entry_url": "https://public.tableau.com/app/discover",
-    "observed_options": ["Web Authoring", "Tableau Desktop Public Edition", "Published Data Sources"],
+    "observed_options": [
+      "Web Authoring",
+      "Tableau Desktop Public Edition",
+      "Published Data Sources"
+    ],
     "action": "Selected Web Authoring",
     "result": "Redirected to Tableau sign-in with email/password and Salesforce options; no signed-in authoring session verified.",
     "workbook_uploaded": false,
-    "account_or_subscription_created": false
+    "account_or_subscription_created": false,
+    "authentication_status": "NOT_COMPLETED",
+    "verification": "A fresh Tableau Public page after the secure sign-in attempt still displayed Sign In and Sign Up. No authenticated authoring session was established.",
+    "site_error_observed": false
   },
   "documented_routes": [
     {
@@ -34,5 +41,6 @@
       "finding": "Direct TWB/TWBX browser upload is documented for Tableau Cloud or Server; those instructions do not establish the same capability on Tableau Public."
     }
   ],
-  "limitation": "The package and XML checks do not prove native calculation, rendering or interaction. No alternative renderer was counted as Tableau evidence. No workbook defect can be inferred from this environment/sign-in limitation."
+  "limitation": "The package and XML checks do not prove native calculation, rendering or interaction. No alternative renderer was counted as Tableau evidence. No workbook defect can be inferred from this environment/sign-in limitation.",
+  "remaining_action": "Complete Tableau Public account authentication, then inspect the available authoring/import route and perform actual workbook rendering and interaction checks before publication."
 }

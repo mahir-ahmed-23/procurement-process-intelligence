@@ -41,6 +41,31 @@ assert.equal(snapshot.issues.length, 22);
 assert.equal(new Set(snapshot.issues.map(item => item.key)).size, 22);
 assert.equal(Object.keys(mapping).length, 22);
 const byKey = new Map(snapshot.issues.map(item => [item.key, item]));
+const repository = snapshot.public_repository;
+assert.equal(repository.url, 'https://github.com/mahir-ahmed-23/procurement-process-intelligence');
+assert(/^[a-f0-9]{40}$/.test(repository.first_published_commit));
+assert.equal(repository.linked_items, snapshot.issues.length);
+assert.equal(repository.native_capture_bytes_distributed, false);
+const linkedPaths = new Set();
+let linkedFileOccurrences = 0;
+for (const live of snapshot.issues) {
+  assert(live.description.includes(`[Procurement Process Intelligence](${repository.url})`));
+  assert(!/will be added after publication/i.test(live.description));
+  for (const match of live.description.matchAll(/\]\((https:\/\/github\.com\/[^)\s]+)\)/g)) {
+    if (match[1] === repository.url) continue;
+    const prefix = repository.url + '/blob/main/';
+    assert(match[1].startsWith(prefix), `Unexpected repository link in ${live.key}`);
+    const path = match[1].slice(prefix.length);
+    assert(path && !path.startsWith('/') && !path.split('/').includes('..'));
+    assert(!/\.jpe?g$/i.test(path), 'Private native capture must not be linked as a public file');
+    assert.notEqual(path, 'data/processed/event_detail.csv', 'Link the shipped gzip, not the ignored runtime CSV');
+    await readFile(new URL('../' + path, directory));
+    linkedPaths.add(path);
+    linkedFileOccurrences++;
+  }
+}
+assert.deepEqual([...linkedPaths].sort(), repository.linked_file_paths);
+assert.equal(linkedFileOccurrences, repository.linked_file_occurrences);
 let criteria = 0;
 for (const item of [...source.epics, ...source.stories]) {
   const key = mapping[item.reference]?.key;
@@ -73,6 +98,9 @@ for (const item of [...source.epics, ...source.stories]) {
     assert.equal(live.parent, mapping[epic.reference].key, `Parent for ${key}`);
     for (const text of [item.story, item.requirement, item.uat, item.rationale, ...item.acceptance, ...item.artifacts]) {
       assert(live.description.includes(text), `Missing description content for ${key}: ${text}`);
+    }
+    for (const path of item.artifacts) {
+      assert(live.description.includes(`[${path}](${repository.url}/blob/main/${path})`), `Missing public artifact link for ${key}: ${path}`);
     }
     criteria += item.acceptance.length;
   } else {
@@ -144,6 +172,10 @@ const report = {
   requirement_review: snapshot.requirement_review,
   native_rendered_jira_inspection: native.status,
   native_evidence: snapshot.technical_acceptance.evidence,
+  public_repository: {
+    ...repository,
+    offline_check: 'All captured links match the expected public repository and existing local files. This command does not request GitHub URLs or re-establish remote publication.'
+  },
   capture_distribution: {
     policy: 'private-review-package',
     public_capture_bytes: false,
