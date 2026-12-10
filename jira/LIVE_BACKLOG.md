@@ -2,7 +2,7 @@
 
 Created and read back on **9 December 2026** in **My Data Science Team (KAN)**. [Open the procurement work items](https://mahirahmed.atlassian.net/issues?jql=project%20%3D%20KAN%20AND%20labels%20%3D%20%22procurement-process-intelligence%22%20ORDER%20BY%20key%20ASC). Jira access requires permission; all requirement content is also included in [the readable backlog](BACKLOG.md).
 
-The existing board contains four procurement epics and 18 Task work items with user stories. All **18 parent relationships** and **33 directed dependency links** were checked against the source. These are acceptance-review items; actual technical reviews now leave **9 requirements Done, 2 In Progress and 7 To Do**. The measurement-quality epic KAN-4 is also Done after its six children passed. Initial To Do statuses and current review transitions do not reconstruct development history. KAN-24 is Done after technical acceptance of the Jira backlog. Representative native rendering was inspected; [written results and private capture metadata](../evidence/jira/README.md) are retained. No public Jira access or business-user approval is claimed.
+The existing board contains four procurement epics and 18 Task work items with user stories. All **18 parent relationships** and **33 directed dependency links** were checked against the source. These are acceptance-review items; actual technical reviews now leave **9 requirements Done, 2 In Progress and 7 To Do**. The measurement-quality epic KAN-4 is also Done after its six children passed. Initial To Do statuses and current review transitions do not reconstruct development history. KAN-24 is Done after technical acceptance of the Jira backlog. Representative native rendering was inspected; [written results and native screenshots](../evidence/jira/README.md) are retained. No public Jira access or business-user approval is claimed.
 
 | Portfolio reference | Live work item | Type | Parent | Status |
 | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ The existing board contains four procurement epics and 18 Task work items with u
 
 [Per-requirement evidence and open gates](../evidence/jira/requirement-review.json) justify every current status. R-01–R-06, R-10, R-12 and R-17 passed. R-11 and R-16 passed their own criteria but remain In Progress to preserve strict dependencies on the still-open Tableau checks in R-07 and R-14. R-07–R-09, R-13–R-15 and R-18 remain To Do; R-15 requires the author's later practice explanation and is not claimed as observed.
 
-The [final board observation and private capture metadata](../evidence/jira/requirement-review.json) record **7 To Do / 2 In Progress / 9 Done** requirement cards. Native capture bytes are retained privately and are not distributed here. Four epics are separate from those task-card counts. All actual review transitions are retained in the API snapshot; no criteria or dependencies were removed.
+The [final board screenshot](../evidence/jira/jira-board-technical-review.jpg) record **7 To Do / 2 In Progress / 9 Done** requirement cards. The approved capture is included with its recorded SHA-256 hash. Four epics are separate from those task-card counts. All actual review transitions are retained in the API snapshot; no criteria or dependencies were removed.
 
 ## Verification record
 

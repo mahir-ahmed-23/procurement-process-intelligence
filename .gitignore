@@ -17,7 +17,3 @@ runtime/
 !.env.example
 *.pgpass
 pgpass.conf
-
-# Native application captures remain private; public metadata records hashes.
-evidence/excel/*.jpg
-evidence/jira/*.jpg

@@ -492,14 +492,15 @@
       "file": "evidence/jira/jira-board-technical-review.jpg",
       "sha256": "bcbd2b0164f450bd4bc541a09a88c9c8eea388f4bf8ee1c6fff31eae698c59a1",
       "observation": "Native procurement-filtered board after actual reviews: 7 To Do, 2 In Progress and 9 Done requirement cards.",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     }
   ],
   "capture_distribution": {
-    "policy": "private-review-package",
-    "public_capture_bytes": false,
-    "public_metadata": "Capture filenames and SHA-256 hashes are retained for traceability. Screenshot bytes are not distributed in this repository.",
-    "verification": "When a private capture is available locally its hash may be checked; a public checkout can validate the manifest but cannot verify omitted capture bytes."
+    "policy": "public-approved-captures",
+    "public_capture_bytes": true,
+    "public_metadata": "The approved native screenshots are distributed with their filenames and SHA-256 hashes.",
+    "verification": "All declared capture files must exist and match their recorded SHA-256 hashes.",
+    "authorization": "The project owner explicitly approved publishing the checked Excel and Jira screenshots."
   }
 }

@@ -8,9 +8,9 @@ This independent portfolio case study turns a public purchase-to-pay event log i
 
 **Status:** public portfolio repository with verified Excel for the web calculations and a live Jira backlog: 4 epics and 18 requirement Tasks. Hosted Linux, Windows and macOS artifact checks and the PostgreSQL fixture have [passed](https://github.com/mahir-ahmed-23/procurement-process-intelligence/actions/runs/48450005315). Jira's board, hierarchy, criteria and dependency display have been inspected. Native Tableau acceptance and the public interactive dashboard remain pending; see the [release validation record](docs/RELEASE_VALIDATION.md).
 
-![Excel workbook overview showing cohort coverage and the Sales scenario](evidence/excel/Overview.png)
+![Native Excel for the web overview showing cohort coverage and interval measures](evidence/excel/excel-overview.jpg)
 
-*Preview rendered from the workbook. Separate [native validation evidence](evidence/excel/README.md) records the tested file and observed Excel for the web results; native screenshot bytes are retained in the private review package.*
+*Genuine Excel for the web screenshot of the final workbook. The [native validation evidence](evidence/excel/README.md) records the tested file, observed results and exact capture hashes.*
 
 ## Review in five minutes
 

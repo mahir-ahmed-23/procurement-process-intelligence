@@ -36,7 +36,7 @@ This is an acceptance plan for the portfolio. **No business stakeholder has perf
 
 ## Recorded technical review
 
-The [per-requirement review](../../evidence/jira/requirement-review.json) records the evidence inspected and the actual Jira transitions on 9 December 2026. These are technical outcomes, not a business stakeholder's acceptance. Native capture bytes are retained in the private review package; public records contain their filenames and hashes.
+The [per-requirement review](../../evidence/jira/requirement-review.json) records the evidence inspected and the actual Jira transitions on 9 December 2026. These are technical outcomes, not a business stakeholder's acceptance. The approved native capture files are included with their filenames and SHA-256 hashes.
 
 | Requirements | Technical outcome | Remaining condition |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ The [per-requirement review](../../evidence/jira/requirement-review.json) record
 | R-07–R-09, R-13, R-14, R-18 | Pending; To Do | Data/package checks alone do not satisfy the planned native Tableau inspection and matched selections. |
 | R-15 | Guide delivered; To Do | Mahir's own explanation/practice has not been observed and is intended for his later review. |
 
-The measurement-quality epic completed after its six child requirements passed. Strict dependencies remain intact, and the [native board observation and private capture metadata](../../evidence/jira/requirement-review.json) record 7 To Do, 2 In Progress and 9 Done requirement cards.
+The measurement-quality epic completed after its six child requirements passed. Strict dependencies remain intact, and the [native board screenshot](../../evidence/jira/jira-board-technical-review.jpg) record 7 To Do, 2 In Progress and 9 Done requirement cards.
 
 ## Boundary fixtures for automated checks
 

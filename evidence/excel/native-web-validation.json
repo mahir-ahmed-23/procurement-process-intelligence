@@ -80,42 +80,43 @@
     "Screenshots contain public portfolio analysis. Private account email addresses and private document URLs are not included in this record.",
     "Authoring-engine automated reports are distinct from this native application observation.",
     "Native check operated uploaded review copies; the repository workbook remains the reproducible builder output.",
-    "Native screenshot bytes are retained in the private review package. This repository distributes capture filenames and SHA-256 hashes, not the images."
+    "The project owner approved publication of these checked native screenshots. This repository includes the exact capture files and their SHA-256 hashes."
   ],
   "screenshots": [
     {
       "path": "evidence/excel/excel-overview.jpg",
       "sha256": "4e9e17a8ecf9f83cd633ce63251f31512425e67497be78b86c1457d3bc582f0e",
       "revision": "final",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     },
     {
       "path": "evidence/excel/excel-scenario.jpg",
       "sha256": "5e897432cef375155eef8a9bfdd740dc8de6607c93f9de59bf8982361380aa2a",
       "revision": "final",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     },
     {
       "path": "evidence/excel/excel-checks-final.jpg",
       "sha256": "91b9bf558d208e483382097eb149bcdf70304dc43b7cef105c9a41b660bb4d1f",
       "revision": "final",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     },
     {
       "path": "evidence/excel/excel-filter.jpg",
       "sha256": "018d43ef07d4ff13c40a5f41149ae64bf94c1b8ea9d0ecd03e728a73b464b660",
       "revision": "layout",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     }
   ],
   "capture_distribution": {
-    "policy": "private-review-package",
-    "public_capture_bytes": false,
-    "public_metadata": "Capture filenames and SHA-256 hashes are retained for traceability. Screenshot bytes are not distributed in this repository.",
-    "verification": "When a private capture is available locally its hash may be checked; a public checkout can validate the manifest but cannot verify omitted capture bytes."
+    "policy": "public-approved-captures",
+    "public_capture_bytes": true,
+    "public_metadata": "The approved native screenshots are distributed with their filenames and SHA-256 hashes.",
+    "verification": "All declared capture files must exist and match their recorded SHA-256 hashes.",
+    "authorization": "The project owner explicitly approved publishing the checked Excel and Jira screenshots."
   }
 }

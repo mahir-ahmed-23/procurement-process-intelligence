@@ -50,35 +50,35 @@
     {
       "file": "evidence/jira/jira-board-in-progress.jpg",
       "sha256": "7d67a2b7e1202fb94a6aac6911dec5acedebcdf6c7fa3edef6d3635f779a0e52",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     },
     {
       "file": "evidence/jira/jira-epic-children.jpg",
       "sha256": "cbdbb0edc4cfc3b5b9f509c84de39720577ba81b1b56384e4f5c1981afb33f1e",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     },
     {
       "file": "evidence/jira/jira-criteria.jpg",
       "sha256": "b52748c0df383fb82ea02af55c71208a260c67b1b06aaf795ac2e810f10fab27",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     },
     {
       "file": "evidence/jira/jira-dependencies.jpg",
       "sha256": "5017986e345b632b727a8fc0d6694599cc6841e8e5c7f0fb57be0d487ba007f4",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     },
     {
       "file": "evidence/jira/jira-board-accepted.jpg",
       "sha256": "90635c9b781f9120066555fae378243d1bba9d4b4c7a008dc48e62a5fae2fb16",
-      "distribution": "private-review-package",
-      "public_capture_bytes": false
+      "distribution": "public-approved-captures",
+      "public_capture_bytes": true
     }
   ],
-  "screenshot_notes": "Genuine browser captures cropped to exclude top navigation, account controls and unrelated sidebar content. No account emails or authentication data are included. Separate board images preserve the review and accepted states. Capture bytes are retained in the private review package; this public record distributes their metadata and hashes only.",
+  "screenshot_notes": "Genuine browser captures cropped to exclude top navigation, account controls and unrelated sidebar content. No account emails or authentication data are included. Separate board images preserve the review and accepted states. The approved capture files are distributed alongside this record and their SHA-256 hashes.",
   "api_coverage": {
     "issues": 22,
     "epics": 4,
@@ -96,9 +96,10 @@
     "This review does not validate Excel, Tableau, hosted CI or business-user acceptance."
   ],
   "capture_distribution": {
-    "policy": "private-review-package",
-    "public_capture_bytes": false,
-    "public_metadata": "Capture filenames and SHA-256 hashes are retained for traceability. Screenshot bytes are not distributed in this repository.",
-    "verification": "When a private capture is available locally its hash may be checked; a public checkout can validate the manifest but cannot verify omitted capture bytes."
+    "policy": "public-approved-captures",
+    "public_capture_bytes": true,
+    "public_metadata": "The approved native screenshots are distributed with their filenames and SHA-256 hashes.",
+    "verification": "All declared capture files must exist and match their recorded SHA-256 hashes.",
+    "authorization": "The project owner explicitly approved publishing the checked Excel and Jira screenshots."
   }
 }

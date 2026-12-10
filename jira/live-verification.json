@@ -8,9 +8,10 @@
   "project_key": "KAN",
   "board_id": 2,
   "source_sha256": "7cdcb273cbe7cd8804feafc395bc0e930d6cbb18843d057e54385c9664168609",
-  "snapshot_sha256": "4897ac66ca5faff0219e851ad924a3fd5483b8ebed294735a2119fa8ab3bc976",
-  "native_evidence_sha256": "8f064c9b654446a7c4d2ed16888964e54935dc172c1893008b7a65392bdd97bd",
-  "requirement_review_sha256": "81a02c8b81bcf76cf3fc819e027a0efb390ecc074466ea9bb982c058e23bec6c",
+  "snapshot_sha256": "5e59e1ab794cccff182fa184b15caba7f8d1286e3f680aa71c86de6c12a74a9f",
+  "native_evidence_sha256": "75e1c0a2cc348530f43ab1a1ac9c0babd105604f59315650870af88a7e692d87",
+  "excel_capture_manifest_sha256": "3428a73958f9ba7695ee220d148b6db764f85c814db6796de3e48262f5cca34a",
+  "requirement_review_sha256": "0700f14adfac08bb5ba1bca6548674280cf2ec580a4852991ae4a2f862dfe5a3",
   "requirement_status_counts": {
     "Done": 9,
     "To Do": 7,
@@ -36,7 +37,7 @@
     "board API membership and column configuration",
     "real To Do to In Progress review example",
     "technical acceptance transition to Done",
-    "native review record and private capture manifest; hashes checked only for locally available captures",
+    "native review record and all ten required approved Excel/Jira capture hashes",
     "per-requirement review evidence and open-gate reasons",
     "strict Done prerequisites and actual status transitions"
   ],
@@ -128,21 +129,24 @@
       "tests/sql/contracts.sql"
     ],
     "verification": "Every linked file path was checked against the 131-file Git index matched to the initial published tree; all 22 descriptions were read back from Jira after the edits. Links use main and may reflect subsequent revisions.",
-    "native_capture_bytes_distributed": false,
+    "native_capture_bytes_distributed": true,
+    "capture_distribution": "The project owner approved publication of the ten checked Excel and Jira screenshots. Their exact bytes and hashes are included in the native evidence folders.",
     "offline_check": "All captured links match the expected public repository and existing local files. This command does not request GitHub URLs or re-establish remote publication."
   },
   "capture_distribution": {
-    "policy": "private-review-package",
-    "public_capture_bytes": false,
-    "declared_captures": 6,
+    "policy": "public-approved-captures",
+    "public_capture_bytes": true,
+    "declared_captures": 10,
+    "jira_captures": 6,
+    "excel_captures": 4,
+    "files_hash_checked": 10,
     "manifest_status": "PASS",
-    "byte_verification": "Only locally available private captures are hash-checked; omitted bytes cannot be verified from the public checkout."
+    "byte_verification": "Every declared approved capture file is required and its bytes must match the recorded SHA-256 hash."
   },
   "business_user_acceptance": "NOT_RUN",
   "public_jira_access_changed": false,
   "limitations": [
     "This offline command checks saved evidence; it does not repeat browser interaction.",
-    "Native screenshot bytes are retained privately and are not distributed. Their public hash metadata does not prove omitted image contents.",
     "Native rendering was inspected on representative views; full field coverage is provided by API verification.",
     "Snapshot is a dated record; Jira can change after collection.",
     "Acceptance queue status does not reconstruct development history.",

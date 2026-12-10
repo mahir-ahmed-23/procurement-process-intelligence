@@ -5,21 +5,19 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { validateBacklog } from './lib.mjs';
 
 const directory = new URL('.', import.meta.url);
-let privateCaptureFilesChecked = 0;
-async function validatePrivateCapture(capture) {
-  assert(capture.file.startsWith('evidence/jira/') && !capture.file.split('/').includes('..'));
-  assert(/^[a-f0-9]{64}$/.test(capture.sha256), 'Invalid private capture checksum');
-  assert.equal(capture.distribution, 'private-review-package');
-  assert.equal(capture.public_capture_bytes, false);
-  try {
-    const bytes = await readFile(new URL('../' + capture.file, directory));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), capture.sha256, 'Private capture changed');
-    privateCaptureFilesChecked++;
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    // A public checkout deliberately omits these bytes. Metadata validation
-    // cannot establish the contents of a private capture that is not present.
-  }
+let captureFilesChecked = 0;
+const approvedCapturePaths = new Set();
+async function validatePublicCapture(capture, folder = 'jira') {
+  const path = capture.file ?? capture.path;
+  assert(path.startsWith(`evidence/${folder}/`) && !path.split('/').includes('..'));
+  assert(/^[a-f0-9]{64}$/.test(capture.sha256), 'Invalid native capture checksum');
+  assert.equal(capture.distribution, 'public-approved-captures');
+  assert.equal(capture.public_capture_bytes, true);
+  assert(!approvedCapturePaths.has(path), 'Duplicate capture path');
+  const bytes = await readFile(new URL('../' + path, directory));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), capture.sha256, 'Native capture changed');
+  approvedCapturePaths.add(path);
+  captureFilesChecked++;
 }
 const sourceText = await readFile(new URL('backlog.json', directory), 'utf8');
 const snapshotText = await readFile(new URL('live-snapshot.json', directory), 'utf8');
@@ -31,9 +29,27 @@ assert.equal(review.requirements.length, 18);
 assert.equal(new Set(review.requirements.map(item => item.reference)).size, 18);
 const byReference = new Map(review.requirements.map(item => [item.reference, item]));
 assert.equal(review.screenshots.length, 1);
-assert.equal(review.capture_distribution.policy, 'private-review-package');
-assert.equal(review.capture_distribution.public_capture_bytes, false);
-for (const screenshot of review.screenshots) await validatePrivateCapture(screenshot);
+assert.equal(review.capture_distribution.policy, 'public-approved-captures');
+assert.equal(review.capture_distribution.public_capture_bytes, true);
+for (const screenshot of review.screenshots) await validatePublicCapture(screenshot);
+const excelNativeText = await readFile(new URL('../evidence/excel/native-web-validation.json', directory), 'utf8');
+const excelNative = JSON.parse(excelNativeText);
+assert.equal(excelNative.screenshots.length, 4);
+assert.equal(excelNative.capture_distribution.policy, 'public-approved-captures');
+assert.equal(excelNative.capture_distribution.public_capture_bytes, true);
+for (const screenshot of excelNative.screenshots) await validatePublicCapture(screenshot, 'excel');
+const nativeText = await readFile(new URL('../evidence/jira/native-validation.json', directory), 'utf8');
+const native = JSON.parse(nativeText);
+assert.equal(native.status, 'PASS');
+assert.equal(native.project_key, snapshot.project_key);
+assert.equal(native.board_id, snapshot.board_id);
+assert.equal(native.checks.length, 6);
+assert(native.checks.every(check => check.status === 'PASS'));
+assert.equal(native.screenshots.length, 5);
+assert.equal(native.capture_distribution.policy, 'public-approved-captures');
+assert.equal(native.capture_distribution.public_capture_bytes, true);
+for (const screenshot of native.screenshots) await validatePublicCapture(screenshot);
+assert.equal(captureFilesChecked, 10);
 validateBacklog(source);
 assert.equal(snapshot.complete, true, 'Snapshot pagination must be complete');
 assert.equal(snapshot.project_key, 'KAN');
@@ -45,7 +61,7 @@ const repository = snapshot.public_repository;
 assert.equal(repository.url, 'https://github.com/mahir-ahmed-23/procurement-process-intelligence');
 assert(/^[a-f0-9]{40}$/.test(repository.first_published_commit));
 assert.equal(repository.linked_items, snapshot.issues.length);
-assert.equal(repository.native_capture_bytes_distributed, false);
+assert.equal(repository.native_capture_bytes_distributed, true);
 const linkedPaths = new Set();
 let linkedFileOccurrences = 0;
 for (const live of snapshot.issues) {
@@ -57,7 +73,7 @@ for (const live of snapshot.issues) {
     assert(match[1].startsWith(prefix), `Unexpected repository link in ${live.key}`);
     const path = match[1].slice(prefix.length);
     assert(path && !path.startsWith('/') && !path.split('/').includes('..'));
-    assert(!/\.jpe?g$/i.test(path), 'Private native capture must not be linked as a public file');
+    if (/\.jpe?g$/i.test(path)) assert(approvedCapturePaths.has(path), 'Native capture link requires an approved manifest entry');
     assert.notEqual(path, 'data/processed/event_detail.csv', 'Link the shipped gzip, not the ignored runtime CSV');
     await readFile(new URL('../' + path, directory));
     linkedPaths.add(path);
@@ -138,17 +154,6 @@ assert.equal(snapshot.technical_acceptance.key, mapping['PPI-R17'].key);
 assert.equal(snapshot.technical_acceptance.from, 'In Progress');
 assert.equal(snapshot.technical_acceptance.to, 'Done');
 assert(byKey.get(mapping['PPI-R17'].key).description.includes('Native Jira acceptance completed'));
-const nativeText = await readFile(new URL('../evidence/jira/native-validation.json', directory), 'utf8');
-const native = JSON.parse(nativeText);
-assert.equal(native.status, 'PASS');
-assert.equal(native.project_key, snapshot.project_key);
-assert.equal(native.board_id, snapshot.board_id);
-assert.equal(native.checks.length, 6);
-assert(native.checks.every(check => check.status === 'PASS'));
-assert.equal(native.screenshots.length, 5);
-assert.equal(native.capture_distribution.policy, 'private-review-package');
-assert.equal(native.capture_distribution.public_capture_bytes, false);
-for (const screenshot of native.screenshots) await validatePrivateCapture(screenshot);
 const hash = text => createHash('sha256').update(text).digest('hex');
 const report = {
   schema_version: 1,
@@ -162,10 +167,11 @@ const report = {
   source_sha256: hash(sourceText),
   snapshot_sha256: hash(snapshotText),
   native_evidence_sha256: hash(nativeText),
+  excel_capture_manifest_sha256: hash(excelNativeText),
   requirement_review_sha256: hash(reviewText),
   requirement_status_counts: statusCounts,
   counts: { epics: 4, requirement_tasks: 18, parent_relationships: 18, acceptance_criteria: criteria, directed_dependency_links: actual.length, board_items: 22 },
-  checks: ['complete query result', 'unique real keys and portfolio references', 'summaries and work types', 'priorities and labels', 'all epic parents', 'user stories and every acceptance criterion', 'requirement/UAT and artifact references', 'exact directed Blocks dependency set', 'board API membership and column configuration', 'real To Do to In Progress review example', 'technical acceptance transition to Done', 'native review record and private capture manifest; hashes checked only for locally available captures', 'per-requirement review evidence and open-gate reasons', 'strict Done prerequisites and actual status transitions'],
+  checks: ['complete query result', 'unique real keys and portfolio references', 'summaries and work types', 'priorities and labels', 'all epic parents', 'user stories and every acceptance criterion', 'requirement/UAT and artifact references', 'exact directed Blocks dependency set', 'board API membership and column configuration', 'real To Do to In Progress review example', 'technical acceptance transition to Done', 'native review record and all ten required approved Excel/Jira capture hashes', 'per-requirement review evidence and open-gate reasons', 'strict Done prerequisites and actual status transitions'],
   independent_live_read_review: { date: '2026-12-09', status: 'PASS', discrepancies: 0, scope: 'Separate scoped issue search and board API query confirmed all 22 records, 18 parents, 54 criteria and 33 directed links.' },
   workflow_example: snapshot.workflow_example,
   technical_acceptance: snapshot.technical_acceptance,
@@ -177,15 +183,18 @@ const report = {
     offline_check: 'All captured links match the expected public repository and existing local files. This command does not request GitHub URLs or re-establish remote publication.'
   },
   capture_distribution: {
-    policy: 'private-review-package',
-    public_capture_bytes: false,
-    declared_captures: native.screenshots.length + review.screenshots.length,
+    policy: 'public-approved-captures',
+    public_capture_bytes: true,
+    declared_captures: native.screenshots.length + review.screenshots.length + excelNative.screenshots.length,
+    jira_captures: native.screenshots.length + review.screenshots.length,
+    excel_captures: excelNative.screenshots.length,
+    files_hash_checked: captureFilesChecked,
     manifest_status: 'PASS',
-    byte_verification: 'Only locally available private captures are hash-checked; omitted bytes cannot be verified from the public checkout.'
+    byte_verification: 'Every declared approved capture file is required and its bytes must match the recorded SHA-256 hash.'
   },
   business_user_acceptance: 'NOT_RUN',
   public_jira_access_changed: false,
-  limitations: ['This offline command checks saved evidence; it does not repeat browser interaction.', 'Native screenshot bytes are retained privately and are not distributed. Their public hash metadata does not prove omitted image contents.', 'Native rendering was inspected on representative views; full field coverage is provided by API verification.', 'Snapshot is a dated record; Jira can change after collection.', 'Acceptance queue status does not reconstruct development history.', 'Jira technical acceptance does not establish business-user acceptance or other applications passing.']
+  limitations: ['This offline command checks saved evidence; it does not repeat browser interaction.', 'Native rendering was inspected on representative views; full field coverage is provided by API verification.', 'Snapshot is a dated record; Jira can change after collection.', 'Acceptance queue status does not reconstruct development history.', 'Jira technical acceptance does not establish business-user acceptance or other applications passing.']
 };
 await writeFile(new URL('live-verification.json', directory), JSON.stringify(report, null, 2) + '\n');
-console.log(JSON.stringify({ ...report, local_private_capture_files_hash_checked: privateCaptureFilesChecked }, null, 2));
+console.log(JSON.stringify(report, null, 2));

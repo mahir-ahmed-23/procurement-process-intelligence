@@ -387,7 +387,7 @@
   "limitations": [
     "The macOS job verifies portable project artifacts, not the user's M1 Pro runtime or Tableau Desktop.",
     "Tableau structural tests do not establish native Tableau rendering, interaction or dashboard publication.",
-    "Native Excel/Jira screenshot bytes are excluded from the public tree; observations and capture hashes remain in their separate evidence records.",
+    "At this checked commit, native Excel/Jira screenshot bytes were excluded from the public tree; later commits add the unchanged captures after explicit publication approval.",
     "This record describes the pinned checked commit. Follow the repository Actions page for checks on later commits."
   ]
 }
