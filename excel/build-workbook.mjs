@@ -141,7 +141,8 @@ const checkRows=[
 checkRows.forEach(([label,actual,expected],i)=>{const r=9+i;checks.getRange(`B${r}`).values=[[label]];formula(checks,`C${r}`,actual);formula(checks,`D${r}`,expected);formula(checks,`E${r}`,`=C${r}-D${r}`);formula(checks,`F${r}`,`=IF(ABS(E${r})<0.000001,"Match","Investigate")`);});
 checks.getRange('C9:E17').setNumberFormat('#,##0.000000');checks.getRange('C9:F17').format.horizontalAlignment='right';checks.getRange('F9:F17').conditionalFormats.addCustom('=F9<>"Match"',{fill:'#FCE4D6',font:{color:'#9C0006',bold:true}});
 note(checks,'B20:F21','Case ID uniqueness and per-case stage reconciliation are also checked by the extract preparation script. Excel checks use a 0.000001-day numeric tolerance.',28);
-note(checks,'B23:F24','Native Excel web opening, interactive behaviour and PivotTable refresh remain manual acceptance steps.',28);
+note(checks,'B23:F23','Investigate any mismatch before using the scenario.');
+note(checks,'B24:F24','Compare the affected cases with the source extract.');
 
 const guide=sheets['START.HERE'];base(guide,'Workbook guide','H',34);guide.tabColor='#AAB7BF';guide.getRange('B:B').format.columnWidth=28;guide.getRange('C:H').format.columnWidth=15;
 const instructions=[

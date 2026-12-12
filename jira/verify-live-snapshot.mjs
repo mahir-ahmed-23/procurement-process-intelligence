@@ -19,9 +19,28 @@ async function validatePublicCapture(capture, folder = 'jira') {
   approvedCapturePaths.add(path);
   captureFilesChecked++;
 }
-const sourceText = await readFile(new URL('backlog.json', directory), 'utf8');
+// The import template has five documented wording changes since the API capture.
+const hash = text => createHash('sha256').update(text).digest('hex');
+const template = await readFile(new URL('backlog.json', directory), 'utf8');
+const revision = JSON.parse(await readFile(new URL('../evidence/jira/backlog-revision.json', directory), 'utf8'));
+assert.equal(hash(template), revision.template_sha256, 'Unrecorded change to the import template');
+const baseline = JSON.parse(template);
+validateBacklog(baseline);
+const items = new Map([...baseline.epics, ...baseline.stories].map(item => [item.reference, item]));
+for (const [reference, fields] of Object.entries(revision.original_fields)) {
+  const item = items.get(reference);
+  assert(item, `Unknown revision reference: ${reference}`);
+  for (const [field, text] of Object.entries(fields)) {
+    assert(['summary', 'story', 'rationale', 'acceptance'].includes(field), 'Only wording may differ');
+    assert.notDeepEqual(item[field], text, 'Redundant revision entry');
+    item[field] = text;
+  }
+}
+const sourceText = JSON.stringify(baseline, null, 2) + '\n';
+assert.equal(hash(sourceText), revision.original_sha256, 'Original Jira requirements changed');
 const snapshotText = await readFile(new URL('live-snapshot.json', directory), 'utf8');
-const source = JSON.parse(sourceText), snapshot = JSON.parse(snapshotText);
+const source = baseline, snapshot = JSON.parse(snapshotText);
+assert.equal(snapshot.observed_date, revision.snapshot_date);
 const mapping = JSON.parse(await readFile(new URL('live-key-map.json', directory), 'utf8')).items;
 const reviewText = await readFile(new URL('../evidence/jira/requirement-review.json', directory), 'utf8');
 const review = JSON.parse(reviewText);
@@ -154,7 +173,6 @@ assert.equal(snapshot.technical_acceptance.key, mapping['PPI-R17'].key);
 assert.equal(snapshot.technical_acceptance.from, 'In Progress');
 assert.equal(snapshot.technical_acceptance.to, 'Done');
 assert(byKey.get(mapping['PPI-R17'].key).description.includes('Native Jira acceptance completed'));
-const hash = text => createHash('sha256').update(text).digest('hex');
 const report = {
   schema_version: 1,
   status: 'PASS',

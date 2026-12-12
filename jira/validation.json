@@ -7,8 +7,8 @@
   "requirement_work_type": "Task",
   "rows": 22,
   "artifact_references": 26,
-  "csv_sha256": "cbb3f78dc8fdf499317d1460f19cb42324e119f9b4d88811a640f78001b74d64",
-  "source_sha256": "7cdcb273cbe7cd8804feafc395bc0e930d6cbb18843d057e54385c9664168609",
+  "csv_sha256": "58f801b81ee568ce51c49c026b88eef5c4fff7563ebe8caea9e58619bf39174c",
+  "source_sha256": "eae6a3e6a76a7544057abd142ebe0252db9149d5f45f25c707539bedd3462c50",
   "checks": [
     "unique IDs and portfolio references",
     "Epic to Task hierarchy with user-story content",

@@ -1,19 +1,13 @@
-# Synthetic pipeline boundary cases
+# PostgreSQL boundary cases
 
-These are invented test inputs, not historical observations. They must never be mixed into the real dataset, analytical exports or dashboard.
+The synthetic fixture follows the 22-column source layout. It covers multi-item orders, quoted fields, missing and repeated milestones, changes, reversals, additional financial events, date boundaries, timestamp ties and overlapping exclusions.
 
-The file preserves the original 22-column source layout. It covers two distinct items on one order; valid intervals; quoted text; missing and repeated milestones; change, reversal and additional financial events; reversed chronology; timestamp ties; malformed dates, impossible dates and blank timestamps; date-window exceptions; and overlapping conditions that test primary-reason precedence.
+[build-fixtures.mjs](build-fixtures.mjs) defines the expected outcomes independently of the production SQL. To regenerate the 17 cases and 73 events, run `node tests/fixtures/build-fixtures.mjs`.
 
-Expected outcomes are explicitly specified in `build-fixtures.mjs`; the production transformation does not calculate those expectations. Recreate the 17-case, 73-event fixture with:
-
-```sh
-node tests/fixtures/build-fixtures.mjs
-```
-
-Use the [SQL native test instructions](../../sql/README.md) to run the fixture in its own schema and output directory. The general fixture validator expects an isolated directory containing `data/processed/` and can be invoked as follows:
+Run the fixture in an [isolated schema](../../sql/README.md). To check an isolated directory containing synthetic `data/processed/` outputs, run this check.
 
 ```sh
-node tests/validate-fixtures.mjs /absolute/path/to/isolated/project
+node tests/validate-fixtures.mjs PATH_TO_ISOLATED_PROJECT
 ```
 
-Do not run the historical-data release validator on synthetic outputs. Its population checks deliberately require the pinned original dataset.
+Keep these records out of the historical exports. The release checks require the pinned public data.

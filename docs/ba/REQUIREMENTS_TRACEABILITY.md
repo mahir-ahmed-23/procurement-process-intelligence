@@ -1,52 +1,35 @@
-# Requirements and traceability
+# Requirements and acceptance tests
 
-Requirements describe the intended case-study deliverable. They were defined for this portfolio and have not been approved by a real purchasing organisation. **Must** requirements are release gates; **Should** requirements improve the portfolio but must not conceal a missing release gate.
+Each row links a [business objective](PROJECT_CHARTER.md) to a [test](UAT_PLAN.md) and a [Jira task](../../jira/LIVE_BACKLOG.md). All requirements are mandatory except R-15, the optional walkthrough.
 
-## Business outcomes
-
-| ID | Intended decision outcome | Observable evidence |
-| --- | --- | --- |
-| BO-01 | Decide whether the data supports a particular comparison. | Source reconciliation, explicit cohort and visible exclusions. |
-| BO-02 | Select a purchasing segment for deeper investigation. | Recorded duration comparisons, sample sizes and inspectable cases. |
-| BO-03 | Turn a supported finding into a testable process proposal. | Reference/proposed diagrams, recommendation and pilot evaluation plan. |
-| BO-04 | Allow a reviewer to reproduce and challenge the analysis. | Editable analytical artifacts, measure definitions and validation records. |
-
-## Functional and data requirements
-
-| ID | Priority | Requirement and acceptance criterion | Outcome | Verification |
+| ID | Requirement | Objective | Test | Jira |
 | --- | --- | --- | --- | --- |
-| R-01 | Must | Identify the public source, download location, licence and input checksum. Reconcile parsed source events and distinct item cases against the published totals; explain any discrepancy before analysis. | BO-01, BO-04 | UAT-01 |
-| R-02 | Must | Preserve source case IDs as text. Produce one case-level row per purchase-order item; never merge items sharing a purchase document. Label case and order counts distinctly. | BO-01 | UAT-02 |
-| R-03 | Must | Preserve the full-source population context and count each process category. Within the selected category, retain complex, incomplete and ordering-exception cases in coverage reporting. | BO-01 | UAT-03 |
-| R-04 | Must | Publish deterministic simple-flow eligibility rules. A reviewer must be able to reproduce a case's eligibility from its event counts and timestamps. Exclusions must be visible and must reconcile to the scoped population. | BO-01, BO-04 | UAT-04 |
-| R-05 | Must | Calculate eligible milestone durations from parsed timestamps using documented timestamp semantics and a calendar-time unit. Explicitly disclose that the CSV has no timezone offset. Missing milestones must not become zero durations; negative intervals must remain identifiable and be excluded from valid-duration measures. | BO-01, BO-02 | UAT-05 |
-| R-06 | Must | Distinguish repeated activities, change/reversal signals and confirmed rework. No observed repetition may be automatically labelled a process failure or misconduct. | BO-01, BO-02 | UAT-06 |
-| R-07 | Must | Present segment comparisons with eligible case counts and defined statistics. Display enough cohort context for the reviewer to recognise that simple cases do not represent every purchasing item. | BO-02 | UAT-07 |
-| R-08 | Must | Allow an individual case to be examined with its recorded event sequence, timestamps and eligibility context. Resolve equal timestamps using a documented stable rule; do not imply a known business order where timestamps are tied. | BO-02, BO-04 | UAT-08 |
-| R-09 | Must | Tableau filters must have defined scope, clear labels and a reset path. The selected population and displayed counts must agree; an empty result must not resemble a zero-duration finding. | BO-02 | UAT-09 |
-| R-10 | Must | Deliver reference and proposed process maps as editable draw.io files with readable previews. Label the reference model and proposed controls honestly. Do not show a complete approval workflow. | BO-03 | UAT-10 |
-| R-11 | Must | Tie each recommendation to evidence, an alternative explanation and a proposed measurement approach. Separate observations, assumptions and proposed actions; do not claim real currency savings or a realised improvement. | BO-03 | UAT-11 |
-| R-12 | Must | Provide executable PostgreSQL SQL and a documented way to reproduce its analytical tables from the public source. Record the tested runtime and input/output provenance. Do not require a paid database service. | BO-04 | UAT-12 |
-| R-13 | Must | Package an editable Tableau workbook with the required data or clear data-location instructions. Record whether it has been opened and inspected in Tableau; XML validation alone cannot satisfy native application acceptance. | BO-04 | UAT-13 |
-| R-14 | Must | Provide an explicitly hypothetical stage-reduction scenario for eligible cases. Apply the selected 0–50% reduction to each case's chosen stage before aggregating revised total durations. Show the assumption and cohort; a 0% reduction must reproduce baseline results. Native control behaviour and offline formula checks have separate acceptance statuses. | BO-02, BO-03 | UAT-14 |
-| R-15 | Should | Explain the project in language suitable for a junior analyst interview, including the business problem, three analytical choices and one limitation. | BO-03, BO-04 | UAT-15 |
-| R-16 | Must | Deliver an editable Excel workbook with a named extract population, structured Tables, source reconciliation, formula-based summaries and an explicitly hypothetical per-case scenario. Native Excel opening, table filtering and recalculation must be recorded separately from file and formula checks. Native PivotTable creation is an optional manual learning exercise, not a delivered or passed requirement. | BO-01, BO-02, BO-04 | UAT-16 |
-| R-17 | Must | Deliver a Jira-compatible backlog with clear user stories, measurable criteria, justified priorities and requirement/UAT links. Validate CSV and hierarchy locally; record actual Jira creation and board inspection separately. Do not fabricate Jira keys, stakeholder approvals or completed work history. | BO-03, BO-04 | UAT-17 |
-| R-18 | Must | Reconcile the SQL exports with independently established reference results and compare Excel/Tableau statistics using the same cohort and scenario assumptions. Explain differences in floating-point representation and row order; an actual value discrepancy must fail validation. | BO-01, BO-04 | UAT-18 |
+| R-01 | Identify the source, licence and checksum. Reconcile event and item counts. | BO-01, BO-04 | UAT-01 | KAN-8 |
+| R-02 | Retain original text IDs and one record per purchase-order item. | BO-01 | UAT-02 | KAN-9 |
+| R-03 | Show all four source categories and every scoped item, including exclusions. | BO-01 | UAT-03 | KAN-10 |
+| R-04 | Derive eligibility from explicit event counts, dates and exclusion priorities. | BO-01, BO-04 | UAT-04 | KAN-11 |
+| R-05 | Measure calendar days from local timestamps. Keep missing and invalid intervals blank. | BO-01, BO-02 | UAT-05 | KAN-12 |
+| R-06 | Separate repeats, changes and reversals. Require evidence before classifying rework. | BO-01, BO-02 | UAT-06 | KAN-13 |
+| R-07 | Report sample sizes and coverage alongside segment medians. | BO-02 | UAT-07 | KAN-14 |
+| R-08 | Display each item's events, eligibility and timestamp ties in a stable order. | BO-02, BO-04 | UAT-08 | KAN-15 |
+| R-09 | Define filter scope, reset behaviour and empty results. | BO-02 | UAT-09 | KAN-16 |
+| R-10 | Supply editable reference and proposed process maps with previews. | BO-03 | UAT-10 | KAN-17 |
+| R-11 | Link recommendations to evidence, alternative explanations and pilot measures. | BO-03 | UAT-11 | KAN-18 |
+| R-12 | Rebuild the exports in PostgreSQL and record the runtime and file hashes. | BO-04 | UAT-12 | KAN-19 |
+| R-13 | Package the editable Tableau workbook with its data and record application testing separately. | BO-04 | UAT-13 | KAN-20 |
+| R-14 | Model a 0–50% change to one stage per item, then recalculate the median. | BO-02, BO-03 | UAT-14 | KAN-21 |
+| R-15 | Explain the decision, three analytical choices and one limitation using a real item. | BO-03, BO-04 | UAT-15 | KAN-22 |
+| R-16 | Deliver Excel tables, formulas, independent checks and editable Sales assumptions. | BO-01, BO-02, BO-04 | UAT-16 | KAN-23 |
+| R-17 | Link Jira stories, priorities, criteria, dependencies and tests. Verify the board. | BO-03, BO-04 | UAT-17 | KAN-24 |
+| R-18 | Reconcile SQL against independent results and compare equivalent Excel and Tableau scenarios. | BO-01, BO-04 | UAT-18 | KAN-25 |
 
-## Non-functional requirements
+## Operating requirements
 
-| ID | Requirement | Acceptance condition |
-| --- | --- | --- |
-| NFR-01 | No paid dependency | PostgreSQL, Excel for web, Tableau Public, Jira Free and supporting local tools are sufficient for the documented scope; no paid API key, advanced Jira hierarchy or trial-only feature is required. |
-| NFR-02 | Mac compatibility | Setup guidance distinguishes Apple Silicon from Intel and identifies tested versus untested operating systems. Linux execution evidence does not imply a Mac test. |
-| NFR-03 | Reproducible delivery | Setup instructions, file paths and transformations are documented. Secrets and machine-specific absolute source paths are absent from published artifacts. |
-| NFR-04 | Public-data suitability | Published source and derived data follow the source licence and attribution requirements; no TELUS, support-ticket or personal business data is included. |
-| NFR-05 | Honest validation | Automated checks, visual inspection, native application checks and business-user acceptance have separate statuses. |
-| NFR-06 | Accessible interpretation | Charts and diagrams use readable labels, units and titles; meaning is not carried by colour alone. |
-
-## Traceability use
-
-Read the relevant UAT case in [UAT_PLAN.md](UAT_PLAN.md), inspect the referenced output and record actual results in the release validation record. A requirement row is a commitment, not proof of completion. If a release does not satisfy a Must requirement, identify that limitation explicitly rather than silently marking the whole project accepted.
-
-Each functional requirement maps one-to-one to a live Jira Task containing a user story: `R-01` maps to portfolio reference `PPI-R01`, through `R-18` / `PPI-R18`. These portfolio identifiers are distinct from actual Jira keys, recorded in the [live mapping](../../jira/LIVE_BACKLOG.md). The [readable backlog](../../jira/BACKLOG.md) contains the user stories, criteria, rationale, dependencies and artifact paths. Complete API verification and representative visual acceptance are recorded separately in the [native evidence](../../evidence/jira/README.md). UAT-17 technical acceptance is complete; this does not constitute business-user sign-off.
+| ID | Constraint |
+| --- | --- |
+| NFR-01 | Reviewing the results requires no paid service. |
+| NFR-02 | Document Mac setup and distinguish tested platforms. |
+| NFR-03 | Use portable paths and keep credentials out of the repository. |
+| NFR-04 | Use public data with attribution and identify transformations. |
+| NFR-05 | Record automated tests, application checks and business sign-off separately. |
+| NFR-06 | Label units and categories so readers can interpret results without colour. |

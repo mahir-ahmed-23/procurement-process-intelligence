@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "originalSha256": "1135587934f9b9a8a23c2885fea2898d5bb0abf34954e8ffbada7b093aa0b766",
+  "currentSha256": "8d02f05c53c313e19886ff1f9b2feb7e5cf5d425506016ff4794c822c7d4e394",
+  "changedParts": {
+    "xl/theme/theme1.xml": "Theme, colour and format scheme names",
+    "xl/worksheets/sheet5.xml": "Checks!B23:B24 guidance"
+  },
+  "formulaCount": 7870,
+  "comparison": "All other XML content, workbook data, formulas and cached results match the original."
+}

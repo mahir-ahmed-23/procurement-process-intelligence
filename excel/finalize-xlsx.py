@@ -1,9 +1,10 @@
-"""Add the fixed source hyperlink in OOXML schema order.
+"""Apply the project theme name and add the source hyperlink in schema order.
 
 This narrow package repair does not create or calculate workbook content.
 All cells, formulas, tables and charts are authored with artifact-tool.
 """
 from pathlib import Path
+import re
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
@@ -16,6 +17,17 @@ ET.register_namespace("x", main)
 ET.register_namespace("r", office)
 with zipfile.ZipFile(path) as archive:
     payload = {item.filename: archive.read(item) for item in archive.infolist()}
+
+# Keep theme colours, fonts and drawing definitions byte-for-byte intact.
+theme = "xl/theme/theme1.xml"
+payload[theme], renamed = re.subn(
+    rb'(<a:(?:theme|clrScheme|fmtScheme)\b[^>]*? name=")[^"]*(")',
+    rb'\1Procurement Process Intelligence\2',
+    payload[theme],
+)
+if renamed != 3:
+    raise ValueError("Expected the workbook theme, colour scheme and format scheme")
+
 sheet_path = "xl/worksheets/sheet3.xml"
 relationship_path = "xl/worksheets/_rels/sheet3.xml.rels"
 sheet = ET.fromstring(payload[sheet_path])

@@ -51,9 +51,16 @@ export function validateBacklog(backlog) {
 }
 
 function description(item, type) {
-  const common = `Portfolio reference: ${item.reference}\nIndependent public-data case study; no client or stakeholder approval is claimed.\nAcceptance status: To Do until the imported work item is reviewed against actual release evidence.\n`;
-  if (type === 'Epic') return `${common}\nBusiness outcome: ${item.outcome}\n${item.description}\n\nCompletion: review every child requirement and preserve any unmet acceptance gate.`;
-  return `${common}\n${item.story}\n\nRequirement: ${item.requirement}\nAcceptance test: ${item.uat}\nMoSCoW: ${item.moscow}\nPriority rationale: ${item.rationale}\n\nAcceptance criteria:\n${item.acceptance.map((criterion, i) => `${i + 1}. ${criterion}`).join('\n')}\n\nDepends on portfolio references: ${item.dependencies.join(', ') || 'None'}\n\nRepository artifacts:\n${item.artifacts.map(file => `- ${file}`).join('\n')}\n\nRecord actual results, environment and evidence before moving this acceptance item to Done. Native application tests and business-user acceptance have separate statuses.`;
+  if (type === 'Epic') return `${item.outcome}\n${item.description}`;
+  const criteria = item.acceptance.map((text, index) => `${index + 1}. ${text}`).join('\n');
+  const files = item.artifacts.map(file => `- ${file}`).join('\n');
+  return [
+    item.story,
+    `${item.requirement} / ${item.uat} / ${item.moscow}\n${item.rationale}`,
+    `Acceptance criteria:\n${criteria}`,
+    `Depends on ${item.dependencies.join(', ') || 'no other requirement'}.`,
+    files,
+  ].join('\n\n');
 }
 
 export function importRows(backlog) {
@@ -79,9 +86,34 @@ export function csv(rows) {
     .map(row => row.map(quote).join(',')).join('\n') + '\n';
 }
 
+function storyMarkdown(story) {
+  const files = story.artifacts.map(file => `[${file.split('/').at(-1)}](../${file})`);
+  const criteria = story.acceptance.map((text, index) => `${index + 1}. ${text}`);
+  const dependencies = story.dependencies.length ? ` · Requires ${story.dependencies.join(', ')}` : '';
+  return [
+    `### ${story.reference} — ${story.summary}`,
+    `${story.requirement} / ${story.uat} · ${story.priority} priority (${story.moscow})${dependencies}`,
+    story.story,
+    story.rationale,
+    criteria.join('\n'),
+    files.join(' · '),
+  ].join('\n\n');
+}
+
 export function markdown(backlog) {
   validateBacklog(backlog);
-  const intro = `# Procurement acceptance backlog\n\nGenerated from [backlog.json](backlog.json) by [build-import.mjs](build-import.mjs). Edit the JSON and regenerate; do not edit the CSV separately.\n\n${backlog.status_policy}\n\n**References such as PPI-R01 are portfolio identifiers, not live Jira keys.** Requirements are represented as **Task** work items containing user stories because the selected KAN project supports Epic → Task. See [live key mapping](LIVE_BACKLOG.md) and [live verification](live-verification.json); local generation does not contact Jira or establish native UI acceptance. See [setup and import](README.md), [requirements](../docs/ba/REQUIREMENTS_TRACEABILITY.md) and [UAT](../docs/ba/UAT_PLAN.md).\n\n`;
-  const overview = `| Epic | Intended outcome | Requirement tasks |\n| --- | --- | ---: |\n${backlog.epics.map(epic => `| ${epic.reference}: ${epic.summary} | ${epic.outcome} | ${backlog.stories.filter(s => s.parent === epic.id).length} |`).join('\n')}\n\n`;
-  return intro + overview + backlog.epics.map(epic => `## ${epic.reference} — ${epic.summary}\n\n${epic.description}\n\n${backlog.stories.filter(story => story.parent === epic.id).map(story => `### ${story.reference} — ${story.summary}\n\n${story.story}\n\n**Traceability:** ${story.requirement} / ${story.uat} · **Priority:** ${story.priority} (${story.moscow}) · **Initial acceptance status:** To Do\n\n**Reason:** ${story.rationale}\n\nAcceptance criteria:\n\n${story.acceptance.map((criterion, i) => `${i + 1}. ${criterion}`).join('\n')}\n\n**Depends on:** ${story.dependencies.join(', ') || 'None'}.\n\n**Artifacts:** ${story.artifacts.map(file => `[${file}](../${file})`).join(' · ')}\n`).join('\n')}`).join('\n');
+  const sections = backlog.epics.map(epic => {
+    const children = backlog.stories.filter(story => story.parent === epic.id);
+    return [
+      `## ${epic.reference} — ${epic.summary}`,
+      `${epic.outcome} · ${epic.description}`,
+      ...children.map(storyMarkdown),
+    ].join('\n\n');
+  });
+  return [
+    '# Procurement acceptance backlog',
+    'Four epics, 18 tasks and 54 acceptance criteria. A fresh [CSV import](procurement-backlog.csv) starts in **To Do**.',
+    '[Requirements](../docs/ba/REQUIREMENTS_TRACEABILITY.md) · [Tests](../docs/ba/UAT_PLAN.md) · [Jira snapshot](LIVE_BACKLOG.md) · [Source](backlog.json)',
+    ...sections,
+  ].join('\n\n') + '\n';
 }

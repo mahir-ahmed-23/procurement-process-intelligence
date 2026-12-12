@@ -31,7 +31,7 @@
     {
       "id": 4,
       "reference": "PPI-E04",
-      "summary": "Deliver a reproducible portfolio",
+      "summary": "Reproduce the analysis",
       "outcome": "BO-04",
       "priority": "High",
       "description": "Package the SQL, workbooks, backlog and verification records so another analyst can reproduce and challenge the work."
@@ -306,7 +306,7 @@
         "The pilot states an operational decision gate, proposed ownership, guardrails, comparison approach and continue/revise/stop decision.",
         "No real stakeholder approval, implemented improvement, currency savings or causal effect is claimed."
       ],
-      "rationale": "The portfolio must demonstrate decision reasoning, not just dashboard production.",
+      "rationale": "A long interval alone cannot justify changing the purchasing process.",
       "dependencies": [
         "PPI-R07",
         "PPI-R10"
@@ -352,7 +352,7 @@
       "summary": "Inspect the packaged Tableau workbook natively",
       "priority": "High",
       "moscow": "Must",
-      "story": "As a recruiter reviewing the project, I want a self-contained editable dashboard so that I can inspect its findings without broken data paths.",
+      "story": "As an analyst, I want an editable dashboard with embedded data so that I can inspect findings offline.",
       "acceptance": [
         "The packaged workbook contains its required extract data and passes package/schema checks.",
         "A native Tableau opening test inspects all sheets and dashboards for data resolution, calculations, labels and layout.",
@@ -401,16 +401,16 @@
       "requirement": "R-15",
       "uat": "UAT-15",
       "parent": 3,
-      "summary": "Explain the decisions in a junior analyst walkthrough",
+      "summary": "Trace a purchase-order item from receipt to clearance",
       "priority": "Medium",
       "moscow": "Should",
-      "story": "As the portfolio author, I want a clear walkthrough so that I can explain what I built and defend the analytical choices in an interview.",
+      "story": "As a purchasing reviewer, I want a worked example so that I can check the timing rules and the Sales scenario.",
       "acceptance": [
-        "The guide explains the business question, item-level grain, cohort choice and Sales recommendation in plain language.",
-        "The author can discuss three analytical choices and at least one limitation without reading code aloud.",
-        "Any practice walkthrough is labelled as practice and does not imply a hiring-manager interview or stakeholder sign-off occurred."
+        "An eligible Sales item links its four recorded milestones to the cycle duration.",
+        "The walkthrough explains the unit of analysis, exclusions, scenario calculation and one limitation.",
+        "A second item shows how missing clearance affects coverage and duration."
       ],
-      "rationale": "Clear explanation improves reviewability but does not supersede data or native-application release gates.",
+      "rationale": "A worked example makes the calculations easy to check against the event log.",
       "dependencies": [
         "PPI-R11",
         "PPI-R12"
@@ -432,9 +432,9 @@
       "moscow": "Must",
       "story": "As a business reviewer, I want an editable spreadsheet extract with reconciliations and formulas so that I can check the analysis using familiar tools.",
       "acceptance": [
-        "The workbook states its 15,182-case coverage index and 1,551-eligible-Sales-case scenario population and reconciles them to versioned analytical outputs.",
-        "Structured Excel Tables, formula-based summaries and a per-case scenario are present; 0%, 10% and 50% checks use the same cohort and show no formula errors.",
-        "Native Excel for web opening, Table filtering and recalculation are recorded separately from offline formula and file validation. Native PivotTable creation is an optional manual exercise and is not claimed as delivered."
+        "The workbook reconciles 15,182 scoped items and 1,551 eligible Sales items to the source export.",
+        "Excel Tables and formulas reproduce the Sales scenario at 0%, 10% and 50% without formula errors.",
+        "Web checks record opening, filtering and recalculation separately from automated file validation."
       ],
       "rationale": "The spreadsheet adds inspectable business analysis and must remain practical without desktop-only paid features.",
       "dependencies": [

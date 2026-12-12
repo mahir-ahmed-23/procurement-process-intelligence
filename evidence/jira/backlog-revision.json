@@ -1,0 +1,34 @@
+{
+  "snapshot_date": "2026-12-09",
+  "purpose": "The import template now uses a purchasing example and specifies the Excel web checks. These fields preserve the text reviewed in Jira.",
+  "original_sha256": "7cdcb273cbe7cd8804feafc395bc0e930d6cbb18843d057e54385c9664168609",
+  "template_sha256": "eae6a3e6a76a7544057abd142ebe0252db9149d5f45f25c707539bedd3462c50",
+  "original_fields": {
+    "PPI-E04": {
+      "summary": "Deliver a reproducible portfolio"
+    },
+    "PPI-R11": {
+      "rationale": "The portfolio must demonstrate decision reasoning, not just dashboard production."
+    },
+    "PPI-R13": {
+      "story": "As a recruiter reviewing the project, I want a self-contained editable dashboard so that I can inspect its findings without broken data paths."
+    },
+    "PPI-R15": {
+      "summary": "Explain the decisions in a junior analyst walkthrough",
+      "story": "As the portfolio author, I want a clear walkthrough so that I can explain what I built and defend the analytical choices in an interview.",
+      "acceptance": [
+        "The guide explains the business question, item-level grain, cohort choice and Sales recommendation in plain language.",
+        "The author can discuss three analytical choices and at least one limitation without reading code aloud.",
+        "Any practice walkthrough is labelled as practice and does not imply a hiring-manager interview or stakeholder sign-off occurred."
+      ],
+      "rationale": "Clear explanation improves reviewability but does not supersede data or native-application release gates."
+    },
+    "PPI-R16": {
+      "acceptance": [
+        "The workbook states its 15,182-case coverage index and 1,551-eligible-Sales-case scenario population and reconciles them to versioned analytical outputs.",
+        "Structured Excel Tables, formula-based summaries and a per-case scenario are present; 0%, 10% and 50% checks use the same cohort and show no formula errors.",
+        "Native Excel for web opening, Table filtering and recalculation are recorded separately from offline formula and file validation. Native PivotTable creation is an optional manual exercise and is not claimed as delivered."
+      ]
+    }
+  }
+}
