@@ -12,7 +12,7 @@
     "test": "node --test tests/csv.test.mjs tests/prepare-data.test.mjs jira/import.test.mjs",
     "test:tableau": "node tableau/scripts/test-validator.mjs",
     "precheck:release": "node scripts/prepare-data.mjs",
-    "check:release": "node tests/validate-release.mjs",
+    "check:release": "node tests/validate-release.mjs && node --test tests/tableau-public.test.mjs",
     "check:source": "node --max-old-space-size=2048 tests/audit-source.mjs",
     "precheck:reconciliation": "node scripts/prepare-data.mjs",
     "check:reconciliation": "node tests/reconcile-source.mjs",

@@ -1,38 +1,45 @@
 # Procurement Process Intelligence & Improvement
 
-**SQL · PostgreSQL · Excel · Tableau · Jira · Business analysis · Data analysis**
+[**Explore the live Tableau dashboard • No login required**](https://public.tableau.com/app/profile/mahir.ahmed6446/viz/ProcurementProcessIntelligenceBPI2019/01Purchasingoverview) · [Management brief](docs/ba/MANAGEMENT_BRIEF.md) · [SQL analysis](sql/README.md) · [Jira backlog](jira/README.md)
 
-Which purchasing cases should an operations team investigate first, and what evidence would justify a process-improvement pilot?
+**Review Sales cases first.** Logistics has a longer median interval between goods receipt and invoice receipt, but only 3.89% of its items meet the comparison rules. Sales offers a stronger starting point for investigation, with 1,551 eligible items and 59.43% coverage.
 
-This independent portfolio case study turns a public purchase-to-pay event log into a reproducible analysis and a testable business proposal. It combines SQL transformations, an Excel decision workbook, a Tableau dashboard and a Jira requirements backlog.
+This independent business and data analysis project uses PostgreSQL to reconstruct purchasing timelines, Excel to test a proposed change, Tableau Public to compare spend areas and Jira to trace requirements to acceptance tests.
 
-**Status:** public portfolio repository with verified Excel for the web calculations and a live Jira backlog: 4 epics and 18 requirement Tasks. Hosted Linux, Windows and macOS artifact checks and the PostgreSQL fixture have [passed](https://github.com/mahir-ahmed-23/procurement-process-intelligence/actions/runs/48450005315). Jira's board, hierarchy, criteria and dependency display have been inspected. Native Tableau acceptance and the public interactive dashboard remain pending; see the [release validation record](docs/RELEASE_VALIDATION.md).
+## Why investigate Sales first?
 
-![Native Excel for the web overview showing cohort coverage and interval measures](evidence/excel/excel-overview.jpg)
+The public BPI Challenge 2019 log contains **1,595,923 events across 251,734 purchase-order items**. Of the 15,182 items classified as *3-way match, invoice after goods receipt*, 5,984 (39.42%) meet the baseline rules. Their median time from creation to invoice clearance is **76.08 calendar days**.
 
-*Genuine Excel for the web screenshot of the final workbook. The [native validation evidence](evidence/excel/README.md) records the tested file, observed results and exact capture hashes.*
+| Spend area | Eligible / scoped items | Coverage | Median days from goods receipt to invoice receipt |
+| --- | ---: | ---: | ---: |
+| Logistics | 179 / 4,602 | 3.89% | 42.54 |
+| **Sales** | **1,551 / 2,610** | **59.43%** | **29.03** |
+| Packaging | 2,694 / 4,332 | 62.19% | 20.82 |
+
+Sales combines a relatively long interval with a much larger sample than Logistics. Packaging has broader coverage and a shorter median. The [management brief](docs/ba/MANAGEMENT_BRIEF.md) recommends reviewing typical, long and excluded Sales cases with purchasing and accounts payable. All eligible Sales items come from one anonymised company. The next step is to check contract terms and posting practices before proposing a pilot.
 
 ## Review in five minutes
 
 | Review goal | Open |
 | --- | --- |
-| Understand the recommendation | [Management brief](docs/ba/MANAGEMENT_BRIEF.md) |
-| Review the analytical code | [SQL pipeline and business queries](sql/README.md) |
-| Test a business assumption | [Excel workbook](excel/Procurement_Analysis_Workbook.xlsx) · [Excel guide](docs/EXCEL_USER_GUIDE.md) |
-| Explore the dashboard | [Tableau workbook](tableau/Procurement_Process_Intelligence.twbx) · [Tableau guide](docs/TABLEAU_USER_GUIDE.md) |
-| Follow requirements to tests | [Jira backlog and live evidence](jira/README.md) · [Requirements traceability](docs/ba/REQUIREMENTS_TRACEABILITY.md) |
-| Review the proposed process | [Reference and proposed process diagrams](diagrams/README.md) |
-| Learn or reproduce the work | [Start here](START_HERE.md) · [Learning guide](docs/LEARNING_GUIDE.md) |
+| Compare coverage and cycle times | [Tableau Public dashboard](https://public.tableau.com/app/profile/mahir.ahmed6446/viz/ProcurementProcessIntelligenceBPI2019/01Purchasingoverview) · [Tableau guide](docs/TABLEAU_USER_GUIDE.md) |
+| Trace a finding to the data | [SQL pipeline and business queries](sql/README.md) · [Spend-area results](data/processed/spend_area_summary.csv) |
+| Test the Sales assumption | [Excel workbook](excel/Procurement_Analysis_Workbook.xlsx) · [Excel guide](docs/EXCEL_USER_GUIDE.md) |
+| Follow a requirement to its test | [Jira backlog and screenshots](jira/README.md) · [Requirements traceability](docs/ba/REQUIREMENTS_TRACEABILITY.md) |
+| Review the proposed process | [Process diagrams](diagrams/README.md) · [Pilot design](docs/ba/PILOT_DESIGN.md) |
+| Reproduce the work | [Start here](START_HERE.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](docs/RELEASE_VALIDATION.md) |
 
-## The decision
+### Try the dashboard
 
-The original source contains **1,595,923 events across 251,734 purchase-order items**. This analysis focuses on the **15,182 items** in the *3-way match, invoice after goods receipt* category.
+Start on **01 Purchasing overview** to check coverage, then compare the three stages on **02 Interval analysis**. On **03 What-if analysis**, leave **Scope** at **All spend areas** and reduce **Goods receipt to invoice** by 10%. The median cycle shifts from **76.08 to 72.34 days**. The mean assumed reduction is **2.85 days per item**.
 
-- **Coverage matters:** 5,984 scoped items (39.42%) meet the duration-baseline rules. Every excluded item remains visible with reasons.
-- **The largest median is not automatically the best target:** Logistics has a 42.54-day median goods-receipt-to-invoice interval, but only 3.89% of its scoped items enter that comparison.
-- **Sales is a more defensible starting point for case review:** its 29.03-day median is supported by 1,551 eligible items and 59.43% coverage within the selected category.
+Switch **Scope** to **Sales**. The corresponding medians are **55.44 and 51.91 days**, with a mean reduction of **3.07 days per item**. The Excel workbook shows the calculation for each item.
 
-The recommendation is to investigate Sales cases with purchasing and accounts-payable staff before designing a pilot. These historical comparisons do not establish an avoidable delay, its cause or a realised improvement. The [management brief](docs/ba/MANAGEMENT_BRIEF.md) explains the alternatives and evidence limits.
+On **04 Item history**, enter `2000000106_00001` in **Selected item ID** and press **Enter**. Compare its 20 events with `4507000252_00130`. The second item has no recorded clearance, so its history remains available while its cycle is excluded from the median.
+
+![Excel for the web showing cohort coverage and the Sales scenario](evidence/excel/excel-overview.jpg)
+
+[Excel verification](evidence/excel/README.md) covers the scenario, source counts and workbook checks. This sensitivity analysis estimates the effect of a hypothetical change. A pilot would need to establish whether the change is feasible.
 
 ## What the project demonstrates
 
@@ -41,27 +48,25 @@ The recommendation is to investigate Sales cases with purchasing and accounts-pa
 | SQL analysis | Source loading, strict date validation, case-level aggregation, conditional logic, joins, CTEs, window functions and business queries. |
 | Data quality | Explicit grain, retained exclusions, source checksums, full-source reconciliation and synthetic boundary tests. |
 | Excel analysis | Reconciled case populations, formula-driven summaries and a per-case scenario on the Sales cohort. |
-| Data communication | Tableau coverage and duration comparisons, case lookup and transparent scenario assumptions. |
+| Data communication | Tableau coverage and interval comparisons, adjustable assumptions and a lookup for individual event histories. |
 | Business analysis | Scope, requirements, prioritisation, acceptance criteria, proposed process and a measured pilot design. |
-| Delivery discipline | Live Jira requirement Tasks with user stories, acceptance criteria, epic parents and dependency links; readable evidence is included for reviewers without Jira access. |
+| Delivery discipline | Four Jira epics and 18 tasks with user stories, acceptance criteria and dependency links. Screenshots and exports are available without a Jira account. |
 
 ## Analytical design
 
-One case is one **purchase-order item**, not one order or invoice. Events are grouped at that grain before duration comparisons are calculated. Some items have multiple receipts and invoices; the project does not force them into one matched transaction.
+One case represents one **purchase-order item**. The analysis groups events by item before calculating durations. Items with multiple receipts or invoices remain in the coverage analysis and are excluded from the simple timeline comparison.
 
-The output distinguishes **observed records**, **assumed scenario reductions** and **business explanations still to be validated**. Timestamps do not identify a time zone; durations are nominal calendar elapsed days, not business days or staff effort. No actual currency savings are calculated from the anonymised monetary fields.
+The source timestamps have no time zone. Durations measure elapsed calendar days. They cannot establish labour hours, business days or financial savings.
 
 The [measurement contract](docs/ba/MEASUREMENT_CONTRACT.md) and [data dictionary](docs/DATA_DICTIONARY.md) define the population, eligibility rules, overlapping flags, exclusion priority and missing-value behaviour.
 
 ## Reproduce the analysis
 
-Start with the [SQL setup](sql/README.md). It explains the dedicated local database, safe reruns and how to regenerate the analytical tables from the original source. PostgreSQL performs the transformations. Tableau Public consumes CSV exports, so a paid database connector or hosted database is unnecessary.
+Start with the [SQL setup](sql/README.md) to recreate the analytical tables from the original source. To use the checked exports, clone the repository and run `npm run data:prepare`. This restores [event_detail.csv.gz](data/processed/event_detail.csv.gz) to the exact CSV verified against the PostgreSQL run. See the [packaging verification](evidence/data-packaging-validation.json).
 
-The project requires no paid subscription. Excel uses features intended for Excel for web; Jira uses features available on Jira Free. Node.js utilities download and verify files and run the pipeline; Java validates the Tableau file structure. Those utilities support reproducibility and are not additional analytical platforms.
+The [Tableau guide](docs/TABLEAU_USER_GUIDE.md) explains how to recreate the web data with the [comparison script](tableau/scripts/prepare-public-summary.mjs) and [item history script](tableau/scripts/prepare-public-history.mjs). The [downloadable Tableau package](tableau/Procurement_Process_Intelligence.twbx) is a separate XML-based build with structural checks. Its desktop behaviour remains untested.
 
-The largest analytical export is stored as [event_detail.csv.gz](data/processed/event_detail.csv.gz). Run `npm run data:prepare` after cloning to restore its exact checksum-verified CSV bytes; `npm test` and data-dependent npm checks also prepare it automatically. The native SQL manifest and Tableau workbook data are unchanged. See the [packaging verification](evidence/data-packaging-validation.json).
-
-For the delivered files, with Node.js 22+ and Java 17+:
+Run these checks from the repository root with Node.js 22 or later and Java 17 or later.
 
 ```sh
 npm run data:prepare
@@ -74,24 +79,24 @@ npm run test:tableau
 npm run check:links
 ```
 
-The original CSV is approximately 527 MB and is excluded from Git. `npm run data:download` obtains the publisher's archive and verifies its archive and CSV SHA-256 checksums. The source is Windows-1252; analytical exports are UTF-8.
+The original CSV is approximately 527 MB and is excluded from Git. `npm run data:download` obtains the publisher's archive and verifies its archive and CSV SHA-256 checksums. The pipeline converts the Windows-1252 source into UTF-8 analytical exports.
 
-[GitHub Actions](https://github.com/mahir-ahmed-23/procurement-process-intelligence/actions) separates portable artifact checks from PostgreSQL execution tests. All four jobs passed for the published analytical implementation; the [hosted execution record](evidence/github-actions-validation.json) identifies the exact checked commit and steps. Check the [release record](docs/RELEASE_VALIDATION.md) for the remaining native application gates.
+[GitHub Actions](https://github.com/mahir-ahmed-23/procurement-process-intelligence/actions/workflows/quality.yml?query=branch%3Amain) checks the project on Linux, Windows and macOS and runs PostgreSQL boundary tests. The [release record](docs/RELEASE_VALIDATION.md) covers application checks, including [signed-out Tableau access](docs/TABLEAU_ACCEPTANCE.md).
 
 ## Interpretation limits
 
-- The full purchase-order and invoice approval workflows are not provided; this project does not measure approval delays.
+- The log lacks the full purchase-order and invoice approval workflows, so approval delays cannot be measured.
 - Repeated receipts or invoices may represent legitimate partial deliveries or recurring services.
-- Invoice clearance is a recorded milestone, not proof that an entire item is complete.
+- Invoice clearance alone cannot establish that an entire item is complete.
 - Missing milestones do not prove that a case is currently open or overdue.
 - Results from the eligible cohort do not automatically generalise to excluded cases.
-- The scenario reduces one interval for each case before recalculating the cohort median. It is an assumption, not a causal forecast.
+- The scenario holds other intervals constant and cannot establish causality.
 - No stakeholder interviews, client sign-off, production implementation or realised benefit are claimed.
 
 ## Source and licence
 
-The historical BPI Challenge 2019 dataset is published by Boudewijn van Dongen under CC BY 4.0. Most recorded activity is from 2018; later and anomalous earlier dates are documented. This is an analytical exercise, not a current company benchmark.
+The historical BPI Challenge 2019 dataset is published by Boudewijn van Dongen under CC BY 4.0. Most recorded activity is from 2018. The analysis documents later and anomalous earlier dates. The findings reflect this historical sample.
 
-Original project code, diagrams and documentation: [MIT](LICENSE). Source and derived data retain the attribution obligations in [DATA_SOURCE.md](docs/DATA_SOURCE.md). Included third-party materials are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The [MIT licence](LICENSE) covers the original project code, diagrams and documentation. Source and derived data retain the attribution obligations in [DATA_SOURCE.md](docs/DATA_SOURCE.md). Included third-party materials are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 > van Dongen, B.F. (2019). BPI Challenge 2019. 4TU.Centre for Research Data. https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1

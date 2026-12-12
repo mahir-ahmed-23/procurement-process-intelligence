@@ -1,99 +1,111 @@
 # Explore the purchasing analysis in Tableau
 
-## What is delivered
+[**Open Procurement Process Intelligence — BPI 2019**](https://public.tableau.com/app/profile/mahir.ahmed6446/viz/ProcurementProcessIntelligenceBPI2019/01Purchasingoverview) by Mahir Ahmed.
 
-`tableau/Procurement_Process_Intelligence.twbx` is a portable, editable Tableau packaged workbook. It contains the workbook definition and three PostgreSQL-produced CSV tables. The unpackaged `.twb` is included for inspection and version control; its local `Data/` directory is generated when needed instead of duplicating the source tables in Git.
+The live Tableau Public workbook and the [desktop package](../tableau/Procurement_Process_Intelligence.twbx) are separate builds from the same PostgreSQL outputs. Use the published tabs for browser review. The desktop file has structural checks only.
 
-The workbook targets **Tableau 2026.2 or newer**. It is authored as native Tableau XML and checked against Tableau's official schema. Structural validation is **not** proof that Tableau has loaded, evaluated or rendered it. Check `evidence/tableau-validation.json` and the acceptance record before describing the dashboard as tested or published.
+## 01 Purchasing overview
 
-## Open on an M1 Pro Mac
+Use **Scope** to select a spend area. The overview, intervals and scenario share this selection. Restore **All spend areas** to see the full sample.
 
-1. Install the free **Tableau Desktop Public Edition** for Apple Silicon from [Tableau's Public download page](https://www.tableau.com/products/public/download). Check the supported macOS version on the download page first.
-2. Open `tableau/Procurement_Process_Intelligence.twbx`. All data sources are included; no database account, server or subscription is required.
-3. Open `01 | Purchasing overview`.
-4. Complete the checks below before publishing. Save the workbook locally after any Tableau migration or layout adjustment.
+One case is a purchase-order item. The original public log covers 251,734 items and 1,595,923 events. The analysis focuses on 15,182 items classified as `3-way match, invoice after GR`.
 
-Choose **Public Edition** specifically. Tableau's separately named **Desktop Free Edition** cannot publish to Tableau Public. See the [official publishing instructions](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm).
+Only 5,984 items (39.42%) meet the baseline rules. Each has a single, ordered set of creation, goods receipt, invoice receipt and clearing milestones, with no disqualifying changes, reversals or timing issues. Their median recorded cycle is 76.08 calendar days. The remaining 9,198 items stay in the coverage counts. The [measurement contract](ba/MEASUREMENT_CONTRACT.md) explains how to assign a primary reason when exclusions overlap.
 
-## Read the four dashboards
+| Scope | Eligible / scoped | Coverage | Median cycle | Median goods receipt to invoice |
+| --- | ---: | ---: | ---: | ---: |
+| All spend areas | 5,984 / 15,182 | 39.42% | 76.08 days | 21.86 days |
+| Sales | 1,551 / 2,610 | 59.43% | 55.44 days | 29.03 days |
+| Logistics | 179 / 4,602 | 3.89% | 80.43 days | 42.54 days |
+| Packaging | 2,694 / 4,332 | 62.19% | 83.93 days | 20.82 days |
 
-### 01 | Purchasing overview
+A longer median can reflect a narrow subset. Compare Sales with Logistics to see why coverage affects the [recommendation](ba/MANAGEMENT_BRIEF.md). Real Estate and Titanium Dioxides have no qualifying items. An unavailable median for either area conveys a lack of eligible observations.
 
-Start with the four metrics: items in scope, eligible items, eligible cohort share, and median recorded cycle. The spend-area selector changes these together.
+## 02 Interval analysis
 
-The full source contains 251,734 purchase-order **items**, with 1,595,923 events. This project studies the `3-way match, invoice after GR` category. An item is not the same as a purchasing document.
+Compare the three medians by spend area on a shared scale from 0 to 65 days. Across all eligible items, the median is **8.09 days** from purchase-order creation to goods receipt, **21.86 days** from goods receipt to invoice receipt and **28.48 days** from invoice receipt to clearance. Each interval uses the same eligible items. The individual medians need not add up to the median total.
 
-The coverage chart retains the excluded items and their first exclusion reason. The cycle and volume charts use the eligible cohort. The cycle chart includes the eligible item count in each mark's tooltip. A high median based on a small group is weaker evidence than a repeated pattern across a larger group.
+## 03 What-if analysis
 
-### 02 | Interval analysis
+Choose **Scenario Interval** and **Reduction**. The reduction ranges from **00%** to **50%** in steps of five percentage points. Blue shows the recorded cycle and teal shows the hypothetical cycle.
 
-The three intervals run between creation, goods receipt, invoice receipt and clearing. The median chart and comparison table use eligible items only. Each eligible item contributes one observation to every interval; interval counts should therefore agree.
+The default applies a **10%** reduction to **Goods receipt to invoice**. With **All spend areas** selected, the median moves from **76.08 to 72.34 days**. The mean assumed reduction is **2.85 days per item**.
 
-These are elapsed **calendar days**, not working days, active effort or idle labour. The available timestamps do not establish the cause of an interval. Contractual terms, operational batches and recording practices may be relevant.
-
-### 03 | Scenario and evidence
-
-Select a spend area, an interval and an assumed reduction between 0% and 50%. For each eligible item:
+The calculation adjusts one interval for each eligible item and holds the other intervals constant.
 
 ```text
-scenario cycle = measured cycle − selected interval × assumed reduction
+scenario cycle = recorded cycle − selected interval × assumed reduction
 ```
 
-Tableau then takes the median of those per-item scenario cycles. It does **not** add stage medians or subtract a stage median from the overall median. At 0%, the scenario median must equal the measured median.
+The summary script takes the median after adjusting each item. The timestamps have no time zone. These calendar intervals cannot establish effort, cost or avoidable delay.
 
-This is an assumption-based scenario. It does not demonstrate feasibility, causality, staff-time savings or a financial return. A proposed pilot must test the assumption separately.
+For **Sales**, choose **Goods receipt to invoice**. The following median cycles were checked on the published dashboard. The [Excel scenario](EXCEL_USER_GUIDE.md) provides a separate formula-based check.
 
-The item lookup accepts an exact `case_id` from `data/processed/case_metrics.csv`. Its default is a real eligible example recorded in `tableau/build-manifest.json`. Lookup deliberately ignores the spend-area selector, so one item can be inspected independently. An unknown ID produces no mark. An excluded item shows its evidence and status but has no interval bars.
+| Assumed reduction | Median cycle under the assumption | Mean reduction per item |
+| --- | ---: | ---: |
+| 0% | 55.44 days | 0.00 days |
+| 10% | 51.91 days | 3.07 days |
+| 50% | 37.68 days | 15.36 days |
 
-Milestone timestamps are displayed only when that milestone is uniquely recorded. Repeated or missing milestones show their event counts instead of an arbitrary selected time. An unavailable timestamp for a unique milestone is labelled separately. Read the event counts and exclusion status alongside the complete event history; none of these fields proves process completion.
+A reduction of 10% applies to the selected interval alone. The median cycle falls by 3.53 days after display rounding. The 3.07-day mean describes the average change across individual items. A pilot would have to establish feasibility and actual outcomes.
 
-### 04 | Recorded event history
+## 04 Item history
 
-The same item selector displays every recorded event for that item, including complex and excluded cases. The history retains events outside the analytical date window and displays timestamp-quality flags. It does not use the spend-area selector.
+Enter an item ID in **Selected item ID** and press **Enter**. The lookup removes leading and trailing spaces and then requires an exact match. It reads the separate `item_history` table, so the spend-area selection on the first three tabs has no effect here.
 
-Rows are presented by recorded timestamp and then event ID. The ID is a stable display tie-break, not evidence of cause or precedence. Two events with an equal timestamp remain tied. The table fits its width and allows vertical scrolling for longer cases.
+| Item ID | What to look for |
+| --- | --- |
+| `2000000106_00001` | An eligible Sales item with 20 events and a 37.25-day recorded cycle. |
+| `4507000252_00130` | Five events, two receipts and no recorded clearance. The cycle is excluded. |
+| `2000000002_00001` | 18 events with two goods receipts. A repeated milestone excludes this item. |
+| `4507001319_00001` | Six events. Creation and goods receipt share a timestamp, giving a 0.00-day first interval. |
+| `4507027474_00010` | A long history of 990 events, including four outside the analysis window. |
 
-## Publish after acceptance
+An unknown ID clears both panels. Check the ID and press **Enter** again. Compare each result with the [case table](../data/processed/case_metrics.csv). A missing clearance cannot establish whether payment occurred. Events with equal times are grouped together. The event key keeps individual records distinct and provides a stable display order. It cannot establish the sequence of events within a tie.
 
-Only the public BPI-derived data is packaged. Do not replace it with restricted data and then publish.
+## Regenerate the web data
 
-1. With the accepted workbook open in Public Edition, choose **Server → Tableau Public → Save to Tableau Public**.
-2. Sign into the intended Tableau Public account.
-3. Use a clear title such as **Purchasing Process Intelligence — BPI 2019**.
-4. Tableau creates data extracts during publishing.
-5. Test all four dashboards at the published URL in a signed-out browser, including every parameter and the selected-item lookup.
-6. Record the URL and screenshots in the release evidence, then add the link to the repository README.
+From the repository root, with Node.js 22 or later, run the following commands.
 
-Tableau Public makes the workbook and underlying data publicly accessible. A live link has not been created merely because the `.twbx` file exists.
-
-## Validate the committed workbook
-
-From the repository root:
-
-```bash
-node tableau/scripts/prepare-data.mjs
-java tableau/scripts/ValidateWorkbook.java tableau/Procurement_Process_Intelligence.twb tableau/schema/twb_2026.2.0.xsd evidence/tableau-validation.json
-node tableau/scripts/test-validator.mjs
+```sh
+npm run data:prepare
+node tableau/scripts/prepare-public-summary.mjs
+node tableau/scripts/prepare-public-history.mjs
 ```
 
-`prepare-data.mjs` copies the three PostgreSQL exports into the ignored `tableau/Data/` directory and checks their hashes. It does not rebuild or overwrite either committed workbook. This is the route used to check a fresh clone. Opening the standalone `.twbx` requires none of these preparation steps.
+Both scripts verify the [PostgreSQL export checksums](../data/processed/run-summary.json). To compare the regenerated files with the reviewed Tableau inputs, run `npm run check:release`. The [web data tests](../tests/tableau-public.test.mjs) regenerate the files in a temporary directory and check their hashes. Publishing the visual layout is a separate step.
 
-## Rebuild from PostgreSQL outputs
+### Comparisons and scenarios
 
-From the repository root, after the PostgreSQL pipeline has produced all three tables:
+[prepare-public-summary.mjs](../tableau/scripts/prepare-public-summary.mjs) writes `tableau/Data/purchasing_summary.csv`. It precomputes **660 combinations** from 20 scopes (all areas plus 19 individual areas), three intervals and 11 reduction rates from 0% to 50% in five-point increments. The data audit reconciled all 660 combinations independently. The [release record](RELEASE_VALIDATION.md) documents which views and interactions were checked in Tableau.
 
-```bash
-node tableau/scripts/build-workbook.mjs
-java tableau/scripts/ValidateWorkbook.java tableau/Procurement_Process_Intelligence.twb tableau/schema/twb_2026.2.0.xsd evidence/tableau-validation.json
+The file contains **1,254 rows**. For each interval and rate, the all-area scope includes one row per spend area, while each individual scope includes one row. For a single selection, filter `scope`, `scenario_interval` and `reduction` to one value each. Display a single `scope_*` figure using `MIN` or `ATTR`. Summing repeated scope totals would inflate them. Use the area fields for individual bars and retain the eligible count with each comparison.
+
+### Item history
+
+[prepare-public-history.mjs](../tableau/scripts/prepare-public-history.mjs) writes `tableau/Data/item_history.csv` with **319,233 events for 15,182 items**. It retains every event and prefixes identifiers with `E` to preserve them as text. The time label keeps the recorded clock time and adds a separator for display.
+
+The published filter uses `[Case Id] = TRIM([Selected item ID])`. Only the first event carries the item summary, milestones and intervals. The evidence panel uses `MAX` on each of these text fields for the selected item to retrieve that single populated value. Keep all rows for the event table. Order by recorded time and then event key. The activity text identifies records outside the 2018–2019 analysis window. Keep the comparison and event files separate to avoid multiplying counts.
+
+## Inspect the desktop package
+
+The [packaged workbook](../tableau/Procurement_Process_Intelligence.twbx) includes three embedded CSV sources. Its [build manifest](../tableau/build-manifest.json) lists four dashboard definitions and 18 worksheets for Tableau 2026.2 or newer. The XML build defines controls and per-item calculations directly in Tableau. The browser edition uses the precomputed comparison data described above.
+
+On an Apple Silicon Mac, check system support before installing [Tableau Desktop Public Edition](https://www.tableau.com/products/public/download). Open the packaged file and follow the [desktop acceptance checklist](TABLEAU_ACCEPTANCE.md). The [release record](RELEASE_VALIDATION.md) distinguishes package validation from checks of the live website.
+
+To check the committed XML and embedded data from a fresh clone, use Node.js 22 or later and Java 17 or later.
+
+```sh
+npm run tableau:prepare
+npm run check:tableau
+npm run test:tableau
 ```
 
-The generator copies, describes and packages the existing PostgreSQL outputs. It does not replace the SQL data transformation. Node.js and Java are development checks; a recruiter opening the packaged workbook does not need them.
+The preparation command stages the three PostgreSQL exports for the [unpackaged workbook](../tableau/Procurement_Process_Intelligence.twb). It leaves both committed files unchanged. To deliberately regenerate the XML and packaged workbook from the verified exports, use `npm run tableau:build` after preparing the data. This overwrites the generated desktop files. Keep any manual edits in a separate copy.
 
-Rebuilding overwrites generated workbook files and their embedded data. If the workbook is improved manually in Tableau, preserve that saved version and update the generator deliberately before rebuilding.
+## References
 
-## Official references
-
-- [Free Tableau Public authoring and sharing](https://help.tableau.com/current/pro/desktop/en-us/public_faq.htm)
-- [Save to Tableau Public](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm)
-- [Packaged workbooks](https://help.tableau.com/current/pro/desktop/en-us/save_savework_packagedworkbooks.htm)
+- [Public source and licence](DATA_SOURCE.md)
+- [Tableau Public publishing instructions](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm)
+- [Tableau packaged workbooks](https://help.tableau.com/current/pro/desktop/en-us/save_savework_packagedworkbooks.htm)
 - [Tableau workbook schemas and validation limits](https://github.com/tableau/tableau-document-schemas)

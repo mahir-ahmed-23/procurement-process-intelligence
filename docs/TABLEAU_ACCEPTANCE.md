@@ -1,10 +1,25 @@
 # Tableau acceptance record
 
-**Native runtime status: not yet executed. Publication status: not yet published.**
+## Published web edition
 
-The automated report in `evidence/tableau-validation.json` covers XML syntax, named references, layout bounds, CSV headers and portable package contents. It does not cover rendering, calculation evaluation, parameter behaviour or browser interaction. The checks below must be performed in Tableau Public Edition 2026.2 or newer before changing the runtime status.
+[**Procurement Process Intelligence — BPI 2019**](https://public.tableau.com/app/profile/mahir.ahmed6446/viz/ProcurementProcessIntelligenceBPI2019/01Purchasingoverview) opened under Mahir Ahmed. The following checks used the published link.
 
-Record the tested Tableau build, macOS version, date, reviewer and actual results. Do not mark a check passed from source inspection alone.
+| Tab | Observed result |
+| --- | --- |
+| 01 Purchasing overview | Sales showed 1,551 eligible items out of 2,610 and a 55.44-day median cycle. |
+| 02 Interval analysis | Sales medians were 2.86 days from creation to goods receipt, 29.03 to invoice receipt and 17.86 to clearance. |
+| 03 What-if analysis | Reducing the Sales goods-receipt-to-invoice interval by 0%, 10% and 50% gave median cycles of 55.44, 51.91 and 37.68 days. Across all areas, the default 10% scenario gave 72.34 days. At 50%, the three intervals in process order gave 69.17, 59.35 and 56.30 days. Real Estate displayed a message that no items qualified. |
+| 04 Item history | `2000000106_00001` showed 20 events and 37.25 days. `4507000252_00130` had five events and no clearance. `4507001319_00001` had six events and a tied 0.00-day first interval. |
+
+The published lookup also showed 18 events and two receipts for `2000000002_00001`. Scrolling through `4507027474_00010` exposed all 990 event keys, including four events outside the analysis window. Entering `NO_MATCH` cleared both panels. Restoring the original ID brought back 20 events.
+
+On 11 December 2026, a signed-out browser opened the direct link, loaded all four tabs and switched between the 20-event and five-event examples. The [web validation record](../evidence/tableau-public-validation.json) lists the observed results. The separate data audit reconciled all 660 precomputed scenario combinations. See the [user guide](TABLEAU_USER_GUIDE.md) for examples and the [release record](RELEASE_VALIDATION.md) for test scope.
+
+## Desktop package checklist
+
+The following tests apply to the separate [desktop package](../tableau/Procurement_Process_Intelligence.twbx). Its [structural checks](../evidence/tableau-validation.json) cover XML syntax, references, layout bounds, CSV headers and embedded files. The desktop runtime checks remain unexecuted.
+
+For a desktop review, use Tableau Desktop Public Edition 2026.2 or newer. Record the build, operating system, date, reviewer and observed results. Rows T15 and T16 concern a publication of this specific package.
 
 | ID  | Check                                                              | Expected result                                                                                            | Runtime result |
 | --- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------- |
@@ -27,5 +42,3 @@ Record the tested Tableau build, macOS version, date, reviewer and actual result
 | T17 | Lookup a complex item in Recorded event history                    | Every event is present; count matches `event_count`; repeated milestones and financial events are retained | Not run        |
 | T18 | Inspect a timestamp tie and an outside-window event                | Equal times remain equal; event ID is only a display tie-break; outside-window flag is visible             | Not run        |
 | T19 | Inspect a long event history                                       | Rows remain readable and vertical scrolling works; the entire table is not compressed to fit its height    | Not run        |
-
-Do not add screenshots rendered by another charting tool as evidence that Tableau passed these checks. If a check fails, fix the workbook and rerun the affected checks and structural validation.

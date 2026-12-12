@@ -1,0 +1,80 @@
+{
+  "observed_date": "2026-12-11",
+  "timezone": "America/Toronto",
+  "title": "Procurement Process Intelligence — BPI 2019",
+  "author": "Mahir Ahmed",
+  "url": "https://public.tableau.com/app/profile/mahir.ahmed6446/viz/ProcurementProcessIntelligenceBPI2019/01Purchasingoverview",
+  "repository": "https://github.com/mahir-ahmed-23/procurement-process-intelligence",
+  "scope": "Manual browser checks of the Tableau Public web edition. Values below are displayed values rounded to two decimals where applicable.",
+  "publication": {
+    "shown_on_profile": true,
+    "github_link_verified": true,
+    "opened_while_signed_out": true,
+    "tabs_opened_while_signed_out": [
+      "01 Purchasing overview",
+      "02 Interval analysis",
+      "03 What-if analysis",
+      "04 Item history"
+    ],
+    "signed_out_lookup_event_counts": [20, 5, 20]
+  },
+  "reviewed_inputs": [
+    {
+      "file": "purchasing_summary.csv",
+      "rows": 1254,
+      "distinct_scope_interval_rate_combinations": 660,
+      "sha256": "35bd1d3be43312f683d7bbe0390eb7b1974f51e8856b688fd6b594960f29fc58"
+    },
+    {
+      "file": "item_history.csv",
+      "rows": 319233,
+      "items": 15182,
+      "sha256": "3d68f948e88583a59d7798276c648ac6a29753b9a4c7f4141a7c81d04cd3b260"
+    }
+  ],
+  "live_observations": {
+    "interval_order": ["PO to goods receipt", "Goods receipt to invoice", "Invoice to clearance"],
+    "all_spend_areas": {
+      "items": 15182,
+      "eligible": 5984,
+      "coverage_percent": 39.42,
+      "median_cycle_days": 76.08,
+      "median_interval_days": [8.09, 21.86, 28.48],
+      "median_cycle_days_at_50_percent_by_interval": [69.17, 59.35, 56.30],
+      "default_scenario": {
+        "interval": "Goods receipt to invoice",
+        "reduction_percent": 10,
+        "median_cycle_days": 72.34,
+        "mean_days_reduced_per_item": 2.85
+      }
+    },
+    "sales": {
+      "scope_carried_across_first_three_tabs": true,
+      "items": 2610,
+      "eligible": 1551,
+      "coverage_percent": 59.43,
+      "median_cycle_days": 55.44,
+      "median_interval_days": [2.86, 29.03, 17.86],
+      "goods_receipt_to_invoice_scenarios": [
+        {"reduction_percent": 0, "median_cycle_days": 55.44, "mean_days_reduced_per_item": 0},
+        {"reduction_percent": 10, "median_cycle_days": 51.91, "mean_days_reduced_per_item": 3.07},
+        {"reduction_percent": 50, "median_cycle_days": 37.68, "mean_days_reduced_per_item": 15.36}
+      ]
+    },
+    "real_estate_what_if": {"items": 1, "eligible": 0, "message": "No eligible items in this spend area"},
+    "item_history": [
+      {"id": "2000000106_00001", "events": 20, "cycle_days": 37.25},
+      {"id": "4507000252_00130", "events": 5, "goods_receipts": 2, "clearances": 0, "status": "Missing milestone"},
+      {"id": "4507001319_00001", "events": 6, "milestone_ties": true, "po_to_receipt_days": 0},
+      {"id": "2000000002_00001", "events": 18, "goods_receipts": 2, "status": "Repeated milestone"},
+      {"id": "4507027474_00010", "events": 990, "outside_window": 4, "first_key": "E398439821082624", "last_key": "E398439821083613"},
+      {"id": "NO_MATCH", "events": 0, "both_panels_cleared": true}
+    ],
+    "default_item_restored": true
+  },
+  "limits": [
+    "The full grid was checked in the data. Browser interaction covered the selections listed here.",
+    "The separate XML-based desktop workbook was structurally checked. Its native desktop behaviour was not tested.",
+    "Scenario results are hypothetical. No operational savings or stakeholder acceptance are claimed."
+  ]
+}

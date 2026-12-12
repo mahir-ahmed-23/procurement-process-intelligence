@@ -1,35 +1,35 @@
 # Start here
 
-The project is designed for Business Analyst and Data Analyst portfolios. You can review the decision and evidence before installing anything.
+[**Open the Tableau Public dashboard**](https://public.tableau.com/app/profile/mahir.ahmed6446/viz/ProcurementProcessIntelligenceBPI2019/01Purchasingoverview) · [Read the management brief](docs/ba/MANAGEMENT_BRIEF.md)
 
-## Review first
+## A five-minute walkthrough
 
-1. Read the [management brief](docs/ba/MANAGEMENT_BRIEF.md): what should the team investigate, and why?
-2. Open the [Excel workbook](excel/Procurement_Analysis_Workbook.xlsx) and follow the [Excel guide](docs/EXCEL_USER_GUIDE.md). Change the documented scenario input and check the dependent results.
-3. Open the [Tableau workbook](tableau/Procurement_Process_Intelligence.twbx) in Tableau Desktop Public Edition. Read the native [acceptance checklist](docs/TABLEAU_ACCEPTANCE.md); structural checks alone do not establish that the dashboard renders correctly.
-4. Read one [Jira requirement Task](jira/LIVE_BACKLOG.md), its user story, acceptance criteria and linked test. The local backlog can be reviewed without Jira access.
-5. Follow the [learning guide](docs/LEARNING_GUIDE.md) when you are ready to understand the SQL and business reasoning.
+1. Open **01 Purchasing overview**. Of 15,182 purchase-order items in scope, 5,984 meet the duration rules. The 76.08-day median cycle applies to this group.
+2. On **02 Interval analysis**, compare [Sales and Logistics](data/processed/spend_area_summary.csv) on the same scale from 0 to 65 days. Logistics has a longer receipt-to-invoice interval, but just 179 of its 4,602 items qualify. Sales has 1,551 eligible items across 46 vendors.
+3. On **03 What-if analysis**, select **Sales**, **Goods receipt to invoice** and **10% reduction**. Compare the blue recorded median of 55.44 days with the teal hypothetical median of 51.91 days. Select **00% reduction** to check that they agree.
+4. On **04 Item history**, enter `2000000106_00001` in **Selected item ID** and press **Enter**. This Sales item has 20 events and a 37.25-day cycle. Try `4507000252_00130` to see why a missing clearance excludes an item from the cycle comparison.
+5. Open the [Excel workbook](excel/Procurement_Analysis_Workbook.xlsx). On **Scenario**, change cell **D6** between 0% and 10% with **Receipt to invoice** selected. The [Excel guide](docs/EXCEL_USER_GUIDE.md) explains the per-item formulas.
+6. Follow a [Jira task](jira/LIVE_BACKLOG.md) through the [traceability matrix](docs/ba/REQUIREMENTS_TRACEABILITY.md) to its [acceptance test](docs/ba/UAT_PLAN.md). The repository includes screenshots and exports for reviewers without Jira access.
 
-## Your Mac setup
+## Reproduce the analysis
 
-The main tools are PostgreSQL, Excel for web, Tableau Public, Jira Free and GitHub. Your M1 Pro is an Apple Silicon chip. Check your actual macOS version against the current installer requirements; a chip name alone does not establish operating-system compatibility.
+The browser dashboard and project documents can be reviewed without installing developer tools. To work with the checked data locally, use Node.js 22 or later. From a fresh clone, run the following commands at the repository root.
 
-- **PostgreSQL:** use the [official macOS options](https://www.postgresql.org/download/macosx/) and follow the [SQL setup](sql/README.md). Postgres.app is one local option. Use a separate project database; no paid hosting is needed.
-- **Excel:** upload the delivered `.xlsx` to your own Microsoft account and open it in Excel for web. See the workbook guide for supported features and the checks to perform there.
-- **Tableau:** use **Tableau Desktop Public Edition**, which supports publishing to Tableau Public. The separately named Desktop Free Edition has different publishing capabilities. The packaged workbook targets 2026.2 or newer.
-- **Jira:** the backlog is already created in **My Data Science Team (KAN)**: 4 epics and 18 Tasks. Use the [live mapping and guide](jira/README.md); do not re-import the fresh-import CSV into that project. The board, representative descriptions, epic hierarchy and dependencies have passed visual inspection. Actual technical reviews record 9 requirements Done, 2 In Progress and 7 To Do; remaining Tableau gates and your later practice explanation stay explicit.
-- **GitHub:** the [public repository](https://github.com/mahir-ahmed-23/procurement-process-intelligence) contains the code, workbooks, data and review evidence. Hosted Linux, Windows, macOS and PostgreSQL checks passed. The public interactive Tableau dashboard still requires native acceptance and publication.
+```sh
+npm run data:prepare
+npm run check:provenance
+node tableau/scripts/prepare-public-summary.mjs
+node tableau/scripts/prepare-public-history.mjs
+```
 
-## Reproduce the data
+The first two commands restore the bundled event CSV and check the analytical files against the PostgreSQL execution record. The next two generate the Tableau Public inputs under `tableau/Data/`. The [Tableau guide](docs/TABLEAU_USER_GUIDE.md) explains how the summary and history files differ. These steps leave the live dashboard unchanged.
 
-The [SQL guide](sql/README.md) documents loading the official source, executing transformations and exporting data. The source download is about 37 MB compressed and 527 MB extracted; checksums are verified before use. The public source is historical and anonymised, and its attribution must remain with the derived data.
+To start from the historical source instead, follow the [PostgreSQL setup](sql/README.md) in a dedicated database. The original download is about 37 MB compressed and 527 MB extracted. Keep the [source attribution](docs/DATA_SOURCE.md) with derived data.
 
-The analytical tables have different grains: one row per item, one row per eligible item and interval, and one row per event. Read the [measurement contract](docs/ba/MEASUREMENT_CONTRACT.md) before interpreting a number.
+## Optional desktop review
 
-After cloning, run `npm run data:prepare` to expand the bundled event export. This verifies the compressed file and restored CSV against their recorded checksums. It does not download the original source or rerun PostgreSQL.
+- **Tableau** — The [packaged workbook](tableau/Procurement_Process_Intelligence.twbx) is a separate build for Tableau Desktop Public Edition 2026.2 or newer. Its three source tables are embedded. Structural tests passed, while desktop rendering and interaction remain unverified. Java 17 or later is only needed to run the workbook validator.
+- **Apple Silicon** — Consult the [Tableau download page](https://www.tableau.com/products/public/download) and [PostgreSQL macOS options](https://www.postgresql.org/download/macosx/) for the target macOS version. Hosted CI does not establish compatibility with a particular Mac.
+- **Excel** — For the tested workflow, open a copy of the workbook in Excel for the web. The [validation record](docs/RELEASE_VALIDATION.md) describes the checks performed across the project.
 
-Node.js 22+ runs download and verification utilities. Java 17+ runs the optional Tableau structure validator. Opening the packaged Tableau workbook or the Excel file does not require these developer checks.
-
-## What still needs an account or native application
-
-The [release record](docs/RELEASE_VALIDATION.md) identifies what actually passed. It keeps separate the SQL checks, Excel formula and package checks, native Excel for web acceptance, native Tableau behaviour, live Jira API verification, Jira visual acceptance, hosted CI and public publication. Do not report an unperformed step as completed.
+For a deeper walkthrough, follow the [learning guide](docs/LEARNING_GUIDE.md).

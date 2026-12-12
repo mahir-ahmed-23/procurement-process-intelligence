@@ -34,7 +34,11 @@ This is an acceptance plan for the portfolio. **No business stakeholder has perf
 | UAT-17 | Validate the Jira files, create the backlog in the approved personal project, inspect all epics and requirement Tasks, and exercise the board workflow on a documented example. | 4 epics and 18 Tasks containing user stories appear once; every Task has its intended parent, criteria, priority and traceability reference; a real key map and creation record exist; no paid feature is needed. | Local validation, connector creation/read-back results, actual key mapping and rendered-interface screenshots. API checks and representative native visual inspection passed; KAN-24 completed technical acceptance. See the [native Jira record](../../evidence/jira/native-validation.json). This is not business-user acceptance. |
 | UAT-18 | Compare SQL output records with reference results; recompute the Excel extract and selected Tableau/Excel scenarios from case rows. | Counts, IDs, eligibility flags and measures agree under documented tolerance; the same case selection gives the same aggregates; unexpected mismatches fail the check. | Source/output hashes, comparison report, extract definition and matched scenario inputs/results. |
 
-## Recorded technical review
+## Tableau Public follow-up
+
+On 11 December 2026, the [published web edition](../TABLEAU_ACCEPTANCE.md) passed browser checks for coverage, interval comparisons, what-if scenarios and event lookup. All four tabs opened while signed out. The [observations](../../evidence/tableau-public-validation.json) apply to the web edition. The separate desktop checklist and business-user review remain open.
+
+## Recorded technical review on 9 December 2026
 
 The [per-requirement review](../../evidence/jira/requirement-review.json) records the evidence inspected and the actual Jira transitions on 9 December 2026. These are technical outcomes, not a business stakeholder's acceptance. The approved native capture files are included with their filenames and SHA-256 hashes.
 
@@ -46,7 +50,7 @@ The [per-requirement review](../../evidence/jira/requirement-review.json) record
 | R-07–R-09, R-13, R-14, R-18 | Pending; To Do | Data/package checks alone do not satisfy the planned native Tableau inspection and matched selections. |
 | R-15 | Guide delivered; To Do | Mahir's own explanation/practice has not been observed and is intended for his later review. |
 
-The measurement-quality epic completed after its six child requirements passed. Strict dependencies remain intact, and the [native board screenshot](../../evidence/jira/jira-board-technical-review.jpg) record 7 To Do, 2 In Progress and 9 Done requirement cards.
+The measurement-quality epic completed after its six child requirements passed. Strict dependencies remain intact, and the [native board screenshot](../../evidence/jira/jira-board-technical-review.jpg) records 7 To Do, 2 In Progress and 9 Done requirement cards.
 
 ## Boundary fixtures for automated checks
 
