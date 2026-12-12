@@ -1,6 +1,6 @@
 # Procurement Process Intelligence
 
-Personal project by [Mahir Ahmed](https://github.com/mahir-ahmed-23) · PostgreSQL · Excel · Tableau · Jira
+PostgreSQL · Excel · Tableau · Jira
 
 [**Tableau dashboard**](https://public.tableau.com/app/profile/mahir.ahmed6446/viz/ProcurementProcessIntelligenceBPI2019/01Purchasingoverview) · [Excel workbook](excel/Procurement_Analysis_Workbook.xlsx) · [Management brief](docs/ba/MANAGEMENT_BRIEF.md)
 
